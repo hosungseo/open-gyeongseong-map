@@ -11,6 +11,8 @@ import type { Dong, LotIndex, Missing, OldMap, View } from "@/lib/types";
 import Ink from "./Ink";
 import LotCard from "./LotCard";
 import Report from "./Report";
+import { FacilityFold, RecordFold } from "./Records";
+import { notesForDong } from "@/lib/records";
 import price1913 from "@/lib/price1913.json";
 import CompareButton from "./CompareButton";
 import Num from "./Num";
@@ -73,6 +75,8 @@ export default function DongPanel({ dong: d, index, lot, onLot, old, loose, miss
           <p className="muted">{t("price.src", { name: price[2] })} · <a href={`https://dl.ndl.go.jp/pid/950750/1/${price[1]}`} target="_blank" rel="noreferrer">{t("price.page")}</a></p>
         </section>
       )}
+      <RecordFold notes={notesForDong(d.dong)} />
+      <FacilityFold eid={d.eid} />
       <p className="reportRow">
         <Report form={() => ({
           title: t("report.title", { what: L.dong(d.dong) }),

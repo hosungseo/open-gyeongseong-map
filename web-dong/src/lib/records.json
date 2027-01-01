@@ -1,0 +1,458 @@
+{
+ "books": {
+  "fushi1": [
+   "『京城府史』第一巻",
+   "京城府",
+   1934,
+   "1921007"
+  ],
+  "fushi2": [
+   "『京城府史』第二巻",
+   "京城府",
+   1936,
+   "1921032"
+  ],
+  "shoko": [
+   "『京城仁川商工業調査』",
+   "",
+   1913,
+   "933862"
+  ],
+  "tokuju": [
+   "『徳寿宮史』",
+   "李王職 (小田省吾 述)",
+   1938,
+   "1905839"
+  ],
+  "chizei": [
+   "『朝鮮ノ土地制度及地税制度調査報告書』",
+   "",
+   1920,
+   "1716601"
+  ],
+  "houkoku": [
+   "『朝鮮土地調査事業報告書』",
+   "朝鮮総督府臨時土地調査局",
+   1918,
+   "956987"
+  ],
+  "tsuiroku": [
+   "『朝鮮土地調査事業報告書』追録",
+   "",
+   1919,
+   "1878691"
+  ],
+  "toshi27": [
+   "『京城都市計画資料調査書』",
+   "",
+   1927,
+   "1454624"
+  ],
+  "annai": [
+   "『新撰京城案内』",
+   "朝鮮研究会 (青柳南冥 編)",
+   1913,
+   "950750"
+  ]
+ },
+ "kinds": {
+  "office": [
+   "관공서",
+   "官公署",
+   "Government office"
+  ],
+  "police": [
+   "경찰",
+   "警察",
+   "Police"
+  ],
+  "school": [
+   "학교",
+   "学校",
+   "School"
+  ],
+  "court": [
+   "법원",
+   "法院",
+   "Court"
+  ],
+  "museum": [
+   "박물관·진열관",
+   "博物館・陳列館",
+   "Museum or exhibition hall"
+  ],
+  "hospital": [
+   "병원",
+   "病院",
+   "Hospital"
+  ],
+  "library": [
+   "도서관",
+   "図書館",
+   "Library"
+  ],
+  "consulate": [
+   "영사관",
+   "領事館",
+   "Consulate"
+  ],
+  "post": [
+   "우편·전신",
+   "郵便・電話",
+   "Post and telephone"
+  ],
+  "military": [
+   "군 시설",
+   "軍施設",
+   "Military"
+  ],
+  "station": [
+   "정거장",
+   "停車場",
+   "Railway station"
+  ],
+  "other": [
+   "그 밖의 시설",
+   "その他の施設",
+   "Other"
+  ]
+ },
+ "notes": [
+  {
+   "id": "jongno-unjong",
+   "book": "fushi1",
+   "koma": 110,
+   "ko": "조선 초의 ‘雲從街(운종가)’는 지금(책이 나온 1934년)의 종로1정목, 곧 광화문통 남단에서 종로 네거리까지였다고 책은 적는다.",
+   "ja": "朝鮮初期の「雲従街」は、現在（本が出た1934年）の鍾路一丁目、すなわち光化門通の南端から鍾路十字路までであったと同書は記す。",
+   "en": "The book says that Unjong-ga, the market street of early Joseon, was what was then (1934) Jongno 1-jeongmok, from the southern end of Gwanghwamun-tong to the Jongno crossing.",
+   "dongs": [
+    "종로1정목",
+    "종로2정목",
+    "종로3정목",
+    "종로4정목",
+    "종로5정목",
+    "종로6정목"
+   ]
+  },
+  {
+   "id": "jongno-name",
+   "book": "fushi1",
+   "koma": 110,
+   "ko": "종루(鍾樓)가 임진왜란 때 불탄 뒤에도 그 이름이 땅 이름으로 남아 ‘鍾路’로 바뀌었다고 책은 추정하며, 1914년 4월 새 町名을 정할 때 종로 구역이 1~6정목으로 넓어졌다고 적는다.",
+   "ja": "鐘楼が文禄の役で焼失した後もその名が地名として残り「鍾路」に転じたものと同書は推定し、1914年4月の町名新定で鍾路の区域が一丁目から六丁目に広がったと記す。",
+   "en": "The book supposes that the name of the bell tower (burnt in the war of the 1590s) lived on and turned into “Jongno”, and says that when town names were fixed anew in April 1914 the Jongno area was widened to 1- to 6-jeongmok.",
+   "dongs": [
+    "종로1정목",
+    "종로2정목",
+    "종로3정목",
+    "종로4정목",
+    "종로5정목",
+    "종로6정목"
+   ]
+  },
+  {
+   "id": "jongno-shops",
+   "book": "shoko",
+   "koma": 75,
+   "ko": "경성에서는 종로를 중심으로 상설 점포가 처마를 잇고 있어 일상 거래에 시장의 필요가 크게 느껴지지 않았고, 시장은 남대문시장과 동대문시장 두 곳이 있었다고 적혀 있다(1913년 조사).",
+   "ja": "京城では鍾路を中心に常設店舗が軒を連ねるため日常の取引で市場の必要はさほど感じられず、市場は南大門市場と東大門市場の二つがあると記されている（1913年の調査）。",
+   "en": "A 1913 survey says that permanent shops lined the streets around Jongno, so markets were little needed for daily trade; there were two markets, at Namdaemun and at Dongdaemun.",
+   "dongs": [
+    "종로1정목",
+    "종로2정목",
+    "종로3정목",
+    "종로4정목",
+    "종로5정목",
+    "종로6정목"
+   ]
+  },
+  {
+   "id": "bonjeong-jingogae",
+   "book": "fushi1",
+   "koma": 103,
+   "ko": "‘泥峴(진고개)’은 本町 전체가 아니라 本町2정목의 비탈길만을 가리켰고, 1906년 京城居留民團이 8척쯤 깎아 내려 지금의 길이 되었다고 책은 적는다.",
+   "ja": "「泥峴（チンコゲ）」は本町全部ではなく本町二丁目の坂道だけを指し、1906年に京城居留民団が八尺ばかり掘り下げて今日の道になったと同書は記す。",
+   "en": "The book says that “Jingogae” (泥峴, the muddy pass) meant only the slope of Bon-jeong 2-jeongmok, not all of Bon-jeong, and that the Japanese residents' association cut it down by about eight shaku (2.4 m) in 1906.",
+   "dongs": [
+    "본정1정목",
+    "본정2정목",
+    "본정3정목",
+    "본정4정목",
+    "본정5정목"
+   ]
+  },
+  {
+   "id": "bonjeong-settlement",
+   "book": "fushi2",
+   "koma": 360,
+   "ko": "泥峴이라는 이름은 일본인 거류지를 대신 부르는 말로 통했고, 청일전쟁 뒤 일본인이 늘면서 남대문통 쪽까지 점포가 나갔다고 책은 적는다.",
+   "ja": "泥峴の地名は日本人居留地の代称として通用し、日清戦争後に日本人が増えると南大門通方面にも店舗が出ていったと同書は記す。",
+   "en": "The book says the name Jingogae came to stand for the Japanese settlement, and that after the Sino-Japanese War of 1894–95, as more Japanese arrived, their shops spread out towards Namdaemun-tong.",
+   "dongs": [
+    "본정1정목",
+    "본정2정목",
+    "본정3정목",
+    "본정4정목",
+    "본정5정목"
+   ]
+  },
+  {
+   "id": "jeong-name",
+   "book": "fushi1",
+   "koma": 144,
+   "ko": "貞洞이라는 이름은 태조의 왕비 강씨의 貞陵이 있던 ‘貞陵洞’에서 바뀐 것이며, 능은 1409년 성 밖(楊州)으로 옮겨졌다고 책은 적는다.",
+   "ja": "貞洞の名は、太祖の后・康氏の貞陵があった「貞陵洞」から転じたもので、陵は1409年に城外（楊州）へ移されたと同書は記す。",
+   "en": "The book says the name Jeong-dong comes from Jeongneung-dong, where the tomb (Jeongneung) of King Taejo's queen of the Kang clan stood until it was moved outside the walls, to Yangju, in 1409.",
+   "dongs": [
+    "정동"
+   ]
+  },
+  {
+   "id": "yongsan-sand",
+   "book": "fushi2",
+   "koma": 582,
+   "ko": "지금의 한강통 남쪽 절반은 대부분 고려 때 ‘沙平渡(사평도)’라 부르던 큰 모래벌이었다고 책은 적는다.",
+   "ja": "現在の漢江通の南半の大部分は、高麗時代には「沙平渡」と称する一大沙原であったと同書は記す。",
+   "en": "The book says that most of the southern half of what is now Hangang-tong was a great sandy plain called Sapyeongdo (沙平渡) in the Goryeo period.",
+   "dongs": [
+    "한강통"
+   ]
+  },
+  {
+   "id": "yongsan-ichon",
+   "book": "fushi2",
+   "koma": 582,
+   "ko": "이촌동 강가에는 1897년 전후에 5~60호의 마을이 있어 주로 목재업을 했다고 적혀 있다.",
+   "ja": "二村洞の川岸には1897年前後に戸数五、六十軒の集落があり、主に材木業を営んでいたと記されている。",
+   "en": "It records a village of fifty or sixty houses on the river bank at Ichon-dong around 1897, living mainly from the timber trade.",
+   "dongs": [
+    "이촌동"
+   ]
+  },
+  {
+   "id": "gwanghwamun-yukjo",
+   "book": "fushi1",
+   "koma": 127,
+   "ko": "광화문통 길가에 늘어섰던 관청이 六曹(이·호·예·병·형·공)였고, 이 넓은 길을 ‘六曹前(육조 앞)’이라 불렀다고 책은 적는다.",
+   "ja": "光化門通に並んでいた役所が六曹（吏・戸・礼・兵・刑・工）で、この広場を「六曹前」と称したと同書は記す。",
+   "en": "The book says the offices lined along Gwanghwamun-tong were the Six Ministries of Joseon, and that this broad street was called “in front of the Six Ministries”.",
+   "dongs": [
+    "광화문통"
+   ]
+  },
+  {
+   "id": "namdaemun-widening",
+   "book": "fushi2",
+   "koma": 482,
+   "ko": "총독부가 남대문통의 기존 길을 넓히는 계획을 세우자 좁아지는 양쪽 택지의 매수가 문제가 되었고, 1911년 일본인 거류민 18명이 건의서를 냈다고 책은 적는다.",
+   "ja": "総督府が南大門通の在来道路の拡張を計画すると両側の宅地の買収が問題となり、1911年に日本人居留民18名が建議書を提出したと同書は記す。",
+   "en": "The book says that when the Government-General planned to widen Namdaemun-tong, buying the house plots on both sides became a problem, and in 1911 eighteen Japanese residents submitted a petition.",
+   "dongs": [
+    "남대문통1정목",
+    "남대문통2정목",
+    "남대문통3정목",
+    "남대문통4정목",
+    "남대문통5정목"
+   ]
+  },
+  {
+   "id": "jeong-deoksu",
+   "book": "tokuju",
+   "koma": 13,
+   "ko": "덕수궁은 (책이 나온 1938년 당시) 京城府 貞洞町 5번지에 있고 총면적 2만 100여 평이며 李王家에 속한다고 적혀 있다.",
+   "ja": "徳寿宮は（本が出た1938年当時）京城府貞洞町五番地にあり、総面積二万百余坪で李王家に属すると記されている。",
+   "en": "It records that (in 1938) Deoksu Palace stood at 5 Jeongdong-jeong, covered a little over 20,100 pyeong and belonged to the Yi royal house.",
+   "dongs": [
+    "정동"
+   ],
+   "cls": [
+    "이왕직"
+   ]
+  },
+  {
+   "id": "deoksu-name",
+   "book": "tokuju",
+   "koma": 49,
+   "ko": "1907년 고종이 황위를 물려준 뒤 이 궁을 ‘德壽宮’이라 불렀다고 적혀 있다.",
+   "ja": "1907年の高宗の譲位後、この宮を「徳寿宮」と称したと記されている。",
+   "en": "It records that the palace was named Deoksu after Emperor Gojong gave up the throne in 1907.",
+   "dongs": [
+    "정동"
+   ]
+  },
+  {
+   "id": "deoksu-road",
+   "book": "tokuju",
+   "koma": 49,
+   "ko": "석조전을 지을 때 궁 밖이던 惇德殿 남쪽 길을 궁역에 넣고 길을 惇德殿 서쪽으로 바꾸었다고 적혀 있다.",
+   "ja": "石造殿の建設にあたり、宮墻の外にあった惇徳殿の南側の道路を宮域に取り入れ、道路を惇徳殿の西側に変えたと記されている。",
+   "en": "When the stone hall (Seokjojeon) was built, the road south of Dondeokjeon, then outside the palace wall, was taken into the grounds and moved to the west of that hall.",
+   "dongs": [
+    "정동"
+   ]
+  },
+  {
+   "id": "myeongnye-site",
+   "book": "chizei",
+   "koma": 103,
+   "ko": "明禮宮 터는 경성 貞洞에 있었고 본래 월산대군의 집이었으며, 뒤에 왕후가 쓰는 내탕(왕실 개인 재산)이 되었다고 적혀 있다.",
+   "ja": "明礼宮の宮址は京城の貞洞にあり、もとは月山大君の私邸で、のちに王后の用いる内帑となったと記されている。",
+   "en": "It records that Myeongnye Palace stood in Jeong-dong, was first the house of Prince Wolsan and later became a privy purse used by the queen.",
+   "dongs": [
+    "정동"
+   ],
+   "cls": [
+    "이왕직"
+   ]
+  },
+  {
+   "id": "sagung",
+   "book": "chizei",
+   "koma": 82,
+   "ko": "‘司宮庄土(궁방전)’는 왕실의 한 부분인 宮室과, 왕실에서 갈라졌거나 관계가 깊은 宮家에 내려 준 논밭을 말한다고 설명한다.",
+   "ja": "「司宮庄土（宮房田）」とは、王室の一部である宮室と、王室から独立した又は関係の深い宮家に給する田土をいうと説明している。",
+   "en": "It explains that the palace estates (司宮庄土) were fields granted to the royal household's own palaces and to princely houses that had branched off from it or were closely tied to it.",
+   "cls": [
+    "이왕직",
+    "국유(國)"
+   ],
+   "topic": "state"
+  },
+  {
+   "id": "sagung-list",
+   "book": "chizei",
+   "koma": 82,
+   "ko": "그런 궁으로 內需司·壽進宮·明禮宮·於義宮·龍洞宮·毓祥宮·宣禧宮·景祐宮·慶善宮·英親王宮을 들고, 뒤의 두 곳을 뺀 것을 ‘一司七宮’이라 불렀다고 적는다.",
+   "ja": "これらの宮として内需司・寿進宮・明礼宮・於義宮・龍洞宮・毓祥宮・宣禧宮・景祐宮・慶善宮・英親王宮を挙げ、後の二つを除いたものを「一司七宮」と称したと記す。",
+   "en": "It lists Naesusa and the Sujin, Myeongnye, Eoui, Yongdong, Yuksang, Seonhui, Gyeongu, Gyeongseon and Prince Yeong palaces, and says that leaving out the last two they were called “one office and seven palaces”.",
+   "cls": [
+    "이왕직"
+   ],
+   "topic": "state"
+  },
+  {
+   "id": "state-unclear",
+   "book": "houkoku",
+   "koma": 94,
+   "ko": "보고서는 대한제국 때 황실 땅(帝室有地)과 국유지의 구분이 매우 분명하지 않았던 것이 많은 분쟁의 한 가지 큰 까닭이라고 적는다.",
+   "ja": "報告書は、韓国政府の時代に帝室有地と国有地の区分が甚だ不明確であったことを、多くの紛争が生じた一大理由に挙げている。",
+   "en": "The report names the very unclear line between imperial household land and state land under the Korean government as one major reason for the many disputes.",
+   "cls": [
+    "국유(國)",
+    "이왕직"
+   ],
+   "topic": "state"
+  },
+  {
+   "id": "yeokdun",
+   "book": "houkoku",
+   "koma": 94,
+   "ko": "역(驛)·둔전에 딸린 땅(驛屯土) 가운데에는 국유인 것과 민유인 것이 섞여 있었다고 적는다.",
+   "ja": "駅・屯田に付属する土地（駅屯土）には、国有に属するものと民有に属するものとがあったと記す。",
+   "en": "It notes that the land attached to post stations and garrison farms (驛屯土) included both state and private land.",
+   "cls": [
+    "국유(國)"
+   ],
+   "topic": "state"
+  },
+  {
+   "id": "survey-four",
+   "book": "houkoku",
+   "koma": 70,
+   "ko": "한 필지 조사는 지주, 경계, 지목, 지번의 네 가지 조사로 나뉘었다.",
+   "ja": "一筆地調査は、地主・疆界・地目・地番の四つの調査に分けられた。",
+   "en": "The survey of each lot had four parts: owner, boundary, land category and lot number.",
+   "topic": "survey"
+  },
+  {
+   "id": "survey-owner",
+   "book": "houkoku",
+   "koma": 70,
+   "ko": "지주는 원칙적으로 신고주의에 따랐다. 권리를 주장하는 사람이 둘 이상이거나 권원에 의심이 있는 경우를 빼고는 권원 조사 없이 신고 명의인을 지주로 인정했다.",
+   "ja": "地主の調査は原則として申告主義を採り、権利主張者が二人以上ある場合や権原に疑いがある場合を除き、権原調査をせず申告名義人を地主と認めた。",
+   "en": "Ownership went by declaration in principle: unless two or more people claimed a lot or the title was doubtful, the person who filed was accepted as owner without an inquiry into title.",
+   "topic": "survey"
+  },
+  {
+   "id": "survey-boundary",
+   "book": "houkoku",
+   "koma": 70,
+   "ko": "경계는 신고자에게 땅의 네 둘레에 표지 말뚝을 세우게 하고, 지주·관리인·이해관계인(또는 대리인)과 지주총대를 입회시켜 조사했다.",
+   "ja": "疆界の調査は、申告者に土地の四囲へ標杭を建てさせ、地主・管理人・利害関係人（又は代理人）と地主総代を立ち会わせて行った。",
+   "en": "For boundaries, the declarer set stakes around the lot, and the survey was made with the owner, manager, interested parties (or agents) and the owners' representative present.",
+   "topic": "survey"
+  },
+  {
+   "id": "survey-measure",
+   "book": "houkoku",
+   "koma": 181,
+   "ko": "한 필지 측량은 지형에 따라 교회법·도선법·광선법·종횡법 가운데 알맞은 것을 썼고, 시가지의 길가 등은 종횡법으로 쟀다. 거리는 수평거리로 재는 것이 원칙이었다.",
+   "ja": "一筆地の測量は地形に応じて交会法・道線法・光線法・縦横法を使い分け、市街地の道路沿いなどは縦横法によった。距離は水平に測るのを原則とした。",
+   "en": "Each lot was surveyed by intersection, traverse, radiation or offset methods as the ground required; along streets in towns the offset method was used, and distances were measured horizontally.",
+   "topic": "survey"
+  },
+  {
+   "id": "survey-jimok",
+   "book": "houkoku",
+   "koma": 70,
+   "ko": "지목은 토지의 종류를 18가지로 나누고 조사 당시의 상태에 따라 정했다.",
+   "ja": "地目は土地の種類を十八種に区別し、調査当時の現状によって定めた。",
+   "en": "Land was sorted into 18 categories according to its state at the time of the survey.",
+   "topic": "survey"
+  },
+  {
+   "id": "survey-jibun",
+   "book": "houkoku",
+   "koma": 70,
+   "ko": "지번은 한 洞 전체를 통틀어 필지마다 차례대로 붙였다.",
+   "ja": "地番は一洞を通じて一筆地ごとに順次に附した。",
+   "en": "Lot numbers ran in order, lot by lot, through the whole of one dong.",
+   "topic": "survey"
+  },
+  {
+   "id": "survey-roads",
+   "book": "houkoku",
+   "koma": 71,
+   "ko": "도로·하천·도랑·제방·성벽·철도선로·수도선로는 지목만 조사하고, 특별한 사정이 없으면 측량하지 않고 지번도 붙이지 않았다.",
+   "ja": "道路・河川・溝渠・堤防・城堞・鉄道線路・水道線路は地目の調査にとどめ、特別の事情がなければ地盤の測量をせず地番も附さなかった。",
+   "en": "Roads, rivers, ditches, embankments, city walls, railway and water lines were only given a category; without a special reason they were neither measured nor numbered.",
+   "topic": "survey"
+  },
+  {
+   "id": "survey-disputes",
+   "book": "houkoku",
+   "koma": 94,
+   "ko": "분쟁지는 전국에서 대체로 200필지에 1필지 비율이었고, 그 가운데 소유권 분쟁이 9만 9138필지, 경계 분쟁이 307필지였다(전국 값, 경성 값이 아님).",
+   "ja": "紛争地は全国でおよそ二百筆に一筆の割合で、うち所有権の紛争が9万9138筆、疆界の紛争が307筆であった（全国の値で、京城の値ではない）。",
+   "en": "Across the country about one lot in 200 was disputed: 99,138 lots over ownership and 307 over boundaries (national figures, not those of Gyeongseong).",
+   "topic": "survey"
+  },
+  {
+   "id": "survey-yeokdun-no",
+   "book": "tsuiroku",
+   "koma": 13,
+   "ko": "토지조사 뒤 驛屯土를 나누어 조사할 때의 地番은 역둔토 관리를 위한 정리 번호여서 토지대장의 지번을 그대로 쓰지 않아도 되었다.",
+   "ja": "土地調査後の駅屯土分筆調査で付した地番は駅屯土の管理上の整理番号であり、必ずしも土地台帳の地番を襲用する必要はなかった。",
+   "en": "The numbers given when post-station and garrison land was later subdivided were working numbers for managing that land, and did not have to follow the numbers of the land register.",
+   "topic": "survey"
+  },
+  {
+   "id": "trade-broker",
+   "book": "annai",
+   "koma": 69,
+   "ko": "1913년의 일본인 안내서는, 조선인에게서 땅을 살 때는 반드시 중개자가 필요하며 조선인 지주가 팔 때는 흔히 ‘福德房(복덕방, 토지·가옥 매매 주선업)’에 맡긴다고 적었다.",
+   "ja": "1913年の日本人向け案内書は、朝鮮人から土地を買うには必ず仲介者が必要で、朝鮮人地主が売る場合は通常「福徳房」（土地家屋売買の周旋業）に依託すると記した。",
+   "en": "A Japanese guidebook of 1913 says that buying land from a Korean always required a go-between, and that Korean owners who sold usually entrusted the sale to a bokdeokbang, a house-and-land brokerage.",
+   "topic": "trade"
+  },
+  {
+   "id": "trade-trust",
+   "book": "annai",
+   "koma": 69,
+   "ko": "같은 책은 복덕방 중개로 사기를 당했다는 말은 들은 적이 없다고 하면서, 근래 일본인 가운데 전문 신탁 중개업자도 생겼다고 덧붙였다. 일본인 필자의 시선으로 쓴 글이다.",
+   "ja": "同書は福徳房の仲介で詐欺に遭った例を聞かないとし、近ごろは日本人の専業の信託仲介業者も現れたと付け加える。日本人筆者の視点で書かれた記述である。",
+   "en": "The book adds that no one had heard of being cheated through a bokdeokbang, and that some Japanese now dealt in land as professional trust brokers. It is written from a Japanese author's point of view.",
+   "topic": "trade"
+  }
+ ]
+}

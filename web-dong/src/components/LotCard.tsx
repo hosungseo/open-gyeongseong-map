@@ -9,6 +9,8 @@ import CompareButton from "./CompareButton";
 import { n } from "@/lib/say";
 import type { Dong } from "@/lib/types";
 import Report from "./Report";
+import { RecordFold } from "./Records";
+import { notesForClass } from "@/lib/records";
 
 const p1 = (v: number) => Math.abs(v).toFixed(1);
 
@@ -60,6 +62,7 @@ export default function LotCard({ picked, at, dong, listed, onOpen, onLot }: { p
       </dl>
       {here && <OhmLotLine list={here} />}
       <p>{t(doubt || lost ? "card.unsure" : "card.sure")}</p>
+      <RecordFold key={row.id} notes={notesForClass(row.cls)} />
       {at && <Report form={() => ({
         title: t("report.title", { what: `${dong} ${t("n.no", { n: book(row.jibun) })}` }),
         target: [[t("report.kind"), t("report.kind.lot")], [t("report.id"), `${at.eid}-${row.id}`], [t("col.dong"), dong], [t("report.dongid"), at.eid], [t("col.jibun"), book(row.jibun)]],

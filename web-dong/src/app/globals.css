@@ -120,8 +120,8 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 .rows .cls { white-space: nowrap; }
 .picked .rows thead th { white-space: normal; line-height: 1.25; vertical-align: bottom; }
 .picked .rows .marks { min-width: 48px; }
-.dongPanel { display: flex; flex-direction: column; overflow: hidden; }
-.dongPanel .tabBody { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.dongPanel { display: flex; flex-direction: column; overflow-y: auto; }
+.dongPanel .tabBody { flex: 1 0 240px; min-height: 240px; height: 0; overflow-y: auto; display: flex; flex-direction: column; }
 .dongPanel .muted { font-size: 12.5px; line-height: 1.45; }
 .parcels { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .pager { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 13px; }
@@ -386,6 +386,16 @@ dialog.compare::backdrop { background: #0006; }
 .price1913 p:first-child { font-size: 14px; }
 .price1913 .muted { font-size: 11.5px; line-height: 1.45; }
 .price1913 a { color: var(--act); text-decoration: underline; text-underline-offset: 2px; }
+
+/* accounts from books, folded away until asked for; the cards keep their full height and the panel scrolls */
+.dongPanel > :is(.lotCard, .recordBox, .price1913) { flex: none; }
+.recordBox { margin: 0 0 8px; }
+.fold { padding: 2px 10px; font-size: 13px; background: var(--card); border: 1px solid #8d939c; border-radius: 6px; }
+.recordBox > .muted { margin: 6px 0 2px; font-size: 11.5px; line-height: 1.45; }
+.records { display: grid; gap: 6px; margin: 4px 0; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.records li { padding: 5px 10px; background: #f4f5f7; border-radius: 6px; }
+.notes .records { max-width: 100%; font-size: 14px; }
+.srcCite { display: inline-block; font-size: 11.5px; color: var(--act); text-decoration: underline; text-underline-offset: 2px; }
 
 /* blind map quiz */
 .quiz { flex: 1; min-height: 0; overflow-y: auto; }

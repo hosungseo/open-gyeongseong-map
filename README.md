@@ -7,7 +7,7 @@
 
 ## 한국어
 
-- 동·필지별 지도, 이름·지번 찾기, 장부 원문 자리 표시, 네 시기(1907·1912·1936·지금) 비교, 블라인드 지도 퀴즈, 화면 안 「오류 제보 / 사료 보강」 창구, 동별 1913년 평당 시가(110개 동). 한국어·일본어(`?lang=ja`)·영어(`?lang=en`).
+- 동·필지별 지도, 이름·지번 찾기, 장부 원문 자리 표시, 네 시기(1907·1912·1936·지금) 비교, 블라인드 지도 퀴즈, 화면 안 「오류 제보 / 사료 보강」 창구, 동별 1913년 평당 시가(110개 동), 1913~1938년 원전 해설과 1927년 관공서·시설 목록(각 문장에 서명·연도·코마). 한국어·일본어(`?lang=ja`)·영어(`?lang=en`).
 - 실행: `cd web-dong && pnpm install && pnpm dev` → <http://127.0.0.1:4994>. 정적 배포: `pnpm build` → `web-dong/out/`.
 - **장부 원문 그림은 이 저장소에 없습니다.** 장부 창의 그림을 보려면 국가기록원 원문을 직접 받아 `web-dong/public/scans/`에 두어야 합니다.
 - 자료를 만드는 작업 도구와 작업 기록은 들어 있지 않습니다. `web-dong/public/data/`는 완성된 결과입니다.
@@ -17,7 +17,7 @@
 
 1912年の土地調査簿に記載された京城（現在のソウル）の土地所有者を、洞・町ごとに見る個人の実験ツールです。**政府の公式サービスではなく、土地を売買する場所でもありません。** 値はAIが読み取ったもので、人による確認前です。当時の記録であり、現在の所有者とは関係ありません。
 
-- 洞・町と土地ごとの地図、名前・地番の検索、帳簿の原本の位置表示、四つの時期の比較、地図あてクイズ、画面内の「誤りの報告 / 史料の追加」、洞・町ごとの1913年の坪当たり時価（110か所）。韓国語・日本語（`?lang=ja`）・英語（`?lang=en`）。
+- 洞・町と土地ごとの地図、名前・地番の検索、帳簿の原本の位置表示、四つの時期の比較、地図あてクイズ、画面内の「誤りの報告 / 史料の追加」、洞・町ごとの1913年の坪当たり時価（110か所）、1913～1938年の原典解説と1927年の官公署・施設一覧（各文に書名・年・コマ）。韓国語・日本語（`?lang=ja`）・英語（`?lang=en`）。
 - 実行：`cd web-dong && pnpm install && pnpm dev`。帳簿の原本画像はこのリポジトリに含まれません。
 - 報告の前に [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
@@ -25,7 +25,7 @@
 
 A personal experiment that shows who owned land in Gyeongseong (today's Seoul) as written in the 1912 Land Survey Ledger, neighbourhood by neighbourhood. **It is not a government service and nothing is bought or sold here.** All values were read by AI and have not been checked by a person. They are historical records and say nothing about present owners.
 
-- Lot-level map, search by name or lot number, position on the ledger page, a four-period comparison (1907, 1912, 1936, today), a blind map quiz, an in-screen “report an error / add a source” form, and 1913 land prices per pyeong for 110 neighbourhoods. Korean, Japanese (`?lang=ja`) and English (`?lang=en`).
+- Lot-level map, search by name or lot number, position on the ledger page, a four-period comparison (1907, 1912, 1936, today), a blind map quiz, an in-screen “report an error / add a source” form, and 1913 land prices per pyeong for 110 neighbourhoods, and short notes from books of 1913–1938 with a 1927 list of offices and facilities (each with title, year and page frame). Korean, Japanese (`?lang=ja`) and English (`?lang=en`).
 - Run: `cd web-dong && pnpm install && pnpm dev`. Ledger page images are not included.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before reporting.
 
@@ -55,5 +55,6 @@ Code is MIT; data and fonts follow DATA-LICENSE.md.
 | 지금 지도, 퀴즈의 지금 동네 이름 | © OpenStreetMap contributors | Open Database License (ODbL) |
 | 1914 『京城府市街疆界圖』, 1918 『朝鮮土地調査事業報告書』 | 十字屋 / 朝鮮總督府臨時土地調査局 · 일본 국립국회도서관 디지털컬렉션 | Public Domain Mark 1.0 |
 | 1913년 정·동별 평당 시가 (1912년 장부와 다른 자료) | 青柳南冥 編『新撰京城案内』朝鮮研究会, 1913 · [일본 국립국회도서관 디지털컬렉션](https://dl.ndl.go.jp/pid/950750) | 보호기간 만료(Public Domain) |
+| 원전 해설, 1927년 시설 목록 | 京城府史 · 徳寿宮史 · 朝鮮土地調査事業報告書 등 · [일본 국립국회도서관 디지털컬렉션](https://dl.ndl.go.jp/) ([DATA-LICENSE.md](DATA-LICENSE.md)) | 보호기간 만료(Public Domain) |
 | 1912년 무렵 건물·시설 | 항목마다 화면에 그 원래 출처를 적습니다 | 항목의 출처를 확인하십시오 |
 | 글꼴 Pretendard GOV, Noto Sans CJK JP | Kil Hyung-jin / Adobe | SIL Open Font License 1.1 |

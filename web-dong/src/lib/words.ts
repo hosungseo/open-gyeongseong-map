@@ -83,6 +83,16 @@ export const WORDS = {
   "price.page": ["책의 해당 쪽 보기", "本の該当ページを見る", "See the page of the book"],
   "n11.h": ["1913년의 시가", "1913年の時価", "Land prices of 1913"],
   "n11.what": ["동 화면의 시가은 『新撰京城案内』(1913)의 町洞별 평당가 {all}항목에서 옮겼습니다. 책의 이름이 장부의 동 이름과 같은 {n}개 동에만 붙였고, 옛 글자꼴 차이만 같은 것으로 봤습니다. 이름이 조금이라도 다르거나 두 번 적힌 항목은 붙이지 않았습니다.", "洞・町の画面の時価は、『新撰京城案内』（1913年）の町洞別の坪当たり価格{all}項目から写しました。本の名称が帳簿の洞・町名と同じ{n}か所にだけ付け、字体の違いだけは同じとみなしました。名称が少しでも違うもの、二度載っているものは付けていません。", "The land prices on neighbourhood panels come from the {all} entries of price per pyeong by neighbourhood in 『新撰京城案内』 (1913). They are attached only to the {n} neighbourhoods whose ledger name matches the printed name; only old and new forms of a character count as the same. Entries that differ in any other way, or are printed twice, are not attached."],
+  // accounts from books of 1913-1938 (the sentences themselves are in records.json)
+  "src.cite": ["{title} ({year}), 코마 {koma}", "{title}（{year}年）、コマ{koma}", "{title} ({year}), frame {koma}"],
+  "records.notes": ["원전 해설 {n}건", "原典の解説{n}件", "{n} note{n|-s} from period sources"],
+  "records.ai": ["책의 글을 AI가 원문 그림을 보고 요약했고 사람 확인 전입니다. 책이 쓰인 때의 시선과 표현이 담겨 있습니다. 코마는 일본 국립국회도서관 뷰어의 쪽 번호입니다.", "本の記述をAIが原本画像を見て要約したもので、人による確認前です。書かれた当時の視点と表現が含まれます。コマは国立国会図書館のビューアの番号です。", "AI summarised these from the page images; not checked by a person. They carry the viewpoint and wording of their time. A “frame” is the page number in the National Diet Library viewer."],
+  "records.facilities": ["1927년 조사서에 적힌 관공서·시설 {n}곳", "1927年の調査書にある官公署・施設{n}か所", "{n} office{n|-s} and facilities listed in 1927"],
+  "records.facilities.note": ["1912년 장부가 아니라 1927년 『京城都市計画資料調査書』의 목록입니다. 이름과 소재지는 원문 표기 그대로이고, 1912년에 그 자리에 있었다는 뜻이 아닙니다. AI가 원문 그림을 보고 옮겼고 사람 확인 전입니다.", "1912年の帳簿ではなく、1927年の『京城都市計画資料調査書』の一覧です。名称と所在地は原本の表記のままで、1912年にその場所にあったという意味ではありません。AIが原本画像を見て書き写したもので、人による確認前です。", "This is the list of a survey of 1927 (京城都市計画資料調査書), not of the 1912 ledger. Names and addresses are as printed, and it does not mean they stood there in 1912. Copied by AI from the page images; not checked by a person."],
+  "n12.h": ["1912년 필지는 어떻게 조사·측량되었나", "1912年の土地はどのように調査・測量されたか", "How the lots of 1912 were surveyed"],
+  "n12.note": ["장부의 지번·지목·경계가 어떤 절차로 정해졌는지를 조선총독부의 보고서(1918)와 추록(1919)에서 옮겼습니다. 당시 행정기관의 설명이며, 분쟁과 그 처리에 대한 평가는 담지 않았습니다.", "帳簿の地番・地目・境界がどのような手続きで定まったかを、朝鮮総督府の報告書（1918年）と追録（1919年）から写しました。当時の行政機関の説明であり、紛争とその処理への評価は含めていません。", "How lot numbers, categories and boundaries were settled, taken from the Government-General's report (1918) and its supplement (1919). This is the administration's own account of the time; no judgement on the disputes is added."],
+  "n13.h": ["왕실 땅과 국유지", "王室の土地と国有地", "Palace estates and state land"],
+  "n14.h": ["1912~1913년의 땅 거래", "1912～1913年の土地取引", "Land dealing in 1912–1913"],
   // frame
   "title": ["오픈경성맵", "オープン京城マップ", "Open Gyeongseong Map"],
   "subtitle": ["1912년 경성은 누구 땅이었나", "1912年の京城、土地は誰のものだったか", "Who owned the land of Seoul in 1912?"],

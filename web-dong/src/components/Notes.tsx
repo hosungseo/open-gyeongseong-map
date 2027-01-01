@@ -8,6 +8,8 @@ import { WORDS, type Word } from "@/lib/words";
 import ohm from "@/lib/ohmMeta.json";
 import eras from "@/lib/erasMeta.json";
 import price1913 from "@/lib/price1913.json";
+import { NoteList } from "./Records";
+import { notesForTopic } from "@/lib/records";
 
 export default function Notes({ view }: { view: View }) {
   const { t, T, code, dong, comma, pct } = useLang();
@@ -35,6 +37,20 @@ export default function Notes({ view }: { view: View }) {
         <p>{T("n9.later", { late: n(ohm.late), dateOnly: n(ohm.dateOnly) })}</p>
         <p>{T("n9.offset")}</p>
         <p>{T("n9.card", { m: n(ohm.margin), k: n(ohm.onCard), lots: n(ohm.cardLots) })}</p>
+      </section>
+      <section className="span">
+        <h2>{t("n12.h")}</h2>
+        <p>{T("n12.note")}</p>
+        <p className="muted">{t("records.ai")}</p>
+        <NoteList notes={notesForTopic("survey")} />
+      </section>
+      <section className="span">
+        <h2>{t("n13.h")}</h2>
+        <NoteList notes={notesForTopic("state")} />
+      </section>
+      <section className="span">
+        <h2>{t("n14.h")}</h2>
+        <NoteList notes={notesForTopic("trade")} />
       </section>
       <section className="span">
         <h2>{t("n11.h")}</h2>
