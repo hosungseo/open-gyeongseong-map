@@ -31,7 +31,7 @@ const HANGUL = /[가-힣ㄱ-ㅎㅏ-ㅣ]+/g;
  * letters that could not be read are translated, and the few names the ledger itself writes in hangul are named as such.
  */
 export const ledgerText = (lang: Lang, s: string) =>
-  lang === "ko" ? s : s === "못 읽음" ? raw(lang, "unread") : s.replaceAll("못 읽음", raw(lang, "unread.in")).replace(HANGUL, (m) => (raw(lang, "unread.in").includes(m) ? m : raw(lang, "hangul.in")));
+  lang === "ko" ? s : s === "못 읽음" ? raw(lang, "unread") : s === "결번" ? raw(lang, "ketsuban") : s === "말소" ? raw(lang, "struck") : s.replaceAll("못 읽음", raw(lang, "unread.in")).replace(HANGUL, (m) => (raw(lang, "unread.in").includes(m) ? m : raw(lang, "hangul.in")));
 
 export const pct = (lang: Lang, v: number | null) => (v === null ? "—" : v > 0 && v < 0.1 ? raw(lang, "pct.tiny") : `${v.toFixed(1)}%`);
 export const pct0 = (lang: Lang, v: number | null) => (v === null ? "—" : v > 0 && v < 1 ? raw(lang, "pct0.tiny") : `${Math.round(v)}%`);

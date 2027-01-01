@@ -14,7 +14,12 @@
     "storage": {
       "code": "EPSG:4326",
       "axis_order": "lon,lat (OGC:CRS84 in GeoJSON sources)",
-      "aoi_bbox_wgs84": [126.941529, 37.515032, 127.022494, 37.591334]
+      "aoi_bbox_wgs84": [
+        126.941529,
+        37.515032,
+        127.022494,
+        37.591334
+      ]
     },
     "display_plane": {
       "type": "Local tangent-plane flat metres (shared across SVG paths and pre-rendered comparison tiles)",
@@ -54,7 +59,11 @@
       "encoding": "compact_view (UTF-8, NFC)",
       "year": 1912,
       "crs": "display_plane (derived from EPSG:4326)",
-      "count": { "dongs": 186, "shapes": 186, "map_vertices": 36818 },
+      "count": {
+        "dongs": 186,
+        "shapes": 186,
+        "map_vertices": 36818
+      },
       "source_name": "Land Survey Ledger & 1:600 Cadastral Sheets (토지조사부 · 지적원도)",
       "source_holder": "National Archives of Korea (국가기록원)",
       "source_url": "https://www.archives.go.kr",
@@ -75,15 +84,18 @@
       "encoding": "compact_parcels (UTF-8, NFC)",
       "year": 1912,
       "crs": "non-spatial table linked to dong index and scan page slots",
-      "count": { "rows": 33456, "ledger_pages": 1446 },
+      "count": {
+        "rows": 33456,
+        "ledger_pages": 1446
+      },
       "source_name": "Land Survey Ledger of Gyeongseong (토지조사부)",
       "source_holder": "National Archives of Korea (국가기록원)",
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
       "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
       "ledger_source_sha256": "4b1d87403859f181ac9efe8b047b76b563c88f6f6661484bd7008dacf0b60ec7",
-      "sha256": "bd6d4e70a698a352f4786121769d37ba301f7ed5929e73c9e66647299d394b75",
-      "generator_script": "web-dong/scripts/parcels.mjs + scripts/publish/compact.py",
+      "sha256": "670b53c9a392c25b700a49dada7cb920036e378e675835647636038ef8d0d226",
+      "generator_script": "web-dong/scripts/parcels.mjs + web-dong/data/ocr_crosscheck_20270102.json + scripts/publish/compact.py",
       "limitations": [
         "Some owner names, areas, or characters remain unreadable or marked for review.",
         "Original page scan images are excluded; page slot coordinates reference image fractions only."
@@ -96,7 +108,14 @@
       "encoding": "compact_lot (UTF-8)",
       "year": 1912,
       "crs": "display_plane (derived from EPSG:4326)",
-      "count": { "dongs": 186, "confirmed": 25858, "estimated": 5120, "placed": 663, "list_only": 1815, "blank_cells": 484 },
+      "count": {
+        "dongs": 186,
+        "confirmed": 25858,
+        "estimated": 5120,
+        "placed": 663,
+        "list_only": 1815,
+        "blank_cells": 484
+      },
       "source_name": "1:600 Cadastral Sheets of Gyeongseong (지적원도)",
       "source_holder": "National Archives of Korea (국가기록원)",
       "source_url": "https://www.archives.go.kr",
@@ -115,7 +134,9 @@
       "format": "JSON lookup array indexed by ledger row ID",
       "year": 1912,
       "crs": "display_plane (decimetre integer coordinates)",
-      "count": { "entries": 33456 },
+      "count": {
+        "entries": 33456
+      },
       "source_name": "Derived from parcel_outlines and ledger_parcels",
       "source_holder": "National Archives of Korea (국가기록원)",
       "source_url": "https://www.archives.go.kr",
@@ -134,7 +155,9 @@
       "year": 1912,
       "crs": "display_plane (derived from EPSG:4326)",
       "retrieved_at": "2026-12-31",
-      "count": { "items": 1230 },
+      "count": {
+        "items": 1230
+      },
       "source_name": "Individually attributed historical buildings and facilities circa 1912",
       "source_holder": "Per-item original sources listed in srcs",
       "source_url": "https://open-gyeongseong-map.vercel.app/#page=notes",
@@ -152,7 +175,10 @@
       "format": "WebP georeferenced overlay (lossy, transparency preserved, EXIF/XMP stripped)",
       "year": 1914,
       "crs": "display_plane (fitted box in view.json old_map)",
-      "count": { "named_facilities": 39, "georef_rmse_m": 7.8 },
+      "count": {
+        "named_facilities": 39,
+        "georef_rmse_m": 7.8
+      },
       "source_name": "京城府市街疆界圖 (1914)",
       "source_holder": "National Diet Library of Japan Digital Collections (国立国会図書館)",
       "source_url": "https://dl.ndl.go.jp/",
@@ -168,9 +194,17 @@
       "id": "comparison_tiles_1907_1936_now",
       "path": "web-dong/public/data/eras/{y07,y36,now}/*.webp",
       "format": "Pre-rendered WebP 512x512 tiles in display_plane coordinates",
-      "years": [1907, 1936, "current"],
+      "years": [
+        1907,
+        1936,
+        "current"
+      ],
       "crs": "display_plane (indexed by web-dong/src/lib/erasMeta.json)",
-      "count": { "y07_tiles": 29, "y36_tiles": 92, "now_tiles": 289 },
+      "count": {
+        "y07_tiles": 29,
+        "y36_tiles": 92,
+        "now_tiles": 289
+      },
       "sources": [
         {
           "era": "y07",
@@ -203,7 +237,9 @@
       "format": "JSON lookup keyed by dong eid",
       "year": 1913,
       "crs": "non-spatial (joined by printed neighbourhood name)",
-      "count": { "dongs": 110 },
+      "count": {
+        "dongs": 110
+      },
       "source_name": "新撰京城案内 (青柳南冥 編, 朝鮮研究会, 1913)",
       "source_holder": "National Diet Library of Japan Digital Collections",
       "source_url": "https://dl.ndl.go.jp/pid/950750",
@@ -220,7 +256,10 @@
       "format": "JSON lookup keyed by dong eid",
       "year": 1927,
       "crs": "non-spatial (matched by printed address)",
-      "count": { "dongs": 39, "entries": 71 },
+      "count": {
+        "dongs": 39,
+        "entries": 71
+      },
       "source_name": "京城都市計画資料調査書 (1927)",
       "source_holder": "National Diet Library of Japan Digital Collections",
       "source_url": "https://dl.ndl.go.jp/pid/1454624",
@@ -235,9 +274,15 @@
       "id": "primary_source_notes",
       "path": "web-dong/src/lib/records.json",
       "format": "JSON multilingual notes (ko/ja/en) with book ID and viewer frame",
-      "years": [1913, 1938],
+      "years": [
+        1913,
+        1938
+      ],
       "crs": "non-spatial",
-      "count": { "notes": 29, "books": 9 },
+      "count": {
+        "notes": 29,
+        "books": 9
+      },
       "source_name": "9 historical books (see DATA-LICENSE.md for full list and PIDs)",
       "source_holder": "National Diet Library of Japan Digital Collections",
       "source_url": "https://dl.ndl.go.jp/",

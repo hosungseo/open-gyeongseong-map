@@ -186,6 +186,8 @@ export const WORDS = {
   "n.no": ["{n}번지", "{n}番地", "lot {n}"],
   "n.page": ["{n}쪽", "{n}頁", "p. {n}"],
   "unread": ["못 읽음", "読めず", "unread"],
+  "ketsuban": ["결번", "欠番", "missing lot no."],
+  "struck": ["말소", "抹消", "struck out"],
   "unread.in": ["못 읽음", "〔読めず〕", "[unread]"],
   "hangul.in": ["한글", "〔ハングル表記〕", "[written in hangul]"],
   "empty": ["빈칸", "空欄", "blank"],
