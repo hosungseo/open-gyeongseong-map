@@ -130,7 +130,7 @@ function Result({ play, onAgain }: { play: Play; onAgain: () => void }) {
   const { t, T, lang } = useLang();
   const right = play.questions.filter((q, i) => play.answers[i] === q.answer).length, hints = play.hints.filter(Boolean).length;
   const marks = play.questions.map((q, i) => (play.answers[i] === q.answer ? "⭕" : "❌")).join("");
-  const link = `${window.location.origin}${window.location.pathname}${lang === "ja" ? "?lang=ja" : ""}#page=quiz`;
+  const link = `${window.location.origin}${window.location.pathname}${lang === "ko" ? "" : `?lang=${lang}`}#page=quiz`;
   const text = [t("quiz.share.head"), t("quiz.share.score", { n: right, all: ROUND, h: hints }), marks, link].join("\n");
   const [said, setSaid] = useState<"" | "quiz.copied" | "quiz.copy.failed">("");
   const copy = async () => { try { await navigator.clipboard.writeText(text); setSaid("quiz.copied"); } catch { setSaid("quiz.copy.failed"); } };

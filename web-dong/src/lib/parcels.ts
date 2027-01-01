@@ -30,10 +30,13 @@ export function unpack(f: ParcelFile): Parcel[] {
   }));
 }
 
+import { latin, romanize } from "./romanize.ts";
+
 /** 1丁目 is 一丁目 in the ledger, and it writes 大平 for 太平. */
 const foldDong = (s: string, v: Record<string, string>) => foldHanja(s, v).replace(/[1-7](?=丁)/g, (d) => "一二三四五六七"[Number(d) - 1]).replaceAll("太平", "大平");
 /** Does the text name this dong, in hangul or in hanja of either form? */
-export const namesDong = (dong: string, hanja: string, q: string, v: Record<string, string>) => dong.includes(q) || (hanja !== "" && foldDong(hanja, v).includes(foldDong(q, v)));
+export const namesDong = (dong: string, hanja: string, q: string, v: Record<string, string>) => dong.includes(q) || (hanja !== "" && foldDong(hanja, v).includes(foldDong(q, v)))
+  || (/^[a-z0-9 -]+$/i.test(q) && /[a-z]/i.test(q) && latin(romanize(dong)).includes(latin(q)));
 
 export type Query = { name: string; dong: string; jibun: string };
 /** Filters every row; an exact name comes first, otherwise ledger order is kept. */

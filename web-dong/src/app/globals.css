@@ -13,7 +13,7 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .state { padding: 40px; font-size: 16px; }
 .app { height: 100vh; min-width: 1280px; display: flex; flex-direction: column; overflow: hidden; }
 
-.top { display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 20px; background: var(--card); border-bottom: 1px solid var(--line); flex: none; }
+.top { display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 20px; background: var(--card); border-bottom: 1px solid var(--line); flex: none; }
 .top h1 { font-size: 20px; font-weight: 700; white-space: nowrap; }
 .top nav { display: flex; gap: 4px; }
 .top nav button, .top nav a { white-space: nowrap; padding: 6px 10px; border-radius: 6px; font-weight: 500; color: inherit; text-decoration: none; }
@@ -23,7 +23,7 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .always span + span::before { content: "|"; margin-right: 14px; color: #a5aab2; }
 
 .langs { display: flex; flex: none; border: 1px solid #8d939c; border-radius: 6px; overflow: hidden; font-size: 13px; white-space: nowrap; }
-.langs button { padding: 3px 9px; }
+.langs button { padding: 3px 7px; }
 .langs [aria-pressed="true"] { background: var(--act); color: #fff; }
 
 .mapPage { flex: 1; min-height: 0; display: grid; grid-template: auto 1fr / minmax(0, 1fr) clamp(440px, 32vw, 580px); gap: 12px 16px; padding: 14px 20px 12px; }
@@ -183,6 +183,7 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 .ledgerBody { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr) auto 190px; gap: 16px; padding: 14px 20px; }
 .ledgerBody > ul { overflow-y: auto; padding: 4px; }
 .ledgerBody li button { display: grid; grid-template-columns: 46px 1fr; width: 100%; text-align: left; padding: 4px 8px; border-radius: 6px; }
+.ledgerBody li span { min-width: 0; overflow-wrap: anywhere; }
 .ledgerBody li small { grid-column: 1 / -1; color: var(--muted); }
 .ledgerBody li [aria-current="true"] { background: #e4e8ee; }
 .ledgerBody figure { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -264,23 +265,25 @@ button { transition: filter var(--t-press) var(--e-press); }
 html[data-wait] body { visibility: hidden; }
 html[lang="ja"] body { font-family: var(--font-ja), sans-serif; font-weight: 480; font-feature-settings: "palt"; word-break: normal; line-break: strict; }
 html[lang="ja"] .mk { font-family: var(--font-ja), sans-serif; }
+/* hanja of the ledger in the English screen come from the Japanese font */
+html[lang="en"] body { font-family: var(--font-pretendard), var(--font-ja), sans-serif; word-break: normal; }
 /* longer notices: a line of their own under the title */
-html[lang="ja"] .top { flex-wrap: wrap; align-content: center; gap: 0 28px; height: 70px; }
-html[lang="ja"] .top nav button { white-space: nowrap; padding: 4px 12px; }
-html[lang="ja"] .langs { margin-left: auto; }
-html[lang="ja"] .always { order: 1; flex-basis: 100%; margin: 3px 0 0; }
-html[lang="ja"] .mapPage { padding-top: 10px; row-gap: 8px; }
-html[lang="ja"] .modes button { padding: 3px 7px; }
-html[lang="ja"] .rows .name { min-width: 58px; }
-html[lang="ja"] .picked .rows :is(td, thead th) { padding-left: 3px; padding-right: 3px; }
-html[lang="ja"] .picked .pager { font-size: 12.5px; gap: 6px; }
-html[lang="ja"] .picked .pager button { white-space: nowrap; padding-left: 6px; padding-right: 6px; }
-html[lang="ja"] .picked .rows .cls { white-space: normal; word-break: keep-all; min-width: 88px; }
-html[lang="ja"] .rows thead th { word-break: keep-all; }
+html:is([lang="ja"], [lang="en"]) .top { flex-wrap: wrap; align-content: center; gap: 0 28px; height: 70px; }
+html:is([lang="ja"], [lang="en"]) .top nav button { white-space: nowrap; padding: 4px 12px; }
+html:is([lang="ja"], [lang="en"]) .langs { margin-left: auto; }
+html:is([lang="ja"], [lang="en"]) .always { order: 1; flex-basis: 100%; margin: 3px 0 0; }
+html:is([lang="ja"], [lang="en"]) .mapPage { padding-top: 10px; row-gap: 8px; }
+html:is([lang="ja"], [lang="en"]) .modes button { padding: 3px 7px; }
+html:is([lang="ja"], [lang="en"]) .rows .name { min-width: 58px; }
+html:is([lang="ja"], [lang="en"]) .picked .rows :is(td, thead th) { padding-left: 3px; padding-right: 3px; }
+html:is([lang="ja"], [lang="en"]) .picked .pager { font-size: 12.5px; gap: 6px; }
+html:is([lang="ja"], [lang="en"]) .picked .pager button { white-space: nowrap; padding-left: 6px; padding-right: 6px; }
+html:is([lang="ja"], [lang="en"]) .picked .rows .cls { white-space: normal; word-break: keep-all; min-width: 88px; }
+html:is([lang="ja"], [lang="en"]) .rows thead th { word-break: keep-all; }
 html[lang="ja"] :is(.notes p, .mapNote, .oldNote, .gapNote, .read li, .muted, .fact, .lotCard > p, .hint p, .same, .state) { font-feature-settings: normal; }
-html[lang="ja"] .tableWrap { font-size: 13px; }
-html[lang="ja"] .tableWrap :is(th, td) { padding: 5px 7px; }
-html[lang="ja"] .tableWrap thead th { white-space: normal; word-break: keep-all; vertical-align: bottom; line-height: 1.3; }
+html:is([lang="ja"], [lang="en"]) .tableWrap { font-size: 13px; }
+html:is([lang="ja"], [lang="en"]) .tableWrap :is(th, td) { padding: 5px 7px; }
+html:is([lang="ja"], [lang="en"]) .tableWrap thead th { white-space: normal; word-break: keep-all; vertical-align: bottom; line-height: 1.3; }
 
 /* Names */
 .top h1 small { margin-left: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
@@ -322,12 +325,12 @@ html[lang="ja"] .tableWrap thead th { white-space: normal; word-break: keep-all;
 .term.up [role="tooltip"] { top: auto; bottom: calc(100% + 6px); right: auto; left: 0; }
 .term:is(:hover, :focus-visible) { z-index: 9; }
 .term:is(:hover, :focus-visible) [role="tooltip"] { display: block; }
-html[lang="ja"] .three { margin: 6px 0 8px; }
-html[lang="ja"] .three :is(th, td) { padding-top: 4px; padding-bottom: 4px; }
-html[lang="ja"] .read li { padding: 3px 0; }
+html:is([lang="ja"], [lang="en"]) .three { margin: 6px 0 8px; }
+html:is([lang="ja"], [lang="en"]) .three :is(th, td) { padding-top: 4px; padding-bottom: 4px; }
+html:is([lang="ja"], [lang="en"]) .read li { padding: 3px 0; }
 .notes .span { grid-column: 1 / -1; }
 .notes .span p { margin-bottom: 2px; }
-html[lang="ja"] .whoPanel h2 { font-size: 16.5px; }
+html:is([lang="ja"], [lang="en"]) .whoPanel h2 { font-size: 16.5px; }
 
 /* Buildings and facilities of about 1912: thin lines over the lot colours */
 .ohmArea, .ohmLine { stroke: #6d1457; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
@@ -379,6 +382,11 @@ dialog.compare::backdrop { background: #0006; }
 
 .notes p { overflow-wrap: anywhere; }
 
+.price1913 { margin: 0 0 8px; padding: 6px 12px; font-size: 12.5px; border: 1px dashed #8d939c; border-radius: 8px; }
+.price1913 p:first-child { font-size: 14px; }
+.price1913 .muted { font-size: 11.5px; line-height: 1.45; }
+.price1913 a { color: var(--act); text-decoration: underline; text-underline-offset: 2px; }
+
 /* blind map quiz */
 .quiz { flex: 1; min-height: 0; overflow-y: auto; }
 .quizStart { max-width: 620px; margin: 56px auto; padding: 28px 32px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
@@ -394,6 +402,7 @@ dialog.compare::backdrop { background: #0006; }
 .quizSide h2 { font-size: 18px; font-weight: 500; margin: 4px 0 10px; }
 .quizSide h3 { font-size: 16px; margin: 2px 0; }
 .quizOptions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+html[lang="en"] .quizOptions { grid-template-columns: 1fr; gap: 6px; }
 .quizOptions button { padding: 9px 10px; border: 1px solid #8d939c; border-radius: 8px; font-weight: 500; }
 .quizOptions button:hover:not(:disabled) { background: #eceef1; }
 .quizOptions button:disabled { cursor: default; opacity: 0.55; }

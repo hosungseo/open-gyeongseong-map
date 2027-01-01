@@ -4,6 +4,7 @@ import { LazyMotion, MotionConfig, domMax } from "motion/react";
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BIG, inkOn, GROUPS, ROYAL, UNKNOWN, ranking, summarize } from "@/lib/derive";
 import { LangProvider, useLang } from "@/lib/lang";
+import { romanize } from "@/lib/romanize";
 import { n, say } from "@/lib/say";
 import type { Lang } from "@/lib/words";
 import { namesDong, unpack, type Parcel, type ParcelFile, type Query } from "@/lib/parcels";
@@ -29,7 +30,7 @@ import { StackBar } from "./StackBar";
 const PAGES = ["map", "find", "list", "quiz", "notes"] as const;
 type Page = (typeof PAGES)[number];
 /** Each language by its own name, whichever is on. */
-const LANGS: [Lang, string][] = [["ko", "한국어"], ["ja", "日本語"]];
+const LANGS: [Lang, string][] = [["ko", "한국어"], ["ja", "日本語"], ["en", "English"]];
 export type Mode = "lead" | string;
 
 function readHash() {
@@ -65,7 +66,7 @@ export default function App() {
   const [ledger, setLedger] = useState<Parcel | null>(null);
 
   // the page is built in Korean; the language of the address is taken over before the first picture (see layout.tsx)
-  useLayoutEffect(() => { if (new URLSearchParams(window.location.search).get("lang") === "ja") setLang("ja"); setShownLang(true); }, []);
+  useLayoutEffect(() => { const asked = new URLSearchParams(window.location.search).get("lang"); if (asked === "ja" || asked === "en") setLang(asked); setShownLang(true); }, []);
   useLayoutEffect(() => {
     if (!shownLang) return;
     const el = document.documentElement;
@@ -130,8 +131,8 @@ export default function App() {
   const pickLang = (next: Lang) => {
     if (next === lang || !view) return;
     // a dong name in the search is the same dong in the other language
-    const at = view.dongs.find((d) => query.dong !== "" && (d.dong === query.dong || d.hanja === query.dong));
-    if (page === "find" && at) { const find = { ...query, dong: next === "ko" ? at.dong : at.hanja }; setQuery(find); go({ find }, true); }
+    const at = view.dongs.find((d) => query.dong !== "" && (d.dong === query.dong || d.hanja === query.dong || romanize(d.dong) === query.dong));
+    if (page === "find" && at) { const find = { ...query, dong: next === "ko" ? at.dong : next === "en" ? romanize(at.dong) : at.hanja }; setQuery(find); go({ find }, true); }
     setLang(next);
   };
   const t = (key: Parameters<typeof say>[1]) => say(lang, key);

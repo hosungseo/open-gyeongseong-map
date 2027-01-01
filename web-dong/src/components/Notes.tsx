@@ -7,6 +7,7 @@ import type { Fact, View } from "@/lib/types";
 import { WORDS, type Word } from "@/lib/words";
 import ohm from "@/lib/ohmMeta.json";
 import eras from "@/lib/erasMeta.json";
+import price1913 from "@/lib/price1913.json";
 
 export default function Notes({ view }: { view: View }) {
   const { t, T, code, dong, comma, pct } = useLang();
@@ -34,6 +35,11 @@ export default function Notes({ view }: { view: View }) {
         <p>{T("n9.later", { late: n(ohm.late), dateOnly: n(ohm.dateOnly) })}</p>
         <p>{T("n9.offset")}</p>
         <p>{T("n9.card", { m: n(ohm.margin), k: n(ohm.onCard), lots: n(ohm.cardLots) })}</p>
+      </section>
+      <section className="span">
+        <h2>{t("n11.h")}</h2>
+        <p>{T("n11.what", { all: n(118), n: n(Object.keys(price1913).length) })}</p>
+        <p>{T("price.other")}</p>
       </section>
       <section className="span">
         <h2>{t("n10.h")}</h2>

@@ -10,10 +10,12 @@ export const n = (v: number) => nf.format(v);
 export function fill(text: string, v: Values = {}) {
   return text.replace(/\{(\w+)(?:\|(..))?\}/g, (_, k: string, pair?: string) => {
     if (!(k in v)) throw new Error(`no value for {${k}} in "${text}"`);
-    const s = String(v[k]); return pair ? s + particle(s, pair) : s;
+    const s = String(v[k]);
+    if (pair === "-s") return s === "1" ? "" : "s";
+    return pair ? s + particle(s, pair) : s;
   });
 }
-export const raw = (lang: Lang, key: Word): string => WORDS[key][lang === "ko" ? 0 : 1];
+export const raw = (lang: Lang, key: Word): string => WORDS[key][lang === "ko" ? 0 : lang === "ja" ? 1 : 2];
 /** A text as plain letters. */
 export const say = (lang: Lang, key: Word, v?: Values) => fill(raw(lang, key), v).replaceAll("**", "");
 /** The text of a code in the data. */

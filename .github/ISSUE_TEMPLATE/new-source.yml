@@ -1,49 +1,49 @@
-name: 새 사료 추가 / 新しい史料の追加
-description: 오픈경성맵에 쓸 지도·장부·문서 같은 새 근거를 알려 주실 때 / 地図・帳簿・文書などの新しい史料
+name: 새 사료 추가 / 新しい史料の追加 / Add a source
+description: 오픈경성맵에 쓸 지도·장부·문서 같은 새 근거를 알려 주실 때 / 地図・帳簿・文書などの新しい史料 / A new map, ledger or document
 title: "[사료] "
 labels: ["new-source"]
 body:
   - type: input
     id: name
     attributes:
-      label: 제목과 연도 / 題名と年
+      label: 제목과 연도 / 題名と年 / Title and year
     validations:
       required: true
   - type: input
     id: holder
     attributes:
-      label: 만든 곳·소장처 / 作成者・所蔵先
+      label: 만든 곳·소장처 / 作成者・所蔵先 / Maker and holder
     validations:
       required: true
   - type: input
     id: link
     attributes:
-      label: 누구나 열 수 있는 주소 / 公開アドレス
+      label: 누구나 열 수 있는 주소 / 公開アドレス / Public link
     validations:
       required: true
   - type: input
     id: license
     attributes:
-      label: 이용 조건 / 利用条件
+      label: 이용 조건 / 利用条件 / Licence
       description: 예) 공공누리 제1유형, Public Domain / 例：公共ヌリ第1類型、Public Domain
     validations:
       required: true
   - type: textarea
     id: covers
     attributes:
-      label: 어느 동·필지에 쓸 수 있나 / どの洞・町・土地に使えるか
+      label: 어느 동·필지에 쓸 수 있나 / どの洞・町・土地に使えるか / Which neighbourhoods or lots
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: 근거가 되는 쪽·도엽 / 根拠となる頁・図葉
+      label: 근거가 되는 쪽·도엽 / 根拠となる頁・図葉 / Pages or sheets
     validations:
       required: true
   - type: checkboxes
     id: checked
     attributes:
-      label: 확인 / 確認
+      label: 확인 / 確認 / Checks
       options:
-        - label: 원문을 직접 열어 확인했습니다. / 原本を自分で開いて確認しました。
+        - label: 원문을 직접 열어 확인했습니다. / 原本を自分で開いて確認しました。 / I opened the original myself.
           required: true
