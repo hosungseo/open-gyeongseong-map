@@ -653,3 +653,18 @@ dialog.reportBox::backdrop { background: #0006; }
 .quizThumbs svg { width: 100%; aspect-ratio: 1; }
 .quizThumbs path { fill: #eceef1; stroke: #17191c; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .quizEnd pre { font-size: 12.5px; }
+
+.seoFooter { background: var(--card); border-top: 1px solid var(--line); padding: 28px 20px 36px; color: var(--ink); font-size: 13.5px; line-height: 1.6; }
+.seoInner { max-width: 1280px; margin: 0 auto; display: grid; gap: 20px; }
+.seoFooter h2 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.seoIntro p + p { margin-top: 6px; }
+.seoMeta, .seoSource { color: var(--muted); font-size: 12.5px; }
+.seoLinks { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; }
+.seoLinks a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.seoFaq dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 24px; }
+.seoFaq dt { font-weight: 700; margin-bottom: 2px; }
+.seoFaq dd { color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) {
+  .seoFooter { padding: 20px 14px 28px; }
+  .seoFaq dl { grid-template-columns: 1fr; }
+}

@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { JSON_LD, SITE } from "@/lib/seo";
 import { WORDS } from "@/lib/words";
 import "./globals.css";
 
@@ -19,22 +20,40 @@ const noto = localFont({ src: "./fonts/NotoSansJP.subset.woff2", weight: "400 70
 const TITLES = { ja: `${WORDS.title[1]} | ${WORDS.subtitle[1]}`, en: `${WORDS.title[2]} | ${WORDS.subtitle[2]}` };
 const EARLY = `const l=new URLSearchParams(location.search).get("lang"),t=${JSON.stringify(TITLES)};if(l==="ja"||l==="en"){document.documentElement.lang=l;document.documentElement.setAttribute("data-wait","");document.title=t[l]}`;
 
-/** The published copy is a trial address: ask search engines to stay out (vercel.json sends the same as a header). */
-const SITE = "https://open-gyeongseong-map.vercel.app";
-// one static page for the three languages, so the card a link shows names itself in all three
 const CARD_TITLE = WORDS.title.join(" · "), CARD_TEXT = WORDS.subtitle.join(" · ");
 const card = { url: "/og.jpg", width: 1200, height: 630, alt: CARD_TITLE };
+
 export const metadata = {
   metadataBase: new URL(SITE),
-  openGraph: { type: "website" as const, url: SITE, siteName: CARD_TITLE, title: CARD_TITLE, description: CARD_TEXT, images: [card] },
+  title: `${WORDS.title[0]} | ${WORDS.subtitle[0]}`,
+  description: WORDS.about[0],
+  alternates: {
+    canonical: `${SITE}/`,
+    languages: {
+      ko: `${SITE}/`,
+      ja: `${SITE}/?lang=ja`,
+      en: `${SITE}/?lang=en`,
+      "x-default": `${SITE}/`,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+  },
+  openGraph: { type: "website" as const, url: `${SITE}/`, siteName: CARD_TITLE, title: CARD_TITLE, description: CARD_TEXT, images: [card] },
   twitter: { card: "summary_large_image" as const, title: CARD_TITLE, description: CARD_TEXT, images: [card.url] },
-  ...(process.env.NEXT_PUBLIC_PUBLISH === "1" ? { robots: { index: false, follow: false, noarchive: true } } : {}),
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko" className={`${pretendard.variable} ${noto.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: EARLY }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: EARLY }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+      </head>
       <body>{children}</body>
     </html>
   );
