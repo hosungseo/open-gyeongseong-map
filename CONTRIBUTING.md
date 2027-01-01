@@ -1,4 +1,4 @@
-# 오류·사료 제보 원칙 / 報告の原則 / Contributing
+# 오픈경성맵 오류·사료 제보 원칙 / 報告の原則 / Contributing
 
 ## 근거 없이는 고치지 않습니다
 
@@ -39,4 +39,4 @@ AI의 도움을 받아도 됩니다. 다만 **보내는 사람이 원문을 직�
 
 ## English (summary)
 
-A change needs evidence a person can check: ledger management number, page and line; cadastral sheet number; or a citable public source with its licence. AI help is fine only if you opened the original yourself. Non-existent pages or quotations, dead links and unsupported guesses are closed. No present owners, descendants or personal data.
+Contributing to Open Gyeongseong Map (オープン京城マップ). A change needs evidence a person can check: ledger management number, page and line; cadastral sheet number; or a citable public source with its licence. AI help is fine only if you opened the original yourself. Non-existent pages or quotations, dead links and unsupported guesses are closed. No present owners, descendants or personal data.

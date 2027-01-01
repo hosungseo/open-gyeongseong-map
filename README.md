@@ -1,6 +1,6 @@
-# 경성복덕방 · 京城福徳房 · Gyeongseong Real-Estate Office
+# 오픈경성맵 · オープン京城マップ · Open Gyeongseong Map
 
-https://github.com/hosungseo/gyeongseong-bokdeokbang
+https://github.com/hosungseo/open-gyeongseong-map
 
 1912년 토지조사부에 적힌 경성(지금의 서울) 땅 주인을 동마다 살펴보는 개인 실험 도구입니다. **정부 공식 서비스가 아니며, 땅을 사고파는 곳도 아닙니다.** 값은 AI가 읽었고 사람 확인 전입니다. 당시 기록이며 지금 소유자와 관계없습니다.
 
@@ -37,6 +37,12 @@ The National Archives page scans of the ledgers and cadastral sheets are **not**
 ## 이 저장소는
 
 작업 저장소의 git 이력을 옮기지 않고, 공개해도 되는 파일만 새로 담아 만듭니다.
+
+## 라이선스 · ライセンス · License
+
+코드는 [MIT](LICENSE)입니다. 자료와 글꼴은 [DATA-LICENSE.md](DATA-LICENSE.md)를 따릅니다.
+コードは MIT、データとフォントは DATA-LICENSE.md に従います。
+Code is MIT; data and fonts follow DATA-LICENSE.md.
 
 ## 출처 · 出典 · Sources
 
