@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { lead, mapColor } from "@/lib/derive";
 import { type Say, useLang } from "@/lib/lang";
-import { namesDong } from "@/lib/parcels";
+import { findDongs } from "@/lib/parcels";
 import { n } from "@/lib/say";
 import type { Dong, LotIndex } from "@/lib/types";
 
@@ -27,7 +27,8 @@ export default function DongList({ variants, lots, dongs, onPick }: { variants: 
   const [q, setQ] = useState("");
   const rows = useMemo(() => {
     const get = COLS.find((c) => c.key === sort.key)!.get;
-    return dongs.filter((d) => (d.bu + code("bu", d.bu)).includes(q.trim()) || (d.dong + d.bu).includes(q.trim()) || namesDong(d.dong, d.hanja, q.trim(), variants)).sort((a, b) => {
+    const found = findDongs(dongs.map((d) => d.dong), dongs.map((d) => d.hanja), q.trim(), variants);
+    return dongs.filter((d, i) => (d.bu + code("bu", d.bu)).includes(q.trim()) || (d.dong + d.bu).includes(q.trim()) || found[i]).sort((a, b) => {
       const x = get(a), y = get(b);
       if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1; // missing values always last
       const c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), lang);

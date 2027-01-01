@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/lang";
+import Report from "./Report";
 import { n } from "@/lib/say";
 import { strip, type Parcel, type ParcelFile } from "@/lib/parcels";
 
@@ -9,8 +10,8 @@ import { strip, type Parcel, type ParcelFile } from "@/lib/parcels";
 const PUBLISHED = process.env.NEXT_PUBLIC_PUBLISH === "1";
 
 /** The ledger scan with one row outlined, beside the values the AI read from it. */
-export default function LedgerDialog({ start, rows, file, dongNames, books, onClose }: {
-  start: Parcel; rows: Parcel[]; file: ParcelFile; dongNames: string[]; books: string[]; onClose: () => void;
+export default function LedgerDialog({ start, rows, file, dongNames, books, eids, onClose }: {
+  start: Parcel; rows: Parcel[]; file: ParcelFile; dongNames: string[]; books: string[]; /** Neighbourhood ids, for the report form. */ eids: string[]; onClose: () => void;
 }) {
   const { ko, t, T, code, dong, book, jimokBoth, comma } = useLang();
   const ref = useRef<HTMLDialogElement>(null);
@@ -33,7 +34,7 @@ export default function LedgerDialog({ start, rows, file, dongNames, books, onCl
   const outline = pts && <polygon points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="#c2185b" strokeWidth={14} />;
   const read = (s: string) => book(s) || t("unread");
   return (
-    <dialog ref={ref} className="ledger" aria-labelledby="ledger-title" onClose={onClose}
+    <dialog ref={ref} className="ledger" aria-labelledby="ledger-title" onClose={(e) => { if (e.target === e.currentTarget) onClose(); }}
       onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); step(1); } if (e.key === "ArrowUp") { e.preventDefault(); step(-1); } }}>
       <header>
         <h2 id="ledger-title">{t("scan.title", { dong: dong(dongNames[row.dongAt]), no: book(row.jibun) })}</h2>
@@ -71,6 +72,14 @@ export default function LedgerDialog({ start, rows, file, dongNames, books, onCl
           <dt>{t("scan.group")}</dt><dd>{code("class", row.cls)}</dd>
           <dt>{t("tab.shared")}</dt><dd>{t(row.shared ? "yes" : "no")}</dd>
           <dt>{t("card.flags")}</dt><dd>{row.marks.map((m) => code("flag", m)).join(comma) || t("none")}</dd>
+          <dt className="wide">
+            <Report key={row.id} form={() => ({
+              title: t("report.title", { what: `${dong(dongNames[row.dongAt])} ${t("n.no", { n: book(row.jibun) })}` }),
+              target: [[t("report.kind"), t("report.kind.lot")], [t("report.id"), `${eids[row.dongAt]}-${row.id}`], [t("col.dong"), dong(dongNames[row.dongAt])], [t("col.jibun"), book(row.jibun)]],
+              current: [[t("card.name"), read(row.name)], [t("col.jimok"), jimokBoth(row.jimok) || t("unread")], [t("card.area"), row.area === null ? t("unread") : t("n.pyeong", { n: n(row.area) })], [t("scan.address"), book(row.address) || t("empty")], [t("report.address"), window.location.href]],
+              source: [t("report.ledger", { book: books[row.dongAt], page: row.page })],
+            })} />
+          </dt>
         </dl>
       </div>
     </dialog>

@@ -11,7 +11,7 @@ import { GROUPS, groupOf, lead, tint } from "@/lib/derive";
 import meta from "@/lib/erasMeta.json";
 import { useLang } from "@/lib/lang";
 import { ringsOfPath, toLngLat } from "@/lib/lookup.mjs";
-import { CAMERA_DONGS } from "@/lib/presets";
+import { CAMERA_DONGS, FIRST } from "@/lib/presets";
 import price1913 from "@/lib/price1913.json";
 import { n } from "@/lib/say";
 import type { View } from "@/lib/types";
@@ -20,14 +20,20 @@ maplibre.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.
 
 const METRICS = ["price", "lead", "조선인", "일본인", "국유지"] as const;
 type Metric = (typeof METRICS)[number];
-const VIEWS: { id: "city" | "jongno" | "yongsan"; metric: Metric; dongs: string[] | null; pitch: number; bearing: number; zoom: number }[] = [
-  { id: "city", metric: "price", dongs: null, pitch: 52, bearing: -12, zoom: 0.75 },
-  { id: "jongno", metric: "price", dongs: CAMERA_DONGS.jongno, pitch: 55, bearing: 24, zoom: -0.45 },
-  { id: "yongsan", metric: "lead", dongs: CAMERA_DONGS.yongsan, pitch: 52, bearing: -28, zoom: 0.1 },
+const VIEWS: { id: "city" | "jongno" | "yongsan"; dongs: string[] | null; pitch: number; bearing: number; zoom: number }[] = [
+  { id: "city", dongs: null, pitch: 52, bearing: -12, zoom: 0.75 },
+  { id: "jongno", dongs: CAMERA_DONGS.jongno, pitch: 55, bearing: 24, zoom: -0.45 },
+  { id: "yongsan", dongs: CAMERA_DONGS.yongsan, pitch: 52, bearing: -28, zoom: 0.1 },
 ];
 const prices = price1913 as unknown as Record<string, [string, number, string] | undefined>;
-/** A range is drawn at its upper figure, and said in the legend. */
-const top = (v: string) => Number(v.split("-").at(-1));
+/** A range is drawn at its middle figure, in its own colour, so it does not pass for a high price. */
+const middle = (v: string) => { const p = v.split("-").map(Number); return p.length > 1 ? (p[0] + p[1]) / 2 : p[0]; };
+const RANGE_COLOR = "#9a86b8";
+/** Whose names stand first when names would cover one another: the two main streets of the town. */
+const readHash = () => {
+  const q = new URLSearchParams(window.location.hash.slice(1));
+  return { metric: METRICS.find((k) => k === q.get("m")) ?? "price", view: VIEWS.find((v) => v.id === q.get("v"))?.id ?? "city" };
+};
 const PRICE_STEPS: [number, string][] = [[100, "#7a1d3a"], [50, "#c2453f"], [25, "#e98b3a"], [10, "#f2c14e"], [0, "#f7e7b0"]];
 const priceColor = (v: number) => PRICE_STEPS.find(([min]) => v >= min)![1];
 const HIGH = { price: 3.5, share: 6 }; // metres of column per yen, per percent
@@ -54,19 +60,20 @@ async function ground(): Promise<HTMLCanvasElement> {
 export default function Map3D({ view, onDong }: { view: View; onDong: (eid: string) => void }) {
   const { t, T, code, dong, pct } = useLang();
   const box = useRef<HTMLDivElement>(null), map = useRef<maplibre.Map | null>(null);
-  const [metric, setMetric] = useState<Metric>("price"), [at, setAt] = useState<(typeof VIEWS)[number]["id"]>("city");
+  const [metric, setMetric] = useState<Metric>(() => readHash().metric), [at, setAt] = useState<(typeof VIEWS)[number]["id"]>(() => readHash().view);
+  const hover = useRef<maplibre.Popup | null>(null), said = useRef<(eid: string) => string>(() => "");
   const [ready, setReady] = useState(false), [failed, setFailed] = useState(false), [picked, setPicked] = useState<string | null>(null);
 
   const dongs = useMemo(() => view.dongs.map((d) => {
     const shape = view.map.shapes.find((s) => s.eid === d.eid)!, p = prices[d.eid], l = lead(d);
     return { d, shape, price: p ? p[0] : null, lead: l.first };
   }), [view]);
-  const valueOf = (x: (typeof dongs)[number], m: Metric) => (m === "price" ? (x.price === null ? null : top(x.price)) : m === "lead" ? x.lead.area_pct ?? 0 : x.d.groups[m].area_pct ?? 0);
+  const valueOf = (x: (typeof dongs)[number], m: Metric) => (m === "price" ? (x.price === null ? null : middle(x.price)) : m === "lead" ? x.lead.area_pct ?? 0 : x.d.groups[m].area_pct ?? 0);
   const features = useMemo(() => (m: Metric) => ({
     type: "FeatureCollection" as const,
     features: dongs.map((x) => {
       const v = valueOf(x, m);
-      const color = v === null ? "#c9ced6" : m === "price" ? priceColor(v) : m === "lead" ? groupOf(x.lead.key).color : tint(groupOf(m).color, 0.25 + (0.75 * v) / 100);
+      const color = v === null ? "#c9ced6" : m === "price" ? (x.price!.includes("-") ? RANGE_COLOR : priceColor(v)) : m === "lead" ? groupOf(x.lead.key).color : tint(groupOf(m).color, 0.25 + (0.75 * v) / 100);
       return {
         type: "Feature" as const, properties: { eid: x.d.eid, color, height: v === null ? 0 : v * (m === "price" ? HIGH.price : HIGH.share) },
         geometry: { type: "MultiPolygon" as const, coordinates: ringsOfPath(x.shape.path).map((r) => { const ring = []; for (let i = 0; i < r.length; i += 2) ring.push(toLngLat(r[i], r[i + 1])); ring.push(ring[0]); return [ring]; }) },
@@ -76,7 +83,7 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
 
   const go = (id: (typeof VIEWS)[number]["id"], duration = 900) => {
     const v = VIEWS.find((x) => x.id === id)!, m = map.current;
-    setAt(id); setMetric(v.metric); setPicked(null);
+    setAt(id); setPicked(null);
     if (!m) return;
     const boxes = view.map.shapes.filter((s) => !v.dongs || v.dongs.includes(view.dongs.find((d) => d.eid === s.eid)!.dong)).map((s) => s.box);
     const west = Math.min(...boxes.map((b) => b[0])), north = Math.min(...boxes.map((b) => b[1])), east = Math.max(...boxes.map((b) => b[2])), south = Math.max(...boxes.map((b) => b[3]));
@@ -105,14 +112,28 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
       m.addSource("dongs", { type: "geojson", data: features("price") });
       m.addLayer({ id: "edges", type: "line", source: "dongs", paint: { "line-color": "#4a505a", "line-width": 0.8 } });
       m.addLayer({ id: "columns", type: "fill-extrusion", source: "dongs", paint: { "fill-extrusion-color": ["get", "color"], "fill-extrusion-height": ["get", "height"], "fill-extrusion-opacity": 0.88 } });
-      m.on("click", "columns", (e) => setPicked((e.features?.[0]?.properties?.eid as string) ?? null));
-      m.on("mouseenter", "columns", () => { m.getCanvas().style.cursor = "pointer"; });
-      m.on("mouseleave", "columns", () => { m.getCanvas().style.cursor = ""; });
+      // a click on bare ground closes the card
+      m.on("click", (e) => setPicked((m.queryRenderedFeatures(e.point, { layers: ["columns"] })[0]?.properties?.eid as string) ?? null));
+      hover.current = new maplibre.Popup({ closeButton: false, closeOnClick: false, className: "tip3d" });
+      m.on("mousemove", "columns", (e) => { m.getCanvas().style.cursor = "pointer"; hover.current!.setLngLat(e.lngLat).setText(said.current(e.features![0].properties!.eid as string)).addTo(m); });
+      m.on("mouseleave", "columns", () => { m.getCanvas().style.cursor = ""; hover.current?.remove(); });
       setReady(true);
-      go("city", 0);
+      go(readHash().view, 0);
     });
     return () => { off = true; map.current = null; m.remove(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // the chosen figure and viewpoint are kept in the address, so a scene can be passed on as a link
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.hash.slice(1));
+    q.set("page", "3d"); q.set("m", metric); q.set("v", at);
+    history.replaceState(null, "", `#${q}`);
+  }, [metric, at]);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setPicked(null); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, []);
 
   // the columns and the names on top of the tallest ones follow the chosen figure and language
   useEffect(() => {
@@ -121,7 +142,7 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
     (m.getSource("dongs") as maplibre.GeoJSONSource).setData(features(metric));
     const within = VIEWS.find((x) => x.id === at)!.dongs;
     const named = dongs.filter((x) => valueOf(x, metric) !== null && (metric === "price" || x.d.area_pyeong > 40000) && (!within || within.includes(x.d.dong)))
-      .sort((a, b) => valueOf(b, metric)! - valueOf(a, metric)!).slice(0, within ? 10 : 14);
+      .sort((a, b) => Number(FIRST.includes(b.d.dong)) - Number(FIRST.includes(a.d.dong)) || valueOf(b, metric)! - valueOf(a, metric)!).slice(0, within ? 12 : 16);
     const markers = named.map((x) => {
       const el = document.createElement("div"), v = valueOf(x, metric)!;
       el.className = "label3d";
@@ -130,14 +151,15 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
     });
     // a marker sits on the ground; lift it by the height of its column as seen from this camera
     const lift = () => {
-      const perPixel = (40075016.7 * Math.cos((m.getCenter().lat * Math.PI) / 180)) / (512 * 2 ** m.getZoom());
-      const taken: DOMRect[] = [];
-      for (const { marker, high } of markers) marker.setOffset([0, -(high / perPixel) * Math.sin((m.getPitch() * Math.PI) / 180)]);
-      for (const { marker } of markers) {
-        const el = marker.getElement(), r = el.getBoundingClientRect();
-        const covered = taken.some((b) => r.left < b.right + 2 && r.right > b.left - 2 && r.top < b.bottom + 2 && r.bottom > b.top - 2);
-        el.style.visibility = covered ? "hidden" : "visible";
-        if (!covered) taken.push(r);
+      const perPixel = (40075016.7 * Math.cos((m.getCenter().lat * Math.PI) / 180)) / (512 * 2 ** m.getZoom()), tilt = Math.sin((m.getPitch() * Math.PI) / 180);
+      const taken: number[][] = [];
+      for (const { marker, high } of markers) {
+        const p = m.project(marker.getLngLat()), el = marker.getElement(), w = el.offsetWidth, h = el.offsetHeight, up = -(high / perPixel) * tilt;
+        // on the column, else one, two or three lines above it
+        const free = [0, 1, 2, 3].map((k) => up - k * (h + 2)).find((dy) => !taken.some(([l, t, r, b]) => p.x - w / 2 < r + 2 && p.x + w / 2 > l - 2 && p.y + dy - h < b + 2 && p.y + dy > t - 2));
+        el.style.visibility = free === undefined ? "hidden" : "visible";
+        marker.setOffset([0, free ?? up]);
+        if (free !== undefined) taken.push([p.x - w / 2, p.y + free - h, p.x + w / 2, p.y + free]);
       }
     };
     lift();
@@ -147,6 +169,11 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
     return () => { m.off("move", lift); for (const { marker } of markers) marker.remove(); };
   }, [metric, at, ready, t]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const yen = (v: string) => (v.includes("-") ? t("price.range", { a: v.split("-")[0], b: v.split("-")[1] }) : t("price.value", { v }));
+  said.current = (eid) => {
+    const x = dongs.find((y) => y.d.eid === eid)!;
+    return `${dong(x.d.dong)} · ${metric === "price" ? (x.price === null ? t("m3.nodata") : yen(x.price)) : metric === "lead" ? `${code("group", x.lead.key)} ${pct(x.lead.area_pct)}` : pct(x.d.groups[metric].area_pct)}`;
+  };
   const chosen = picked ? dongs.find((x) => x.d.eid === picked)! : null;
   const priced = dongs.filter((x) => x.price !== null).length;
   return (
@@ -180,7 +207,7 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
             ? PRICE_STEPS.map(([min, c], i) => <span key={c}><i className="sw" style={{ background: c }} />{i ? t("m3.step", { a: String(min), b: String(PRICE_STEPS[i - 1][0]) }) : t("m3.step.top", { a: String(min) })}</span>)
             : metric === "lead" ? GROUPS.filter((g) => dongs.some((x) => x.lead.key === g.key)).map((g) => <span key={g.key}><i className="sw" style={{ background: g.color }} />{code("group", g.key)}</span>)
               : [10, 40, 70, 100].map((v) => <span key={v}><i className="sw" style={{ background: tint(groupOf(metric).color, 0.25 + (0.75 * v) / 100) }} />{pct(v)}</span>)}
-          {metric === "price" && <span><i className="sw" style={{ background: "#c9ced6" }} />{t("m3.nodata")}</span>}
+          {metric === "price" && <><span><i className="sw" style={{ background: RANGE_COLOR }} />{t("m3.range")}</span><span><i className="sw" style={{ background: "#c9ced6" }} />{t("m3.nodata")}</span></>}
         </div>
         <p className="m3Source">{t("m3.source")}</p>
         {chosen && (

@@ -5,9 +5,10 @@ import { type CSSProperties, lazy, Suspense, useCallback, useEffect, useLayoutEf
 import { BIG, inkOn, GROUPS, ROYAL, UNKNOWN, ranking, summarize } from "@/lib/derive";
 import { LangProvider, useLang } from "@/lib/lang";
 import { romanize } from "@/lib/romanize";
+import { modernNames, modernOf } from "@/lib/modern";
 import { n, say } from "@/lib/say";
 import type { Lang } from "@/lib/words";
-import { namesDong, unpack, type Parcel, type ParcelFile, type Query } from "@/lib/parcels";
+import { findDongs, unpack, type Parcel, type ParcelFile, type Query } from "@/lib/parcels";
 import type { Dong, View } from "@/lib/types";
 import { findName, KINDS, type Kind, type PlaceFile } from "@/lib/who";
 import DongList from "./DongList";
@@ -144,12 +145,13 @@ export default function App() {
   };
   const t = (key: Parameters<typeof say>[1]) => say(lang, key);
   const draw: Draw | null = areaOn && !picked && !who ? { tool, area, drawing, cleared, onArea: (a) => { setArea(a); if (!a) setCleared((c) => c + 1); }, onTool: (k) => { setTool(k); setArea(null); }, onDrawing: setDrawing } : null;
-  const toggleArea = () => { if (draw) { setAreaOn(false); setArea(null); } else { setAreaOn(true); go({ dong: null, who: "" }); } };
+  // opening a neighbourhood or a name leaves the drawing mode, so closing it returns to the ordinary screen
+  useEffect(() => { if (picked || who) { setAreaOn(false); setArea(null); } }, [picked, who]);
+  const toggleArea = () => { if (draw) { setAreaOn(false); setArea(null); } else { go({ dong: null, who: "" }); setTimeout(() => setAreaOn(true), 0); } };
 
   return (
     <LangProvider lang={lang} dongs={view?.dongs}>
       <title>{`${say(lang, "title")} | ${say(lang, "subtitle")}`}</title><meta name="description" content={say(lang, "about")} />
-      <meta property="og:title" content={`${say(lang, "title")} | ${say(lang, "subtitle")}`} /><meta property="og:description" content={say(lang, "about")} /><meta property="og:type" content="website" />
     <LazyMotion features={domMax} strict><MotionConfig reducedMotion="user">
     <div className="app" style={cssTimes as CSSProperties}>
       <header className="top">
@@ -204,7 +206,7 @@ export default function App() {
         ? <FindPage rows={rows} file={file} dongNames={names} hanja={hanja} q={query} onQuery={(find) => { setQuery(find); go({ find }, true); }} onOpen={setLedger} onMap={(name, kind) => go({ page: "map", dong: null, who: name, kind })} />
         : <p className="state">{t("state.rows")}</p>)}
       {cmp && view && dong && page === "map" && <Compare view={view} rows={rows} eid={dong.eid} lot={lot} onClose={() => go({ cmp: false })} />}
-      {ledger && view && rows && file && <LedgerDialog start={ledger} rows={rows} file={file} dongNames={names} books={books} onClose={() => setLedger(null)} />}
+      {ledger && view && rows && file && <LedgerDialog start={ledger} rows={rows} file={file} dongNames={names} books={books} eids={view.dongs.map((d) => d.eid)} onClose={() => setLedger(null)} />}
     </div>
     </MotionConfig></LazyMotion>
     </LangProvider>
@@ -243,10 +245,11 @@ function Headline({ view, sum, dropBig, onDrop }: { view: View; sum: ReturnType<
 }
 
 function DongSearch({ dongs, variants, onPick }: { dongs: Dong[]; variants: Record<string, string>; onPick: (eid: string) => void }) {
-  const { t, code, dong } = useLang();
+  const { t, code, dong, lang } = useLang();
   const [q, setQ] = useState("");
   const [at, setAt] = useState(0);
-  const hits = q.trim() ? dongs.filter((d) => namesDong(d.dong, d.hanja, q.trim(), variants)).slice(0, 8) : [];
+  const found = q.trim() ? findDongs(dongs.map((d) => d.dong), dongs.map((d) => d.hanja), q.trim(), variants) : [];
+  const hits = dongs.filter((_, i) => found[i]).slice(0, 8);
   const choose = (d: Dong) => { onPick(d.eid); setQ(""); };
   return (
     <div className="search">
@@ -263,7 +266,7 @@ function DongSearch({ dongs, variants, onPick }: { dongs: Dong[]; variants: Reco
       {q.trim() && (
         <ul id="dong-hits" role="listbox">
           {hits.map((d, i) => (
-            <li key={d.eid} id={`hit-${d.eid}`} role="option" aria-selected={i === at} onMouseDown={(e) => { e.preventDefault(); choose(d); }}>{dong(d.dong)} <span>{code("bu", d.bu)}</span></li>
+            <li key={d.eid} id={`hit-${d.eid}`} role="option" aria-selected={i === at} onMouseDown={(e) => { e.preventDefault(); choose(d); }}>{dong(d.dong)} <span>{code("bu", d.bu)}{modernOf(d.dong).length > 0 && ` · ${t("dong.today", { names: modernNames(d.dong, lang).slice(0, 2).join(", ") })}`}</span></li>
           ))}
           {!hits.length && <li className="none">{t("search.none", { q: q.trim() })}</li>}
         </ul>

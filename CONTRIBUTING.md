@@ -29,6 +29,26 @@ AI의 도움을 받아도 됩니다. 다만 **보내는 사람이 원문을 직�
 - 이름만 보고 어떤 사람이라고 판단하거나 사람을 평가·분류하는 내용. 같은 이름이 같은 사람이라는 뜻은 아닙니다
 - 이용 조건을 알 수 없는 사료 파일 첨부(링크와 소장처만 적어 주십시오)
 
+## 정오표 `errata.csv`로 제안하기 (Pull request)
+
+지도의 데이터는 원자료에서 다시 만들어지므로 `web-dong/public/data/`를 직접 고치지 말고, 저장소 맨 위의 `errata.csv`에 **한 칸에 한 줄씩** 덧붙여 Pull request를 보내 주십시오. 확인한 줄만 원자료에 반영하며, 반영 전에는 지도가 바뀌지 않습니다.
+
+| 열 | 적는 것 |
+|---|---|
+| `record_id` | 화면의 「오류 제보」에 나오는 기록 번호. 없는 땅은 비워 둡니다 |
+| `dong`, `jibun` | 1912년 동 이름(한자 또는 한글)과 지번 |
+| `field` | `owner`, `jibun`, `category`, `area`, `boundary`, `other` 중 하나 |
+| `current_value`, `proposed_value` | 지금 값과 원문에 적힌 값 |
+| `evidence_source` | 토지조사부 관리번호, 도엽 번호, 또는 사료 제목·연도 (**필수**) |
+| `evidence_location` | 쪽·면·줄, 또는 도면 위 자리 (**필수**) |
+| `evidence_url` | 누구나 열 수 있는 주소 (있을 때) |
+| `reporter` | GitHub 아이디나 적고 싶은 이름 (비워도 됩니다) |
+| `status` | 새 제안은 `new`. 이후 `accepted`, `rejected`, `unclear`는 관리자가 적습니다 |
+
+쉼표나 줄바꿈이 든 값은 큰따옴표로 감쌉니다. 파일은 UTF-8입니다.
+
+*English:* propose a correction by adding one line per value to `errata.csv` in a pull request; `evidence_source` and `evidence_location` are required and `status` starts as `new`. *日本語:* 訂正は `errata.csv` に1項目1行で追加して Pull request を送ってください。`evidence_source` と `evidence_location` は必須、`status` は `new` です。
+
 ## 코드 기여
 
 화면 글은 `web-dong/src/lib/words.ts`에 한국어·일본어·영어를 함께 넣습니다. `pnpm typecheck`가 통과해야 합니다. 무거운 프레임워크나 빌드 단계를 새로 들이지 않습니다.

@@ -9,7 +9,7 @@ import ohm from "@/lib/ohmMeta.json";
 import eras from "@/lib/erasMeta.json";
 import price1913 from "@/lib/price1913.json";
 import { NoteList } from "./Records";
-import { notesForTopic } from "@/lib/records";
+import { FACILITIES, notesForTopic } from "@/lib/records";
 
 export default function Notes({ view }: { view: View }) {
   const { t, T, code, dong, comma, pct } = useLang();
@@ -28,7 +28,7 @@ export default function Notes({ view }: { view: View }) {
       </section>
       <section className="span">
         <h2>{t("n8.h")}</h2>
-        {(["n8.use", "n8.ledger", "n8.map", "n8.report", "n8.quiz", "n8.font"] as const).map((k) => <p key={k}>{T(k)}</p>)}
+        {(["n8.use", "n8.ledger", "n8.map", "n8.report", "n8.books", "n8.quiz", "n8.font"] as const).map((k) => <p key={k}>{T(k)}</p>)}
       </section>
       <section className="span">
         <h2>{t("n9.h")}</h2>
@@ -46,16 +46,22 @@ export default function Notes({ view }: { view: View }) {
       </section>
       <section className="span">
         <h2>{t("n13.h")}</h2>
+        <p className="muted">{t("records.ai")}</p>
         <NoteList notes={notesForTopic("state")} />
       </section>
       <section className="span">
         <h2>{t("n14.h")}</h2>
+        <p className="muted">{t("records.ai")}</p>
         <NoteList notes={notesForTopic("trade")} />
       </section>
       <section className="span">
         <h2>{t("n11.h")}</h2>
         <p>{T("n11.what", { all: n(118), n: n(Object.keys(price1913).length) })}</p>
         <p>{T("price.other")}</p>
+      </section>
+      <section className="span">
+        <h2>{t("n15.h")}</h2>
+        <p>{T("n15.what", { all: n(93), n: n(Object.values(FACILITIES).reduce((a, l) => a + l!.length, 0)) })}</p>
       </section>
       <section className="span">
         <h2>{t("n10.h")}</h2>

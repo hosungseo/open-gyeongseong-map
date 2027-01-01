@@ -13,6 +13,7 @@ import LotCard from "./LotCard";
 import Report from "./Report";
 import { FacilityFold, RecordFold } from "./Records";
 import { notesForDong } from "@/lib/records";
+import { modernNames, modernOf } from "@/lib/modern";
 import price1913 from "@/lib/price1913.json";
 import CompareButton from "./CompareButton";
 import Num from "./Num";
@@ -58,6 +59,7 @@ export default function DongPanel({ dong: d, index, lot, onLot, old, loose, miss
         <CompareButton />
         <button className="close" onClick={onClose} aria-label={t("dong.close")}>✕</button>
       </div>
+      {modernOf(d.dong).length > 0 && <p className="todayLine">{L.lang === "en" && <span lang="ja">{d.hanja} · </span>}{t("dong.today", { names: modernNames(d.dong, L.lang).slice(0, 3).join(L.comma) })}</p>}
       <p className="leadLine">
         {T("dong.lead", { name: code("group", l.first.key), pct: pct(l.first.area_pct) })}
         {l.underHalf && t("dong.half")}

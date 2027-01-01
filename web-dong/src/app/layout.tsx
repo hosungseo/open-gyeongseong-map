@@ -20,7 +20,16 @@ const TITLES = { ja: `${WORDS.title[1]} | ${WORDS.subtitle[1]}`, en: `${WORDS.ti
 const EARLY = `const l=new URLSearchParams(location.search).get("lang"),t=${JSON.stringify(TITLES)};if(l==="ja"||l==="en"){document.documentElement.lang=l;document.documentElement.setAttribute("data-wait","");document.title=t[l]}`;
 
 /** The published copy is a trial address: ask search engines to stay out (vercel.json sends the same as a header). */
-export const metadata = process.env.NEXT_PUBLIC_PUBLISH === "1" ? { robots: { index: false, follow: false, noarchive: true } } : {};
+const SITE = "https://open-gyeongseong-map.vercel.app";
+// one static page for the three languages, so the card a link shows names itself in all three
+const CARD_TITLE = WORDS.title.join(" · "), CARD_TEXT = WORDS.subtitle.join(" · ");
+const card = { url: "/og.jpg", width: 1200, height: 630, alt: CARD_TITLE };
+export const metadata = {
+  metadataBase: new URL(SITE),
+  openGraph: { type: "website" as const, url: SITE, siteName: CARD_TITLE, title: CARD_TITLE, description: CARD_TEXT, images: [card] },
+  twitter: { card: "summary_large_image" as const, title: CARD_TITLE, description: CARD_TEXT, images: [card.url] },
+  ...(process.env.NEXT_PUBLIC_PUBLISH === "1" ? { robots: { index: false, follow: false, noarchive: true } } : {}),
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

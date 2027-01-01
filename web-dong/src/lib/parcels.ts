@@ -30,6 +30,7 @@ export function unpack(f: ParcelFile): Parcel[] {
   }));
 }
 
+import { namesToday } from "./modern.ts";
 import { latin, romanize } from "./romanize.ts";
 
 /** 1丁目 is 一丁目 in the ledger, and it writes 大平 for 太平. */
@@ -38,13 +39,19 @@ const foldDong = (s: string, v: Record<string, string>) => foldHanja(s, v).repla
 export const namesDong = (dong: string, hanja: string, q: string, v: Record<string, string>) => dong.includes(q) || (hanja !== "" && foldDong(hanja, v).includes(foldDong(q, v)))
   || (/^[a-z0-9 -]+$/i.test(q) && /[a-z]/i.test(q) && latin(romanize(dong)).includes(latin(q)));
 
+/** Which neighbourhoods a search means: by their ledger names, and only when none answers, by their names of today. */
+export function findDongs(dongs: string[], hanja: string[], q: string, v: Record<string, string>): boolean[] {
+  const own = dongs.map((d, i) => namesDong(d, hanja[i] ?? "", q, v));
+  return own.some(Boolean) ? own : dongs.map((d) => namesToday(d, q));
+}
+
 export type Query = { name: string; dong: string; jibun: string };
 /** Filters every row; an exact name comes first, otherwise ledger order is kept. */
 export function search(rows: Parcel[], dongNames: string[], q: Query, variants: Record<string, string>, hanja: string[] = []): Parcel[] {
   const name = q.name.trim(), dong = q.dong.trim(), jibun = q.jibun.trim().replace(/(번지|番地)$/, "");
   if (!name && !dong && !jibun) return [];
   const h = foldHanja(name, variants), s = foldSound(name);
-  const okDong = dong ? dongNames.map((d, i) => namesDong(d, hanja[i] ?? "", dong, variants)) : null;
+  const okDong = dong ? findDongs(dongNames, hanja, dong, variants) : null;
   const hits = rows.filter((r) => (!okDong || okDong[r.dongAt]) && (!jibun || r.jibun === jibun || r.jibun.startsWith(jibun + "-")) && (!name || r.foldName.includes(h) || r.foldSound.includes(s)));
   if (!name) return hits;
   const exact = (r: Parcel) => r.foldName === h || r.foldSound === s;

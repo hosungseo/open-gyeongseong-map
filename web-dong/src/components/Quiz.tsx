@@ -21,7 +21,7 @@ let kept: Play | null = null, pool: QuizFile | null = null;
 const PANE = 420;
 
 export default function Quiz({ view, rows, onOpen, onMap }: { view: View; rows: Parcel[]; onOpen: (p: Parcel) => void; onMap: (eid: string, lot: string) => void }) {
-  const { t, T, code, dong, book, jimokBoth } = useLang();
+  const { t, T, code, dong, book, jimokBoth, lang } = useLang();
   const [file, setFile] = useState<QuizFile | null>(pool), [failed, setFailed] = useState(false);
   const [play, setPlay] = useState<Play | null>(kept);
   useEffect(() => { kept = play; }, [play]);
@@ -29,10 +29,10 @@ export default function Quiz({ view, rows, onOpen, onMap }: { view: View; rows: 
     if (!file) fetch("/data/quiz.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((f: QuizFile) => { pool = f; setFile(f); }).catch(() => setFailed(true));
   }, [file]);
 
-  const start = () => file && setPlay({ questions: makeRound(file, view), at: 0, answers: [], hints: [] });
+  const start = () => file && setPlay({ questions: makeRound(file), at: 0, answers: [], hints: [] });
 
   if (failed) return <main className="quiz"><p className="state">{t("quiz.failed")}</p></main>;
-  if (!play) return (
+  if (!play || !file) return (
     <main className="quiz">
       <section className="quizStart">
         <h2>{t("quiz.title")}</h2>
@@ -46,7 +46,8 @@ export default function Quiz({ view, rows, onOpen, onMap }: { view: View; rows: 
 
   const q = play.questions[play.at], row = rows[q.row], at = view.dongs.find((d) => d.eid === q.eid)!;
   const chosen = play.answers[play.at] ?? null, hint = play.hints[play.at] ?? false, done = chosen !== null;
-  const label = (o: string) => (q.kind === "where" ? dong(view.dongs.find((d) => d.eid === o)!.dong) : code("group", o));
+  const modern = (i: string) => file!.names[Number(i)][lang === "ko" ? 0 : lang === "ja" ? 1 : 2];
+  const label = (o: string) => (q.kind === "where" ? modern(o) : code("group", o));
   const set = <T,>(list: T[], v: T) => { const a = [...list]; a[play.at] = v; return a; };
   const name = dong(at.dong), jimok = jimokBoth(row.jimok) || t("unread");
   return (
@@ -75,7 +76,7 @@ export default function Quiz({ view, rows, onOpen, onMap }: { view: View; rows: 
               <div><dt>{t("quiz.class")}</dt><dd>{code("class", row.cls)}</dd></div>
               <div><dt>{t("col.jimok")}</dt><dd>{jimok}</dd></div>
               <div><dt>{t("card.area.book")}</dt><dd>{row.area === null ? t("unread") : t("n.pyeong", { n: n(row.area) })}</dd></div>
-              {q.kind === "where" && <div><dt>{t("quiz.now")}</dt><dd>{t("quiz.now.value", { dong: name })}</dd></div>}
+              {q.kind === "where" && <div><dt>{t("quiz.now")}</dt><dd>{t("quiz.now.value", { dong: modern(q.answer) })}</dd></div>}
             </dl>
             <p className="muted">{t("quiz.src.ledger", { book: at.book_mngno, page: row.page })}</p>
             <p className="muted">{t("quiz.src.now")}</p>

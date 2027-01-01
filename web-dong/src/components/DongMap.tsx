@@ -25,7 +25,7 @@ const pad = ([a, b, c, d]: number[], f: number): Box => { const m = Math.max(c -
 const union = (s: Shape[]) => s.reduce((b, x) => [Math.min(b[0], x.box[0]), Math.min(b[1], x.box[1]), Math.max(b[2], x.box[2]), Math.max(b[3], x.box[3])], [Infinity, Infinity, -Infinity, -Infinity]);
 
 export type Tool = "polygon" | "rect" | "circle";
-export type Area = { type: "polygon"; rings: number[][] } | { type: "circle"; x: number; y: number; r: number };
+export type Area = { type: "polygon"; rings: number[][]; /** Set for a ready-made area: whole neighbourhoods, counted from the ledger. */ dongs?: string[] } | { type: "circle"; x: number; y: number; r: number };
 /** Drawing an area on the map: while set, the map draws instead of picking. */
 export type Draw = { tool: Tool; area: Area | null; /** Counts the presses of 「clear」, which also drops a half-drawn shape. */ cleared: number; /** A shape is being drawn. */ drawing: boolean; onArea: (a: Area | null) => void; onTool: (t: Tool) => void; onDrawing: (d: boolean) => void };
 
@@ -82,7 +82,7 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
     el.querySelector("#sureText")?.setAttribute("x", String(v.cx - w / 2 / v.k + 10 / v.k));
     if (side.current) side.current.style.transform = dx ? `translateX(${dx}px)` : "";
   };
-  const measure = () => { const r = wrap.current!.getBoundingClientRect(); return { w: r.width - 2, h: r.height - 2 }; };
+  const measure = () => { const r = wrap.current!.getBoundingClientRect(); return { w: Math.max(1, r.width - 2), h: Math.max(1, r.height - 2) }; }; // never negative in a very small window
   /** The view on screen in the terms of `box`; differs from it only while travelling. */
   const seen = (b: Box): Box => {
     const v = shown.current;
@@ -260,10 +260,12 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
   // the shape being drawn: corners of a polygon, or the two ends of a drag
   const [draft, setDraft] = useState<number[][]>([]);
   const tool = drawArea?.tool;
-  useEffect(() => { setDraft([]); }, [tool, drawArea?.area, drawArea?.cleared, Boolean(drawArea)]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setDraft([]); setLoose(null); }, [tool, drawArea?.area, drawArea?.cleared, Boolean(drawArea)]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { drawArea?.onDrawing(draft.length > 0); }, [draft.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
   const closePolygon = (corners: number[][]) => { if (corners.length >= 3) { drawArea!.onArea({ type: "polygon", rings: [[...corners, corners[0]].flat()] }); setDraft([]); } };
   const dragged = (a: number[], b: number[]): Area => (tool === "circle" ? { type: "circle", x: a[0], y: a[1], r: Math.hypot(b[0] - a[0], b[1] - a[1]) } : { type: "polygon", rings: [[a[0], a[1], b[0], a[1], b[0], b[1], a[0], b[1], a[0], a[1]]] });
+  // where the pointer is, for the line from the last corner of a polygon
+  const [loose, setLoose] = useState<number[] | null>(null);
   const tip = hover ? byId[hover.eid] : focus ? byId[focus] : null;
   const tipShape = tip && shapes.find((s) => s.eid === tip.eid)!;
   const tipAt = hover ?? (tipShape && { x: (tipShape.cx - box[0] - box[2] / 2) * k + size.w / 2, y: (tipShape.cy - box[1] - box[3] / 2) * k + size.h / 2 });
@@ -347,6 +349,7 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
           onPointerMove={(e) => {
             const g = drag.current;
             if (drawArea && tool !== "polygon") { if (draft.length === 2 && e.buttons) setDraft([draft[0], [...toMap(e)]]); return; }
+            if (drawArea && draft.length && !e.buttons) setLoose([...toMap(e)]);
             if (!g || !e.buttons) { if (!drawArea) point(e, (e.target as Element).getAttribute("data-eid")); return; }
             if (!g.moved && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 4) return;
             if (!g.moved) { g.moved = true; svg.current!.setPointerCapture(e.pointerId); setHover(null); }
@@ -424,7 +427,7 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
             {focus && <path d={tipShape!.path} className="focusRing" />}
             {drawArea?.area && (drawArea.area.type === "circle" ? <circle cx={drawArea.area.x} cy={drawArea.area.y} r={drawArea.area.r} className="areaShape" /> : <path d={pathOf(drawArea.area.rings)} className="areaShape" fillRule="evenodd" />)}
             {drawArea && draft.length > 0 && (tool === "polygon"
-              ? <><path d={`M${draft.map((p) => p.join(" ")).join("L")}`} className="areaDraft" />{draft.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={(i ? 3.5 : 5.5) / k} className="areaCorner" />)}</>
+              ? <><path d={`M${[...draft, ...(loose ? [loose] : [])].map((p) => p.join(" ")).join("L")}`} className="areaDraft" />{draft.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={(i ? 3.5 : 5.5) / k} className="areaCorner" />)}</>
               : tool === "circle" ? <circle cx={draft[0][0]} cy={draft[0][1]} r={Math.hypot(draft[1][0] - draft[0][0], draft[1][1] - draft[0][1])} className="areaShape" /> : <path d={pathOf((dragged(draft[0], draft[1]) as { rings: number[][] }).rings)} className="areaShape" />)}
             <g id="px">
             {pickedLot?.spots.map((s) => <circle key={`${s.cx} ${s.cy}`} cx={s.cx} cy={s.cy} r="9em" className="pickSpot" />)}
@@ -453,6 +456,12 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
             </g>
           </g>
         </svg>
+        {drawArea && tool === "polygon" && draft.length > 0 && (
+          <div className="drawActs">
+            <button onClick={() => closePolygon(draft)} disabled={draft.length < 3}>{t("area.done")}</button>
+            <button onClick={() => { setDraft(draft.slice(0, -1)); setLoose(null); }}>{t("area.undo")}</button>
+          </div>
+        )}
         {ohmPicked && <OhmCard key={ohmPicked.id} item={ohmPicked} year={view.old_map?.year ?? null} onClose={() => setOhmId(null)} />}
         <div className="zoom" role="group" aria-label={t("map.size")}>
           <button onClick={() => zoomBy(0.65)} aria-label={t("map.in")}>＋</button>

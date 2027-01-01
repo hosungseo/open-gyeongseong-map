@@ -414,6 +414,10 @@ dialog.compare::backdrop { background: #0006; }
 .areaPrices { display: flex; flex-wrap: wrap; gap: 0 14px; }
 .areaResult .price1913 { margin-top: 10px; }
 
+.drawActs { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; }
+.drawActs button { padding: 4px 12px; background: var(--card); border: 1px solid #8d939c; border-radius: 6px; }
+.drawActs button:disabled { opacity: 0.45; cursor: default; }
+
 /* 3D view */
 .map3d { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 20px 12px; }
 .m3Tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
@@ -435,6 +439,14 @@ dialog.compare::backdrop { background: #0006; }
 .m3Card .shut { float: right; }
 .m3Go { margin-top: 6px; padding: 3px 12px; border: 1px solid #8d939c; border-radius: 6px; }
 .label3d { padding: 1px 7px; font: 700 12px/1.5 var(--font-pretendard), var(--font-ja), sans-serif; white-space: nowrap; background: #fff; border: 1px solid #555c66; border-radius: 5px; pointer-events: none; }
+
+.todayLine { font-size: 12.5px; color: var(--muted); margin: 0 0 2px; }
+
+.tip3d { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; will-change: transform; }
+.tip3d .maplibregl-popup-content { padding: 3px 9px; font-size: 12.5px; white-space: nowrap; background: var(--ink); color: #fff; border-radius: 5px; }
+.tip3d .maplibregl-popup-tip { display: none; }
+
+.ledgerBody dt.wide { grid-column: 1 / -1; margin-top: 8px; }
 
 /* blind map quiz */
 .quiz { flex: 1; min-height: 0; overflow-y: auto; }
@@ -483,3 +495,55 @@ dialog.reportBox::backdrop { background: #0006; }
 .reportBox textarea { width: 100%; height: min(360px, 42vh); padding: 8px 10px; font: 13px/1.5 var(--font-pretendard), sans-serif; border: 1px solid #b9bec6; border-radius: 8px; resize: vertical; }
 .reportActs { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .reportActs a, .reportActs button { padding: 5px 14px; color: inherit; text-decoration: none; border: 1px solid #8d939c; border-radius: 6px; }
+
+/* Safety layout for windows narrower than the screen is made for: nothing is cut off, every close button stays
+   within reach and the page scrolls. The layout for a PC screen is unchanged. */
+@media (max-width: 1279px) {
+  .app { min-width: 0; height: auto; min-height: 100vh; overflow: visible; }
+  .top, html:is([lang="ja"], [lang="en"]) .top { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 6px 14px; }
+  .top nav { flex-wrap: wrap; }
+  .top .langs { margin-left: auto; }
+  .top .always { order: 1; flex-basis: 100%; flex-wrap: wrap; white-space: normal; margin: 0; }
+  .mapPage { flex: none; height: 900px; grid-template-columns: minmax(0, 1fr) minmax(320px, 38vw); }
+  .mapPage .headline { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .findPage, .listPage, .notes, .map3d, .quiz.play { flex: none; height: 820px; }
+  .notes { height: auto; overflow: visible; }
+}
+@media (max-width: 900px) {
+  h1, .top h1 { white-space: normal; }
+  .mapPage, .mapPage.picked { display: flex; flex-direction: column; height: auto; padding: 8px; }
+  .mapArea { height: auto; flex: none; }
+  .mapBox { flex: none; height: 460px; }
+  .muted, .mapTools span { white-space: normal; }
+  .barTitle, .panelHead, .tabs, .mapTools, .guessBar, .layers { flex-wrap: wrap; }
+  .areaOn { white-space: normal; }
+  .rows { overflow-x: auto; }
+  .side, .dongPanel, .tabBody { min-width: 0; }
+  .pager, .pager nav { flex-wrap: wrap; }
+  .side { height: 640px; flex: none; }
+  .searches { flex-wrap: wrap; }
+  .findPage, .listPage { height: auto; min-height: 600px; overflow-x: auto; padding: 8px; }
+  .findBar { flex-wrap: wrap; }
+  .findBar input, .findBar label:first-child input { width: 100%; }
+  .notes { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .quiz.play { display: flex; flex-direction: column; height: auto; overflow: visible; padding: 8px; }
+  .quizMaps { flex-direction: column; flex: none; }
+  .quizMaps figure { height: 320px; flex: none; }
+  .quizSide { overflow: visible; }
+  .quizStart { margin: 16px 8px; padding: 18px; }
+  .map3d { height: 760px; padding: 8px; }
+  .m3Title { max-width: calc(100% - 28px); top: 56px; }
+  .m3Legend { max-width: calc(100% - 28px); bottom: 64px; }
+  dialog.compare { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; padding: 8px; overflow-y: auto; border-radius: 0; }
+  .compare header { flex-wrap: wrap; position: sticky; top: -8px; z-index: 2; background: var(--card); padding: 6px 0; gap: 6px; }
+  .compare header h2 { white-space: normal; flex: 1; min-width: 60%; }
+  .compare header > p { flex-basis: 100%; order: 3; }
+  .cmpGrid { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 420px; }
+  .ledger { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .ledger header { flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+  .ledgerBody { display: flex; flex-direction: column; overflow: auto; padding: 8px; }
+  .ledgerBody > ul { max-height: 160px; flex: none; }
+  .ledgerBody figure { flex: none; }
+  .ledgerBody figure svg { width: 100%; height: auto; }
+  dialog.reportBox { max-width: 100vw; }
+}

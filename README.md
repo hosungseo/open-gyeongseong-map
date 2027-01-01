@@ -74,3 +74,7 @@ Code is MIT; data and fonts follow DATA-LICENSE.md.
 | 원전 해설, 1927년 시설 목록 | 京城府史 · 徳寿宮史 · 朝鮮土地調査事業報告書 등 · [일본 국립국회도서관 디지털컬렉션](https://dl.ndl.go.jp/) ([DATA-LICENSE.md](DATA-LICENSE.md)) | 보호기간 만료(Public Domain) |
 | 1912년 무렵 건물·시설 | 항목마다 화면에 그 원래 출처를 적습니다 | 항목의 출처를 확인하십시오 |
 | 글꼴 Pretendard GOV, Noto Sans CJK JP | Kil Hyung-jin / Adobe | SIL Open Font License 1.1 |
+
+## 정오표 / Errata
+
+틀린 값은 [`errata.csv`](errata.csv)에 근거와 함께 한 줄을 덧붙여 Pull request로 보내 주십시오. 적는 법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. / Propose corrections, with evidence, as lines of [`errata.csv`](errata.csv).
