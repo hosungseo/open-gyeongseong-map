@@ -42,7 +42,7 @@ export default function Quiz({ view, rows, onOpen, onMap }: { view: View; rows: 
       </section>
     </main>
   );
-  if (play.at >= play.questions.length) return <Result play={play} onAgain={start} />;
+  if (play.at >= play.questions.length) return <Result play={play} view={view} rows={rows} onAgain={start} />;
 
   const q = play.questions[play.at], row = rows[q.row], at = view.dongs.find((d) => d.eid === q.eid)!;
   const chosen = play.answers[play.at] ?? null, hint = play.hints[play.at] ?? false, done = chosen !== null;
@@ -127,7 +127,26 @@ function QuizMaps({ view, rows, q, both }: { view: View; rows: Parcel[]; q: Ques
   );
 }
 
-function Result({ play, onAgain }: { play: Play; onAgain: () => void }) {
+/** The shape of a lot that was asked about, framed by whether it was answered rightly. */
+function Thumb({ view, rows, q, right }: { view: View; rows: Parcel[]; q: Question; right: boolean }) {
+  const file = useLots(q.eid);
+  const rings = useMemo(() => (file ? unpackLots(file, rows, GROUP_OF_CLASS).lots.find((l) => l.row.id === q.row)?.rings ?? null : null), [file, rows, q.row]);
+  const xs = rings?.flatMap((r) => r.filter((_, i) => i % 2 === 0)) ?? [0, 1], ys = rings?.flatMap((r) => r.filter((_, i) => i % 2 === 1)) ?? [0, 1];
+  const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 1.25;
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  return (
+    <li className={right ? "right" : "wrong"}>
+      <svg viewBox={`${cx - span / 2} ${cy - span / 2} ${span} ${span}`} aria-hidden>{rings && <path d={pathOf(rings)} />}</svg>
+      <span>{right ? "○" : "×"} {useName(view, q.eid)}</span>
+    </li>
+  );
+}
+function useName(view: View, eid: string) {
+  const { dong } = useLang();
+  return dong(view.dongs.find((d) => d.eid === eid)!.dong);
+}
+
+function Result({ play, view, rows, onAgain }: { play: Play; view: View; rows: Parcel[]; onAgain: () => void }) {
   const { t, T, lang } = useLang();
   const right = play.questions.filter((q, i) => play.answers[i] === q.answer).length, hints = play.hints.filter(Boolean).length;
   const marks = play.questions.map((q, i) => (play.answers[i] === q.answer ? "⭕" : "❌")).join("");
@@ -137,8 +156,10 @@ function Result({ play, onAgain }: { play: Play; onAgain: () => void }) {
   const copy = async () => { try { await navigator.clipboard.writeText(text); setSaid("quiz.copied"); } catch { setSaid("quiz.copy.failed"); } };
   return (
     <main className="quiz">
-      <section className="quizStart">
+      <section className="quizStart quizEnd">
         <h2>{t("quiz.title")}</h2>
+        <p className="quizScore"><b>{right}</b> / {ROUND}</p>
+        <ul className="quizThumbs">{play.questions.map((q, i) => <Thumb key={i} view={view} rows={rows} q={q} right={play.answers[i] === q.answer} />)}</ul>
         <p>{T("quiz.result", { all: ROUND, n: right, h: hints })}</p>
         <pre>{text}</pre>
         <div className="quizActs">

@@ -54,6 +54,13 @@ async function ground(): Promise<HTMLCanvasElement> {
     await img.decode();
     ctx.drawImage(img, (x - x0) / SCALE, (y - y0) / SCALE, span / SCALE + 0.5, span / SCALE + 0.5);
   }));
+  // the edges of the picture fade into the paper, so it does not lie there as a cut-out board
+  for (const [gx0, gy0, gx1, gy1] of [[0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0]]) {
+    const w = canvas.width, h = canvas.height, edge = 0.14;
+    const fade = ctx.createLinearGradient(gx0 * w, gy0 * h, gx0 * w + (gx1 - gx0) * w * edge, gy0 * h + (gy1 - gy0) * h * edge);
+    fade.addColorStop(0, "#eef0f2"); fade.addColorStop(1, "#eef0f200");
+    ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
+  }
   return canvas;
 }
 
@@ -85,7 +92,9 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
     const v = VIEWS.find((x) => x.id === id)!, m = map.current;
     setAt(id); setPicked(null);
     if (!m) return;
-    const boxes = view.map.shapes.filter((s) => !v.dongs || v.dongs.includes(view.dongs.find((d) => d.eid === s.eid)!.dong)).map((s) => s.box);
+    // the price view of the whole town looks at where prices are recorded, not at the blank south
+    const only = v.dongs ?? (readHash().metric === "price" ? dongs.filter((x) => x.price !== null).map((x) => x.d.dong) : null);
+    const boxes = view.map.shapes.filter((s) => !only || only.includes(view.dongs.find((d) => d.eid === s.eid)!.dong)).map((s) => s.box);
     const west = Math.min(...boxes.map((b) => b[0])), north = Math.min(...boxes.map((b) => b[1])), east = Math.max(...boxes.map((b) => b[2])), south = Math.max(...boxes.map((b) => b[3]));
     const cam = m.cameraForBounds([toLngLat(west, south), toLngLat(east, north)], { padding: 60, bearing: v.bearing })!;
     m.easeTo({ center: cam.center, zoom: cam.zoom! + v.zoom, pitch: v.pitch, bearing: v.bearing, duration });
@@ -187,6 +196,10 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
         </div>
         <span className="muted">{t("m3.how")}</span>
       </div>
+      <div className="m3Title">
+        <h2>{metric === "price" ? t("m3.title.price") : metric === "lead" ? t("m3.title.lead") : t("m3.title.share", { name: code("group", metric) })}</h2>
+        <p>{metric === "price" ? T("m3.note.price", { n: n(priced) }) : t("m3.note.share")}</p>
+      </div>
       <div className="m3Box">
         <div className="m3Map" ref={box} aria-label={t("m3.aria")} />
         <div className="m3Turn" role="group" aria-label={t("map.size")}>
@@ -198,18 +211,6 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
         </div>
         {failed && <p className="state">{t("m3.failed")}</p>}
         {!ready && !failed && <p className="state">{t("m3.loading")}</p>}
-        <div className="m3Title">
-          <h2>{metric === "price" ? t("m3.title.price") : metric === "lead" ? t("m3.title.lead") : t("m3.title.share", { name: code("group", metric) })}</h2>
-          <p>{metric === "price" ? T("m3.note.price", { n: n(priced) }) : t("m3.note.share")}</p>
-        </div>
-        <div className="m3Legend">
-          {metric === "price"
-            ? PRICE_STEPS.map(([min, c], i) => <span key={c}><i className="sw" style={{ background: c }} />{i ? t("m3.step", { a: String(min), b: String(PRICE_STEPS[i - 1][0]) }) : t("m3.step.top", { a: String(min) })}</span>)
-            : metric === "lead" ? GROUPS.filter((g) => dongs.some((x) => x.lead.key === g.key)).map((g) => <span key={g.key}><i className="sw" style={{ background: g.color }} />{code("group", g.key)}</span>)
-              : [10, 40, 70, 100].map((v) => <span key={v}><i className="sw" style={{ background: tint(groupOf(metric).color, 0.25 + (0.75 * v) / 100) }} />{pct(v)}</span>)}
-          {metric === "price" && <><span><i className="sw" style={{ background: RANGE_COLOR }} />{t("m3.range")}</span><span><i className="sw" style={{ background: "#c9ced6" }} />{t("m3.nodata")}</span></>}
-        </div>
-        <p className="m3Source">{t("m3.source")}</p>
         {chosen && (
           <div className="m3Card">
             <button className="shut" onClick={() => setPicked(null)} aria-label={t("close")}>✕</button>
@@ -219,6 +220,16 @@ export default function Map3D({ view, onDong }: { view: View; onDong: (eid: stri
             <button className="m3Go" onClick={() => onDong(chosen.d.eid)}>{t("quiz.tomap")}</button>
           </div>
         )}
+      </div>
+      <div className="m3Foot">
+        <div className="m3Legend">
+          {metric === "price"
+            ? PRICE_STEPS.map(([min, c], i) => <span key={c}><i className="sw" style={{ background: c }} />{i ? t("m3.step", { a: String(min), b: String(PRICE_STEPS[i - 1][0]) }) : t("m3.step.top", { a: String(min) })}</span>)
+            : metric === "lead" ? GROUPS.filter((g) => dongs.some((x) => x.lead.key === g.key)).map((g) => <span key={g.key}><i className="sw" style={{ background: g.color }} />{code("group", g.key)}</span>)
+              : [10, 40, 70, 100].map((v) => <span key={v}><i className="sw" style={{ background: tint(groupOf(metric).color, 0.25 + (0.75 * v) / 100) }} />{pct(v)}</span>)}
+          {metric === "price" && <><span><i className="sw" style={{ background: RANGE_COLOR }} />{t("m3.range")}</span><span><i className="sw" style={{ background: "#c9ced6" }} />{t("m3.nodata")}</span></>}
+        </div>
+        <p className="m3Source">{t("m3.source")}</p>
       </div>
     </main>
   );

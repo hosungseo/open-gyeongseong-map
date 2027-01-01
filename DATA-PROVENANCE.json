@@ -1,0 +1,279 @@
+{
+  "schema": "openmapstack-provenance/v1",
+  "project": {
+    "name": "Open Gyeongseong Map (오픈경성맵 · オープン京城マップ)",
+    "edition": "1.3.7",
+    "generated_at": "2027-01-01",
+    "site_url": "https://open-gyeongseong-map.vercel.app",
+    "repository_url": "https://github.com/hosungseo/open-gyeongseong-map",
+    "code_license": "MIT",
+    "data_license_doc": "DATA-LICENSE.md",
+    "disclaimer": "Personal experimental tool; not an official government service. Historical 1912 records read by AI prior to full human verification; unrelated to present-day owners."
+  },
+  "crs": {
+    "storage": {
+      "code": "EPSG:4326",
+      "axis_order": "lon,lat (OGC:CRS84 in GeoJSON sources)",
+      "aoi_bbox_wgs84": [126.941529, 37.515032, 127.022494, 37.591334]
+    },
+    "display_plane": {
+      "type": "Local tangent-plane flat metres (shared across SVG paths and pre-rendered comparison tiles)",
+      "origin_lon": 126.98,
+      "origin_lat": 37.56,
+      "axes": "x east, y south (metres)",
+      "kx_m_per_deg": 88245.08,
+      "ky_m_per_deg": 110990.0,
+      "quantization_m": 0.1,
+      "known_distortion_vs_wgs84": {
+        "ew_scale_at_origin_pct": -0.124,
+        "ew_scale_at_south_edge_pct": -0.184,
+        "ew_scale_at_north_edge_pct": -0.082,
+        "ns_scale_at_origin_pct": 0.0017,
+        "city_width_7km_diff_m": -8.87,
+        "dong_186_total_area_diff_pct": -0.1266,
+        "dong_worst_area_diff_pct": -0.1759,
+        "web_mercator_contrast_area_distortion_pct": 59.1
+      }
+    },
+    "display_3d": {
+      "code": "EPSG:3857",
+      "note": "MapLibre GL JS rendering only; never used for distance or area calculations."
+    },
+    "metric_analysis": {
+      "method": "WGS84 ellipsoid geodesic (a=6378137.0 m, f=1/298.257223563)",
+      "implementation": "web-dong/src/lib/lookup.mjs (distanceMetres, areaMetres2, areaPyeong, wgs84Scale)",
+      "pyeong_definition_m2": "400/121 (3.3057851239669422)",
+      "authoritative_area_note": "Parcel ownership statistics sum the printed 1912 ledger area in pyeong, not polygon geometry area."
+    }
+  },
+  "layers": [
+    {
+      "id": "dong_boundaries_and_view",
+      "path": "web-dong/public/data/view.json",
+      "format": "JSON with lossless relative SVG paths (M...l...Z, 0.1 m exact)",
+      "encoding": "compact_view (UTF-8, NFC)",
+      "year": 1912,
+      "crs": "display_plane (derived from EPSG:4326)",
+      "count": { "dongs": 186, "shapes": 186, "map_vertices": 36818 },
+      "source_name": "Land Survey Ledger & 1:600 Cadastral Sheets (토지조사부 · 지적원도)",
+      "source_holder": "National Archives of Korea (국가기록원)",
+      "source_url": "https://www.archives.go.kr",
+      "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
+      "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
+      "sha256": "fa9d5f67ffc2c0c9e13439f693121009783446060a0df1973ef8872b4eb55ec9",
+      "generator_script": "web-dong/scripts/build-view.mjs + scripts/publish/compact.py",
+      "limitations": [
+        "Values were read by AI from ledger/sheet scans and have not been fully verified by a human.",
+        "Georeferenced cadastral sheets can be offset by tens of metres relative to modern coordinates.",
+        "Original archive scan images are not distributed in this repository."
+      ]
+    },
+    {
+      "id": "ledger_parcels",
+      "path": "web-dong/public/data/parcels.json",
+      "format": "JSON columnar table (cols, lossless transpose of 13 columns)",
+      "encoding": "compact_parcels (UTF-8, NFC)",
+      "year": 1912,
+      "crs": "non-spatial table linked to dong index and scan page slots",
+      "count": { "rows": 33456, "ledger_pages": 1446 },
+      "source_name": "Land Survey Ledger of Gyeongseong (토지조사부)",
+      "source_holder": "National Archives of Korea (국가기록원)",
+      "source_url": "https://www.archives.go.kr",
+      "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
+      "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
+      "ledger_source_sha256": "4b1d87403859f181ac9efe8b047b76b563c88f6f6661484bd7008dacf0b60ec7",
+      "sha256": "bd6d4e70a698a352f4786121769d37ba301f7ed5929e73c9e66647299d394b75",
+      "generator_script": "web-dong/scripts/parcels.mjs + scripts/publish/compact.py",
+      "limitations": [
+        "Some owner names, areas, or characters remain unreadable or marked for review.",
+        "Original page scan images are excluded; page slot coordinates reference image fractions only."
+      ]
+    },
+    {
+      "id": "parcel_outlines",
+      "path": "web-dong/public/data/lots/*.json",
+      "format": "Per-dong JSON with integer decimeter delta rings (enc: d10, 0.1 m exact)",
+      "encoding": "compact_lot (UTF-8)",
+      "year": 1912,
+      "crs": "display_plane (derived from EPSG:4326)",
+      "count": { "dongs": 186, "confirmed": 25858, "estimated": 5120, "placed": 663, "list_only": 1815, "blank_cells": 484 },
+      "source_name": "1:600 Cadastral Sheets of Gyeongseong (지적원도)",
+      "source_holder": "National Archives of Korea (국가기록원)",
+      "source_url": "https://www.archives.go.kr",
+      "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
+      "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
+      "generator_script": "web-dong/scripts/lots.mjs + scripts/publish/compact.py",
+      "limitations": [
+        "Confirmed lots match printed ledger area within 5.05%.",
+        "Estimated (doubt) and placed lots carry explicit uncertainty codes and are excluded from confirmed area sums.",
+        "Some doubt lots lie outside the confirmed-only dong bbox; lookup.mjs applies a 160 m bbox pad before exact filtering."
+      ]
+    },
+    {
+      "id": "name_search_places",
+      "path": "web-dong/public/data/places.json",
+      "format": "JSON lookup array indexed by ledger row ID",
+      "year": 1912,
+      "crs": "display_plane (decimetre integer coordinates)",
+      "count": { "entries": 33456 },
+      "source_name": "Derived from parcel_outlines and ledger_parcels",
+      "source_holder": "National Archives of Korea (국가기록원)",
+      "source_url": "https://www.archives.go.kr",
+      "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
+      "sha256": "a8e6f492749116bf3641a75297ffd048d01fcd5434e36f348a9c6cc326af11d7",
+      "generator_script": "web-dong/scripts/places.mjs",
+      "limitations": [
+        "Coordinates reflect lot label points (poles of inaccessibility), not street entrances."
+      ]
+    },
+    {
+      "id": "historical_buildings_1912",
+      "path": "web-dong/public/data/ohm.json",
+      "format": "JSON with deduplicated source pool (srcs, lossless)",
+      "encoding": "compact_ohm (UTF-8)",
+      "year": 1912,
+      "crs": "display_plane (derived from EPSG:4326)",
+      "retrieved_at": "2026-12-31",
+      "count": { "items": 1230 },
+      "source_name": "Individually attributed historical buildings and facilities circa 1912",
+      "source_holder": "Per-item original sources listed in srcs",
+      "source_url": "https://open-gyeongseong-map.vercel.app/#page=notes",
+      "license": "Check per-item original source attribution inside srcs",
+      "sha256": "904164cf02ed69d1be49e47faa115bbd0a45756de03d226e12558936fdb3e352",
+      "generator_script": "web-dong/scripts/ohm.mjs + scripts/publish/compact.py",
+      "limitations": [
+        "Loaded on demand only when the user enables the overlay.",
+        "Some footprints come from later dated materials and are flagged via the late year field."
+      ]
+    },
+    {
+      "id": "map_1914",
+      "path": "web-dong/public/data/map1914.webp",
+      "format": "WebP georeferenced overlay (lossy, transparency preserved, EXIF/XMP stripped)",
+      "year": 1914,
+      "crs": "display_plane (fitted box in view.json old_map)",
+      "count": { "named_facilities": 39, "georef_rmse_m": 7.8 },
+      "source_name": "京城府市街疆界圖 (1914)",
+      "source_holder": "National Diet Library of Japan Digital Collections (国立国会図書館)",
+      "source_url": "https://dl.ndl.go.jp/",
+      "license": "Public Domain Mark 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sha256": "eeface129aed5a33c641623b6d5a454ec3cd5f67f992ab83cf24448bfc34556f",
+      "generator_script": "web-dong/scripts/shapes.mjs",
+      "limitations": [
+        "Southern areas below the southernmost control latitude have lower georeferencing confidence and are marked visually."
+      ]
+    },
+    {
+      "id": "comparison_tiles_1907_1936_now",
+      "path": "web-dong/public/data/eras/{y07,y36,now}/*.webp",
+      "format": "Pre-rendered WebP 512x512 tiles in display_plane coordinates",
+      "years": [1907, 1936, "current"],
+      "crs": "display_plane (indexed by web-dong/src/lib/erasMeta.json)",
+      "count": { "y07_tiles": 29, "y36_tiles": 92, "now_tiles": 289 },
+      "sources": [
+        {
+          "era": "y07",
+          "source_name": "實測詳密 最新京城全圖 (1907, 森山美夫 · 日韓書房)",
+          "source_holder": "Seoul Museum of History (서울역사박물관)",
+          "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)"
+        },
+        {
+          "era": "y36",
+          "source_name": "地番區劃入 大京城精圖 (1936, 至誠堂)",
+          "source_holder": "Seoul Museum of History (서울역사박물관)",
+          "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)"
+        },
+        {
+          "era": "now",
+          "source_name": "Current basemap tiles and neighbourhood names",
+          "source_holder": "OpenStreetMap contributors",
+          "license": "ODbL 1.0",
+          "license_url": "https://opendatacommons.org/licenses/odbl/1-0/"
+        }
+      ],
+      "limitations": [
+        "Historical maps carry warping residuals from georeferencing to modern control points.",
+        "The 3D ground canvas loads only the 195 of 289 current tiles overlapping its city viewport."
+      ]
+    },
+    {
+      "id": "land_price_1913",
+      "path": "web-dong/src/lib/price1913.json",
+      "format": "JSON lookup keyed by dong eid",
+      "year": 1913,
+      "crs": "non-spatial (joined by printed neighbourhood name)",
+      "count": { "dongs": 110 },
+      "source_name": "新撰京城案内 (青柳南冥 編, 朝鮮研究会, 1913)",
+      "source_holder": "National Diet Library of Japan Digital Collections",
+      "source_url": "https://dl.ndl.go.jp/pid/950750",
+      "license": "Public Domain (protection term expired)",
+      "sha256": "2b9de37fffee01d9fef42f08484f852ede72e21d2b9f004381f9ef3625e0d338",
+      "generator_script": "web-dong/scripts/price1913.mjs",
+      "limitations": [
+        "Separate 1913 published guide, not from the 1912 Land Survey Ledger; copied by AI from page images."
+      ]
+    },
+    {
+      "id": "facilities_1927",
+      "path": "web-dong/src/lib/facilities1927.json",
+      "format": "JSON lookup keyed by dong eid",
+      "year": 1927,
+      "crs": "non-spatial (matched by printed address)",
+      "count": { "dongs": 39, "entries": 71 },
+      "source_name": "京城都市計画資料調査書 (1927)",
+      "source_holder": "National Diet Library of Japan Digital Collections",
+      "source_url": "https://dl.ndl.go.jp/pid/1454624",
+      "license": "Public Domain (protection term expired)",
+      "sha256": "59a8fdb727c1c41811ea5e1b121ce0f0e45a94529d71d089d1a315359a4cca68",
+      "generator_script": "web-dong/scripts/facilities1927.mjs",
+      "limitations": [
+        "Reflects 1927 addresses, not 1912 occupancy; copied by AI with viewer frame numbers."
+      ]
+    },
+    {
+      "id": "primary_source_notes",
+      "path": "web-dong/src/lib/records.json",
+      "format": "JSON multilingual notes (ko/ja/en) with book ID and viewer frame",
+      "years": [1913, 1938],
+      "crs": "non-spatial",
+      "count": { "notes": 29, "books": 9 },
+      "source_name": "9 historical books (see DATA-LICENSE.md for full list and PIDs)",
+      "source_holder": "National Diet Library of Japan Digital Collections",
+      "source_url": "https://dl.ndl.go.jp/",
+      "license": "Public Domain (protection term expired)",
+      "sha256": "d5579ef194699d9ab835ff43e444bfda342c8efd03025b150496353b3886c747",
+      "limitations": [
+        "Translated and excerpted with AI assistance; each note cites its book title, year, and viewer frame."
+      ]
+    },
+    {
+      "id": "quiz_pool",
+      "path": "web-dong/public/data/quiz.json",
+      "format": "JSON derived pool of confirmed lots",
+      "year": 1912,
+      "crs": "non-spatial references to parcels.json and lots/*.json",
+      "source_name": "Derived from confirmed lots and OpenStreetMap neighbourhood name points",
+      "source_holder": "National Archives of Korea / OpenStreetMap contributors",
+      "source_url": "https://www.archives.go.kr",
+      "license": "KOGL Type 1 / ODbL 1.0",
+      "sha256": "d0dc86b7dd44d14044afaf93faec62c299cb181f6369ab8bd5a88ed1f45fd7ca",
+      "generator_script": "web-dong/scripts/quiz.mjs",
+      "limitations": [
+        "Modern neighbourhood matching uses OSM point labels, not authoritative administrative polygons."
+      ]
+    }
+  ],
+  "delivery": {
+    "strategy": "Static pre-built assets on Vercel CDN with lossless JSON compact encodings",
+    "pmtiles_evaluation": {
+      "adopted": false,
+      "reason": "Total 186-dong vector map is 189 KB gzip after relative SVG path encoding, and per-dong lots median ~6 KB gzip on demand (1.69 MB gzip total across all 186 dongs). Adopting PMTiles would force loading MapLibre GL JS (+413 KB gzip) and the pmtiles client (+15 KB gzip) into the initial 2D view, adding >2.2x the entire city vector payload plus HTTP 206 range-caching complexity while losing exact SVG styling and lookup.mjs reuse.",
+      "revisit_threshold": "100,000+ simultaneously rendered polygons or multi-city/nationwide 1912 cadastral coverage."
+    },
+    "excluded_assets": [
+      "Original National Archives of Korea ledger and cadastral sheet scan images (not redistributed).",
+      "Reference-only military archives and modern aerial imagery (never included in published outputs)."
+    ]
+  }
+}

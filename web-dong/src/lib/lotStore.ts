@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { LotFile } from "./lots";
+import { unpackLotFile } from "./lookup.mjs";
 
 // one request per dong, kept for the life of the page
 const asked = new Map<string, Promise<LotFile>>(), ready = new Map<string, LotFile>();
@@ -9,7 +10,7 @@ export const loaded = (eid: string) => ready.get(eid);
 export function loadLots(eid: string): Promise<LotFile> {
   let p = asked.get(eid);
   if (!p) {
-    p = fetch(`/data/lots/${eid}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((f: LotFile) => { ready.set(eid, f); return f; });
+    p = fetch(`/data/lots/${eid}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((raw) => { const f = unpackLotFile(raw) as LotFile; ready.set(eid, f); return f; });
     p.catch(() => asked.delete(eid)); // a failed file may be asked for again
     asked.set(eid, p);
   }

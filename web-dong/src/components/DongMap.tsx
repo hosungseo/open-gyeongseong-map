@@ -44,6 +44,9 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
   const frame = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number; box: Box; moved: boolean } | null>(null);
+  // on a narrow window the tools, the legend and the district buttons are folded away so the map stays clear
+  const [unfolded, setUnfolded] = useState({ tools: false, legend: false, areas: false, note: false });
+  const fold = (k: keyof typeof unfolded) => setUnfolded((s) => ({ ...s, [k]: !s[k] }));
   const [size, setSize] = useState({ w: 900, h: 560 });
   const home = useMemo<Box>(() => { const [x0, y0, x1, y1] = view.map.box, w = x1 - x0, h = y1 - y0; return [x0 - w * 0.02, y0 - h * 0.02, w * 1.24, h * 1.04]; }, [view]); // room on the right for the buttons
   const [box, setBox] = useState<Box>(home);
@@ -90,7 +93,7 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
     const f = Math.min(size.w / b[2], size.h / b[3]) / v.k;
     return [v.cx - (b[2] * f) / 2, v.cy - (b[3] * f) / 2, b[2] * f, b[3] * f];
   };
-  const travelTo = (next: Box | ((b: Box) => Box)) => { smooth.current = true; setBox(next); };
+  const travelTo = (next: Box | ((b: Box) => Box)) => { smooth.current = true; setHover(null); setBox(next); };
 
   useEffect(() => {
     const ro = new ResizeObserver(() => { const m = measure(); setSize((s) => { if (s.w === m.w && s.h === m.h) return s; smooth.current = false; return m; }); });
@@ -260,6 +263,9 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
   // the shape being drawn: corners of a polygon, or the two ends of a drag
   const [draft, setDraft] = useState<number[][]>([]);
   const tool = drawArea?.tool;
+  // a ready-made area is whole neighbourhoods: bring them up close
+  const readyDongs = drawArea?.area?.type === "polygon" ? drawArea.area.dongs : undefined;
+  useEffect(() => { if (readyDongs) travelTo(pad(union(shapes.filter((s) => readyDongs.includes(s.eid))), 0.08)); }, [readyDongs]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setDraft([]); setLoose(null); }, [tool, drawArea?.area, drawArea?.cleared, Boolean(drawArea)]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { drawArea?.onDrawing(draft.length > 0); }, [draft.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
   const closePolygon = (corners: number[][]) => { if (corners.length >= 3) { drawArea!.onArea({ type: "polygon", rings: [[...corners, corners[0]].flat()] }); setDraft([]); } };
@@ -309,7 +315,11 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
 
   return (
     <section className="mapArea" aria-label={t("map.label")}>
-      <div className="mapTools">
+      <div className="foldBar narrowOnly">
+        <button aria-expanded={unfolded.tools} onClick={() => fold("tools")}>{t("map.tools")}</button>
+        <button aria-expanded={unfolded.legend} onClick={() => fold("legend")}>{t("map.legend")}</button>
+      </div>
+      <div className={unfolded.tools ? "mapTools" : "mapTools shut"}>
         {!picked && !who && <div className="modes" role="group" aria-label={t("map.modes")}>
           <button aria-pressed={mode === "lead"} onClick={() => onMode("lead")}><Ink group="mode" on={mode === "lead"} />{t("map.lead")}</button>
           <span>{t("map.one")}</span>
@@ -425,7 +435,11 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
             {pickedLot?.all && <path d={pickedD!.paths.blank} className="pickBlank" />}
             {dots.length > 0 && <g className="whoDots"><path d={dotPath(true) + dotPath(false)} className="halo" /><path d={dotPath(true) + dotPath(false)} className="dot" /><path d={dotPath(false)} className="hole" /></g>}
             {focus && <path d={tipShape!.path} className="focusRing" />}
-            {drawArea?.area && (drawArea.area.type === "circle" ? <circle cx={drawArea.area.x} cy={drawArea.area.y} r={drawArea.area.r} className="areaShape" /> : <path d={pathOf(drawArea.area.rings)} className="areaShape" fillRule="evenodd" />)}
+            {drawArea?.area && (() => {
+              // what lies outside the area is veiled, and its edge is drawn over a white halo
+              const a = drawArea.area, edge = a.type === "circle" ? `M${a.x - a.r} ${a.y}a${a.r} ${a.r} 0 1 0 ${2 * a.r} 0a${a.r} ${a.r} 0 1 0 ${-2 * a.r} 0Z` : pathOf(a.rings);
+              return <><path d={`M-1e5 -1e5H1e5V1e5H-1e5Z${edge}`} className="areaDim" fillRule="evenodd" /><path d={edge} className="areaHalo" /><path d={edge} className="areaShape" fillRule="evenodd" /></>;
+            })()}
             {drawArea && draft.length > 0 && (tool === "polygon"
               ? <><path d={`M${[...draft, ...(loose ? [loose] : [])].map((p) => p.join(" ")).join("L")}`} className="areaDraft" />{draft.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={(i ? 3.5 : 5.5) / k} className="areaCorner" />)}</>
               : tool === "circle" ? <circle cx={draft[0][0]} cy={draft[0][1]} r={Math.hypot(draft[1][0] - draft[0][0], draft[1][1] - draft[0][1])} className="areaShape" /> : <path d={pathOf((dragged(draft[0], draft[1]) as { rings: number[][] }).rings)} className="areaShape" />)}
@@ -463,11 +477,12 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
           </div>
         )}
         {ohmPicked && <OhmCard key={ohmPicked.id} item={ohmPicked} year={view.old_map?.year ?? null} onClose={() => setOhmId(null)} />}
-        <div className="zoom" role="group" aria-label={t("map.size")}>
+        <div className={unfolded.areas ? "zoom" : "zoom shut"} role="group" aria-label={t("map.size")}>
           <button onClick={() => zoomBy(0.65)} aria-label={t("map.in")}>＋</button>
           <button onClick={() => zoomBy(1.5)} aria-label={t("map.outward")}>－</button>
           <button onClick={() => travelTo(home)}>{t("map.all")}</button>
-          {districts.filter((b) => shapes.some((s) => byId[s.eid].bu === b)).map((b) => <button key={b} onClick={() => travelTo(pad(union(shapes.filter((s) => byId[s.eid].bu === b)), 0.04))}>{code("bu", b)}</button>)}
+          {districts.filter((b) => shapes.some((s) => byId[s.eid].bu === b)).map((b) => <button key={b} className="jump" onClick={() => travelTo(pad(union(shapes.filter((s) => byId[s.eid].bu === b)), 0.04))}>{code("bu", b)}</button>)}
+          <button className="areasFold" aria-expanded={unfolded.areas} onClick={() => fold("areas")}>{t("map.areas")}</button>
         </div>
         {tip && tipAt && !onPicked && (
           <div className="tip" style={{ left: Math.min(tipAt.x + 14, size.w - 250), top: Math.min(tipAt.y + 14, size.h - 96) }}>
@@ -482,7 +497,7 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
           </div>
         )}
       </div></div>
-        <div className="legend">
+        <div className={unfolded.legend ? "legend" : "legend shut"}>
           {who && <>
             <b>{t("legend.who")}</b>
             <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden className="whoDots"><circle cx="7" cy="7" r="5.5" fill="#111" /></svg>{t("stage:sure")}</span>
@@ -523,7 +538,11 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
       )}
       {ohmOn && <p className="oldNote ohmNote">{ohmFailed ? T("ohm.failed") : T("ohm.note", { n: n(meta.total) })}</p>}
       {gaps.length > 0 && <p className="gapNote">{t("gap", { list: gaps.map((g) => t("gap.item", { dong: L.dong(byId[picked!].dong), no: book(g.jibun), n: n(g.area!) })).join(comma) })}</p>}
-      <p className="mapNote">{T("map.note", { all: n(view.total.parcels), n: n(count("n")), pct: pct((100 * count("n")) / view.total.parcels), doubt: n(count("doubt")), placed: n(count("placed")), list: n(count("list")) })}{failed && T("map.failed")}{t("map.note.line")}</p>
+      <div className="mapNote">
+        <button aria-expanded={unfolded.note} onClick={() => fold("note")}>{unfolded.note ? "▾" : "▸"} {t("map.note.more", { pct: pct((100 * count("n")) / view.total.parcels) })}</button>
+        <p hidden={!unfolded.note}>{T("map.note", { all: n(view.total.parcels), n: n(count("n")), pct: pct((100 * count("n")) / view.total.parcels), doubt: n(count("doubt")), placed: n(count("placed")), list: n(count("list")) })}{t("map.note.line")}</p>
+        {failed && <p role="alert">{T("map.failed")}</p>}
+      </div>
     </section>
   );
 }

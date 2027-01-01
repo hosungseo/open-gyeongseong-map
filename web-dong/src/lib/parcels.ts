@@ -1,7 +1,7 @@
 /** Shape of public/data/parcels.json; built by scripts/parcels.mjs. */
 export type RawRow = [number, string, string, number | null, string, string, string, number, 0 | 1, number, 0 | 1, number, number[]];
 export type PageInfo = [file: string, page: number, w: number, h: number, frame: [number, number][] | null];
-export type ParcelFile = { ledger_sha256: string; classes: string[]; marks: string[]; variants: Record<string, string>; no_sound: string[]; pages: PageInfo[]; rows: RawRow[] };
+export type ParcelFile = { ledger_sha256: string; classes: string[]; marks: string[]; variants: Record<string, string>; no_sound: string[]; pages: PageInfo[]; rows?: RawRow[]; cols?: unknown[][] };
 export type Parcel = {
   id: number; dongAt: number; jibun: string; jimok: string; area: number | null; name: string; sound: string; address: string; cls: string; shared: boolean;
   pageAt: number; page: number; left: boolean; col: number; marks: string[];
@@ -22,8 +22,10 @@ export function foldSound(s: string) {
 }
 export const foldHanja = (s: string, v: Record<string, string>) => [...s.normalize("NFKC")].map((c) => (c === " " ? "" : v[c] ?? c)).join("");
 
+import { rowsOfParcels } from "./lookup.mjs";
+
 export function unpack(f: ParcelFile): Parcel[] {
-  return f.rows.map((r, id) => ({
+  return (rowsOfParcels(f) as RawRow[]).map((r, id) => ({
     id, dongAt: r[0], jibun: r[1], jimok: r[2], area: r[3], name: r[4], sound: r[5], address: r[6], cls: f.classes[r[7]], shared: r[8] === 1,
     pageAt: r[9], page: f.pages[r[9]][1], left: r[10] === 1, col: r[11], marks: r[12].map((m) => f.marks[m]),
     foldName: foldHanja(r[4], f.variants), foldSound: foldSound(r[5]),

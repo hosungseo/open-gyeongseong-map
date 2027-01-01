@@ -13,16 +13,16 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .state { padding: 40px; font-size: 16px; }
 .app { height: 100vh; min-width: 1280px; display: flex; flex-direction: column; overflow: hidden; }
 
-.top { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 20px; background: var(--card); border-bottom: 1px solid var(--line); flex: none; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 7px 20px 0; background: var(--card); border-bottom: 1px solid var(--line); flex: none; }
 .top h1 { font-size: 20px; font-weight: 700; white-space: nowrap; }
 .top nav { display: flex; gap: 2px; }
-.top nav button, .top nav a { white-space: nowrap; padding: 6px 8px; border-radius: 6px; font-weight: 500; color: inherit; text-decoration: none; }
+.top nav button, .top nav a { white-space: nowrap; padding: 5px 11px; border-radius: 6px; font-weight: 500; color: inherit; text-decoration: none; }
 .top nav [aria-current] { color: #fff; }
 .top nav button:not([aria-current]):hover, .top nav a:hover { background: #eceef1; }
-.always { margin-left: auto; display: flex; gap: 8px; font-size: 12px; color: var(--ink); white-space: nowrap; }
+.always { order: 1; flex-basis: 100%; display: flex; justify-content: flex-end; gap: 8px; margin-top: 5px; padding: 2px 0 3px; border-top: 1px solid #edeff2; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .always span + span::before { content: "|"; margin-right: 8px; color: #a5aab2; }
 
-.langs { display: flex; flex: none; border: 1px solid #8d939c; border-radius: 6px; overflow: hidden; font-size: 13px; white-space: nowrap; }
+.langs { margin-left: auto; display: flex; flex: none; border: 1px solid #8d939c; border-radius: 6px; overflow: hidden; font-size: 13px; white-space: nowrap; }
 .langs button { padding: 3px 7px; }
 .langs [aria-pressed="true"] { background: var(--act); color: #fff; }
 
@@ -268,10 +268,6 @@ html[lang="ja"] .mk { font-family: var(--font-ja), sans-serif; }
 /* hanja of the ledger in the English screen come from the Japanese font */
 html[lang="en"] body { font-family: var(--font-pretendard), var(--font-ja), sans-serif; word-break: normal; }
 /* longer notices: a line of their own under the title */
-html:is([lang="ja"], [lang="en"]) .top { flex-wrap: wrap; align-content: center; gap: 0 28px; height: 70px; }
-html:is([lang="ja"], [lang="en"]) .top nav button { white-space: nowrap; padding: 4px 12px; }
-html:is([lang="ja"], [lang="en"]) .langs { margin-left: auto; }
-html:is([lang="ja"], [lang="en"]) .always { order: 1; flex-basis: 100%; margin: 3px 0 0; }
 html:is([lang="ja"], [lang="en"]) .mapPage { padding-top: 10px; row-gap: 8px; }
 html:is([lang="ja"], [lang="en"]) .modes button { padding: 3px 7px; }
 html:is([lang="ja"], [lang="en"]) .rows .name { min-width: 58px; }
@@ -430,12 +426,15 @@ dialog.compare::backdrop { background: #0006; }
 .m3Turn { position: absolute; right: 14px; top: 14px; display: flex; gap: 4px; }
 .m3Turn button { min-width: 34px; padding: 4px 8px; background: var(--card); border: 1px solid #8d939c; border-radius: 6px; white-space: nowrap; }
 .m3Box .state { position: absolute; inset: 0 auto auto 0; }
-.m3Title { position: absolute; left: 14px; top: 14px; max-width: 460px; padding: 10px 14px; background: #ffffffee; border: 1px solid #b9bec6; border-radius: 8px; pointer-events: none; }
-.m3Title h2 { font-size: 19px; line-height: 1.35; }
-.m3Title p { font-size: 12.5px; line-height: 1.5; margin-top: 3px; }
-.m3Legend { position: absolute; left: 14px; bottom: 40px; display: flex; flex-wrap: wrap; gap: 2px 12px; max-width: 520px; padding: 6px 12px; font-size: 12.5px; background: #ffffffee; border: 1px solid #b9bec6; border-radius: 8px; }
-.m3Source { position: absolute; left: 14px; right: 14px; bottom: 10px; width: fit-content; padding: 2px 10px; font-size: 11.5px; background: #ffffffee; border-radius: 6px; }
-.m3Card { position: absolute; right: 14px; bottom: 44px; width: 260px; padding: 10px 14px; background: var(--card); border: 1px solid #8d939c; border-radius: 8px; }
+.m3Tools .stages + .stages { padding-left: 16px; box-shadow: inset 1px 0 0 #b9bec6; }
+.m3Title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.m3Title h2 { font-size: 17px; line-height: 1.35; }
+.m3Title p { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.m3Foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; }
+.m3Legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; }
+.m3Legend .sw { margin-right: 5px; }
+.m3Source { font-size: 11.5px; color: var(--muted); }
+.m3Card { position: absolute; right: 14px; bottom: 14px; width: 260px; padding: 10px 14px; background: var(--card); border: 1px solid #8d939c; border-radius: 8px; }
 .m3Card .shut { float: right; }
 .m3Go { margin-top: 6px; padding: 3px 12px; border: 1px solid #8d939c; border-radius: 6px; }
 .label3d { padding: 1px 7px; font: 700 12px/1.5 var(--font-pretendard), var(--font-ja), sans-serif; white-space: nowrap; background: #fff; border: 1px solid #555c66; border-radius: 5px; pointer-events: none; }
@@ -500,10 +499,9 @@ dialog.reportBox::backdrop { background: #0006; }
    within reach and the page scrolls. The layout for a PC screen is unchanged. */
 @media (max-width: 1279px) {
   .app { min-width: 0; height: auto; min-height: 100vh; overflow: visible; }
-  .top, html:is([lang="ja"], [lang="en"]) .top { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 6px 14px; }
+  .top { padding: 8px 12px 0; gap: 6px 14px; }
   .top nav { flex-wrap: wrap; }
-  .top .langs { margin-left: auto; }
-  .top .always { order: 1; flex-basis: 100%; flex-wrap: wrap; white-space: normal; margin: 0; }
+  .top .always { justify-content: flex-start; flex-wrap: wrap; white-space: normal; margin: 0; }
   .mapPage { flex: none; height: 900px; grid-template-columns: minmax(0, 1fr) minmax(320px, 38vw); }
   .mapPage .headline { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .findPage, .listPage, .notes, .map3d, .quiz.play { flex: none; height: 820px; }
@@ -513,7 +511,9 @@ dialog.reportBox::backdrop { background: #0006; }
   h1, .top h1 { white-space: normal; }
   .mapPage, .mapPage.picked { display: flex; flex-direction: column; height: auto; padding: 8px; }
   .mapArea { height: auto; flex: none; }
-  .mapBox { flex: none; height: 460px; }
+  .mapBox { flex: none; height: 60dvh; min-height: 380px; }
+  .mapArea { order: -1; }
+  .mapPage .headline { order: 0; }
   .muted, .mapTools span { white-space: normal; }
   .barTitle, .panelHead, .tabs, .mapTools, .guessBar, .layers { flex-wrap: wrap; }
   .areaOn { white-space: normal; }
@@ -532,8 +532,6 @@ dialog.reportBox::backdrop { background: #0006; }
   .quizSide { overflow: visible; }
   .quizStart { margin: 16px 8px; padding: 18px; }
   .map3d { height: 760px; padding: 8px; }
-  .m3Title { max-width: calc(100% - 28px); top: 56px; }
-  .m3Legend { max-width: calc(100% - 28px); bottom: 64px; }
   dialog.compare { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; padding: 8px; overflow-y: auto; border-radius: 0; }
   .compare header { flex-wrap: wrap; position: sticky; top: -8px; z-index: 2; background: var(--card); padding: 6px 0; gap: 6px; }
   .compare header h2 { white-space: normal; flex: 1; min-width: 60%; }
@@ -547,3 +545,106 @@ dialog.reportBox::backdrop { background: #0006; }
   .ledgerBody figure svg { width: 100%; height: auto; }
   dialog.reportBox { max-width: 100vw; }
 }
+
+/* the side panel reads as its own sheet beside the map */
+.mapPage .side { margin-left: -9px; padding-left: 8px; box-shadow: inset 1px 0 0 #b9bec6; }
+.mapPage .side > .panel { border-color: #b9bec6; box-shadow: 0 1px 5px #0000001a; }
+.mapFrame { border-color: #a9afb8; }
+
+/* quiz: the question first, then the choices, then what the ledger says */
+.quizSide { padding: 20px 22px; }
+.quizSide > .muted:first-child { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+.quizSide h2 { font-size: 20px; line-height: 1.45; margin: 6px 0 16px; }
+.quizOptions { gap: 10px; }
+.quizOptions button { min-height: 42px; }
+.quizSub { margin-top: 14px; }
+.quizHint { margin-top: 14px; }
+.quizReveal { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.quizReveal .verdict { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+.quizReveal h3 { font-size: 15px; margin-bottom: 6px; }
+.quizReveal dl { gap: 3px; margin-bottom: 12px; }
+.quizReveal dt { min-width: 84px; }
+.quizReveal .muted { line-height: 1.45; }
+.quizActs { margin: 12px 0 14px; }
+.quizMain { margin-top: 14px; }
+.quizMaps figcaption { padding: 6px 12px; font-weight: 700; }
+
+/* the comparison window: title, note, controls in that order of weight */
+.compare header { gap: 18px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.compare header h2 { font-size: 20px; }
+.compare header h2 small { margin-left: 4px; }
+.compare header > p { line-height: 1.45; }
+.cmpTools button { min-width: 34px; min-height: 30px; }
+.cmpGrid figcaption { padding: 6px 12px 7px; line-height: 1.5; }
+.cmpGrid figcaption b:first-child { font-size: 13.5px; }
+
+/* drawing an area: choose a tool, read how, draw or take a ready-made one, then use the figures */
+.areaPanel .stages { margin: 10px 0 6px; }
+.areaPanel > .stages:first-of-type button { padding: 5px 16px; font-weight: 700; }
+.areaPanel > .muted { padding: 8px 12px; line-height: 1.5; background: #f1f3f6; border-radius: 8px; }
+.areaPanel .stages span { flex-basis: 100%; font-weight: 700; }
+.areaActs { margin: 12px 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.areaActs button:first-child:not(:disabled) { color: #fff; background: var(--act); border-color: var(--act); font-weight: 700; }
+.drawActs button { padding: 6px 16px; box-shadow: 0 2px 6px #00000033; }
+.drawActs button:first-child:not(:disabled) { color: #fff; background: var(--act); border-color: var(--act); font-weight: 700; }
+
+.narrowOnly, .zoom button.narrowOnly { display: none; }
+@media (max-width: 900px) {
+  .top { gap: 4px 10px; }
+  .top h1 { font-size: 15.5px; flex: 1; min-width: 0; }
+  .top h1 small { display: none; }
+  .top nav { order: 1; flex-basis: 100%; flex-wrap: wrap; gap: 1px; }
+  .top nav button, .top nav a, html:is([lang="ja"], [lang="en"]) .top nav button { padding: 4px 6px; font-size: 13px; }
+  .top .always { order: 2; gap: 2px 8px; margin: 0; font-size: 11px; line-height: 1.35; }
+  .top .always { display: block; }
+  .always span + span::before { content: "·"; margin: 0 5px; }
+  .foldBar.narrowOnly { display: flex; gap: 6px; }
+  .foldBar button { padding: 5px 14px; font-size: 13px; background: var(--card); border: 1px solid #8d939c; border-radius: 6px; }
+  .foldBar [aria-expanded="true"] { background: var(--act); border-color: var(--act); color: #fff; }
+  .mapTools.shut, .legend.shut { display: none; }
+  .zoom { top: 8px; right: 8px; grid-template-columns: 1fr; }
+  .zoom button { min-width: 38px; min-height: 32px; padding: 2px 8px; }
+  .zoom:not(.shut) { grid-template-columns: 1fr 1fr; }
+  .mapNote, .oldNote, .gapNote { font-size: 12px; }
+  .mapPage .side { margin-left: 0; padding-left: 0; box-shadow: inset 0 1px 0 #b9bec6; padding-top: 10px; }
+  .m3Tools { gap: 6px; }
+  .m3Tools .stages { flex-basis: 100%; margin: 0; gap: 3px; }
+  .m3Tools .stages button { white-space: nowrap; padding: 2px 6px; font-size: 12px; }
+  .m3Tools .stages + .stages { padding-left: 0; box-shadow: none; }
+  .m3Tools > .muted { display: none; }
+  .m3Title p { font-size: 11.5px; }
+  .m3Turn { right: 8px; top: 8px; flex-direction: column; }
+  .m3Box { min-height: 380px; }
+  .m3Card { left: 8px; right: 8px; bottom: 8px; width: auto; }
+  .m3Legend { font-size: 11.5px; gap: 1px 10px; }
+  .map3d { height: auto; min-height: calc(100dvh - 120px); }
+  .m3Box { flex: none; height: 56dvh; }
+}
+
+/* the map is the subject: the district buttons stay folded until asked for */
+.zoom { grid-template-columns: 1fr; }
+.zoom button { min-width: 38px; }
+.zoom.shut .jump { display: none; }
+.zoom:not(.shut) { grid-template-columns: 1fr 1fr; }
+.mapTools { display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; }
+.mapTools > .modes { flex-basis: 100%; }
+.layers { flex-wrap: wrap; }
+.layers > span { flex-basis: 100%; }
+.mapNote button { color: var(--muted); text-align: left; }
+.mapNote p { margin-top: 4px; }
+
+.areaDim { fill: #fff; fill-opacity: 0.68; pointer-events: none; }
+.areaHalo { fill: none; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.areaShape { fill-opacity: 0; stroke: #111; stroke-width: 3px; stroke-linejoin: round; }
+
+.quiz:has(> .quizStart) { display: flex; flex-direction: column; justify-content: center; }
+.quizStart { width: min(620px, calc(100% - 16px)); margin: 16px auto; }
+.quizStart h2 { font-size: 26px; }
+.quizScore { font-size: 24px; color: var(--muted); line-height: 1; }
+.quizScore b { font-size: 64px; color: var(--ink); }
+.quizThumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.quizThumbs li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; font-size: 11.5px; line-height: 1.3; text-align: center; border: 2px solid #007a55; border-radius: 8px; }
+.quizThumbs li.wrong { border-color: #c2185b; }
+.quizThumbs svg { width: 100%; aspect-ratio: 1; }
+.quizThumbs path { fill: #eceef1; stroke: #17191c; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.quizEnd pre { font-size: 12.5px; }

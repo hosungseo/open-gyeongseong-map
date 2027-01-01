@@ -30,12 +30,17 @@ function useFile<T>(url: string | null) {
   return url ? got : { file: null, failed: false };
 }
 const boxed = new WeakMap<object, Boxed[]>();
+type RawOhm = { items: (Omit<OhmItem, "src"> & { src: (Source | [Source[0], number])[] })[]; srcs?: [string | null, string | null][] };
+const expandOhm = (raw: RawOhm): OhmItem[] => {
+  const srcs = raw.srcs;
+  return raw.items.map((i) => ({ ...i, src: srcs ? i.src.map((s) => (typeof s[1] === "number" ? [s[0], ...srcs[s[1]]] as Source : s as Source)) : (i.src as Source[]) }));
+};
 /** The layer: nothing is asked for until it is turned on. */
 export function useOhm(on: boolean): { items: Boxed[] | null; failed: boolean } {
-  const { file, failed } = useFile<{ items: OhmItem[] }>(on ? "/data/ohm.json" : null);
+  const { file, failed } = useFile<RawOhm>(on ? "/data/ohm.json" : null);
   if (!file) return { items: null, failed };
   let items = boxed.get(file);
-  if (!items) boxed.set(file, (items = file.items.map((i) => {
+  if (!items) boxed.set(file, (items = expandOhm(file).map((i) => {
     const xs = i.lines.flat().map((p) => p[0]), ys = i.lines.flat().map((p) => p[1]);
     return { ...i, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
   })));

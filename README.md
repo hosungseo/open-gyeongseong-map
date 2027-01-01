@@ -57,9 +57,9 @@ console.log(await lookup.lookupByLatLng(37.5796, 126.9849, { radius: 100 }));
 
 ## 라이선스 · ライセンス · License
 
-코드는 [MIT](LICENSE)입니다. 자료와 글꼴은 [DATA-LICENSE.md](DATA-LICENSE.md)를 따릅니다.
-コードは MIT、データとフォントは DATA-LICENSE.md に従います。
-Code is MIT; data and fonts follow DATA-LICENSE.md.
+코드는 [MIT](LICENSE)입니다. 자료와 글꼴은 [DATA-LICENSE.md](DATA-LICENSE.md)를 따릅니다. 각 데이터층의 좌표계·원출처·이용조건·SHA-256·한계는 [DATA-PROVENANCE.json](DATA-PROVENANCE.json)에 정리했습니다.
+コードは MIT、データとフォントは DATA-LICENSE.md に従います。各レイヤーの座標系・出典・SHA-256・制約は DATA-PROVENANCE.json にまとめています。
+Code is MIT; data and fonts follow DATA-LICENSE.md. Layer CRS, sources, SHA-256 digests and limitations are recorded in [DATA-PROVENANCE.json](DATA-PROVENANCE.json).
 
 ## 출처 · 出典 · Sources
 
