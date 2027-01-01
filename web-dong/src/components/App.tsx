@@ -144,6 +144,24 @@ export default function App() {
     setLang(next);
   };
   const t = (key: Parameters<typeof say>[1]) => say(lang, key);
+  const goHome = useCallback(() => {
+    setLedger(null);
+    setAreaOn(false);
+    setArea(null);
+    setDrawing(false);
+    setCmp(false);
+    setPage("map");
+    setPicked(null);
+    setLot(null);
+    setWho("");
+    setKind("same");
+    setMode("lead");
+    setDropBig(false);
+    setQuery({ name: "", dong: "", jibun: "" });
+    const u = new URL(window.location.href);
+    u.hash = "";
+    history.replaceState(null, "", u.pathname + u.search);
+  }, []);
   const draw: Draw | null = areaOn && !picked && !who ? { tool, area, drawing, cleared, onArea: (a) => { setArea(a); if (!a) setCleared((c) => c + 1); }, onTool: (k) => { setTool(k); setArea(null); }, onDrawing: setDrawing } : null;
   // opening a neighbourhood or a name leaves the drawing mode, so closing it returns to the ordinary screen
   useEffect(() => { if (picked || who) { setAreaOn(false); setArea(null); } }, [picked, who]);
@@ -155,8 +173,12 @@ export default function App() {
     <LazyMotion features={domMax} strict><MotionConfig reducedMotion="user">
     <div className="app" style={cssTimes as CSSProperties}>
       <header className="top">
-        <h1>{t("title")} <small>{t("subtitle")}</small></h1>
+        <h1><button type="button" className="brandHome" onClick={goHome} aria-label={t("nav.home.aria")}>{t("title")} <small>{t("subtitle")}</small></button></h1>
         <nav aria-label={t("nav")}>
+          <button type="button" className="homeBtn" onClick={goHome} aria-label={t("nav.home.aria")}>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 7.2 8 2.5l5.5 4.7" /><path d="M4.2 6.2V13h7.6V6.2" /></svg>
+            {t("nav.home")}
+          </button>
           {PAGES.map((k) => (
             <button key={k} aria-current={page === k ? "page" : undefined} onClick={() => go({ page: k })}><Ink group="page" on={page === k} />{t(`nav.${k}`)}</button>
           ))}

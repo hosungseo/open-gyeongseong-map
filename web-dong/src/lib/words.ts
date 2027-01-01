@@ -161,6 +161,8 @@ export const WORDS = {
   "subtitle": ["1912년 경성은 누구 땅이었나", "1912年の京城、土地は誰のものだったか", "Who owned the land of Seoul in 1912?"],
   "about": ["1912년 토지조사부에 적힌 땅 주인을 동마다 살펴보는 개인 실험 도구", "1912年の土地調査簿に記載された土地所有者を洞・町ごとに見る、個人の実験ツール", "A personal experiment that shows, neighbourhood by neighbourhood, the landowners written in the 1912 Land Survey Ledger"],
   "nav": ["화면", "画面", "Pages"],
+  "nav.home": ["홈", "ホーム", "Home"],
+  "nav.home.aria": ["오픈경성맵 첫 화면으로", "オープン京城マップの最初の画面へ", "Back to Open Gyeongseong Map home"],
   "nav.map": ["지도", "地図", "Map"],
   "nav.find": ["이름·지번 찾기", "名前・地番で探す", "Find a name or lot"],
   "nav.list": ["동 목록", "洞・町の一覧", "Neighbourhoods"],

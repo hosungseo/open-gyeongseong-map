@@ -15,10 +15,14 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 7px 20px 0; background: var(--card); border-bottom: 1px solid var(--line); flex: none; }
 .top h1 { font-size: 20px; font-weight: 700; white-space: nowrap; }
-.top nav { display: flex; gap: 2px; }
+.brandHome { display: inline; text-align: left; font: inherit; color: inherit; cursor: pointer; border-radius: 4px; }
+.brandHome:hover { opacity: 0.72; }
+.top nav { display: flex; align-items: center; gap: 2px; }
 .top nav button, .top nav a { white-space: nowrap; padding: 5px 11px; border-radius: 6px; font-weight: 500; color: inherit; text-decoration: none; }
+.top nav .homeBtn { display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; padding: 4px 10px; border: 1px solid #c6cbd2; background: #fafbfc; font-weight: 600; }
+.top nav .homeBtn:hover { background: #eceef1; border-color: #9aa1ab; }
 .top nav [aria-current] { color: #fff; }
-.top nav button:not([aria-current]):hover, .top nav a:hover { background: #eceef1; }
+.top nav button:not([aria-current]):not(.homeBtn):hover, .top nav a:hover { background: #eceef1; }
 .always { order: 1; flex-basis: 100%; display: flex; justify-content: flex-end; gap: 8px; margin-top: 5px; padding: 2px 0 3px; border-top: 1px solid #edeff2; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .always span + span::before { content: "|"; margin-right: 8px; color: #a5aab2; }
 
@@ -595,6 +599,7 @@ dialog.reportBox::backdrop { background: #0006; }
   .top h1 small { display: none; }
   .top nav { order: 1; flex-basis: 100%; flex-wrap: wrap; gap: 1px; }
   .top nav button, .top nav a, html:is([lang="ja"], [lang="en"]) .top nav button { padding: 4px 6px; font-size: 13px; }
+  .top nav .homeBtn { padding: 3px 7px; margin-right: 3px; gap: 3px; }
   .top .always { order: 2; gap: 2px 8px; margin: 0; font-size: 11px; line-height: 1.35; }
   .top .always { display: block; }
   .always span + span::before { content: "·"; margin: 0 5px; }
