@@ -1,0 +1,59 @@
+<div align="center">
+
+# オープン京城マップ
+
+<p><a href="README.md">English</a> · <a href="README_KO.md">한국어</a> · <strong>日本語</strong></p>
+
+<p><strong>1912年の京城、土地は誰のものだったか。地図で一筆ずつ読めます。</strong></p>
+
+<p><a href="https://gyeongseong.seohosung.com/?lang=ja"><strong>公開ページ → gyeongseong.seohosung.com</strong></a></p>
+
+<a href="https://gyeongseong.seohosung.com/?lang=ja"><img src="assets/hero_demo_en.webp" alt="15秒の紹介：1912年の京城の地図、貞洞の一筆と帳簿の原本、四つの時期の比較、1913年の時価の3D表示（画面は英語）" width="100%"></a>
+
+</div>
+
+1912年の土地調査簿を、同じ調査で作られた地籍原図の上に載せた地図です。**186の洞・町、33,456筆**。
+
+> **はじめにお読みください。** 個人が非営利で作った実験で、政府の公式サービスではありません。値はすべて**AIが原本の画像から読み取ったもので、人による確認前**です。当時の記録であり、現在の所有者とは関係ありません。土地を売買する場所でもありません。
+
+## 表示の約束：「AI照合済み」
+
+地図で「AI照合済み」と表示する土地は、帳簿の記載と地籍図の区画を**AI同士で照合した**ものです。人が確かめたという意味ではないため、「確定」「検証済み」とは書きません。
+
+| 筆数 | 意味 |
+|---|---|
+| 25,858（77.3%） | AI照合済み |
+| 5,120 | 推定の位置（薄い色の斜線） |
+| 663 | 位置が不確か |
+| 1,815 | 帳簿の一覧のみで、地図には未掲載 |
+
+2種のAIによるブラインド2次読合（一致した**49件**を反映：氏名12件〔うち金偏4件〕、欠番34件、抹消1件、強調列ズレ2件）を経て、読めていない名前は**148行 → 101行（0.30%）**になりました。図面の位置は数十mずれることがあります。朝鮮人・日本人（個人）の区分は、名前と住所からの推定です。日本語の訳文もAIによるもので、人による確認前です。
+
+技術メモ：[DEVLOG_EN.md](docs/DEVLOG_EN.md) · [DEVLOG_JA.md](docs/DEVLOG_JA.md)
+
+## 原典：国立国会図書館（NDL）デジタルコレクション
+
+数値や解説には、書名・刊年・コマ番号を添えています。
+
+- 青柳南冥 編『新撰京城案内』朝鮮研究会、1913年（[pid 950750](https://dl.ndl.go.jp/pid/950750)）：110の洞・町の坪当たり時価（表通り）
+- 『京城府史』第1・2巻（pid 1921007・1921032）、『徳寿宮史』（pid 1905839）
+- 『朝鮮土地調査事業報告書』（1918、pid 956987）・追録（pid 1878691）
+- 『朝鮮ノ土地制度及地税制度調査報告書』（pid 1716601）、『京城仁川商工業調査』（pid 933862）
+- 『京城都市計画資料調査書』（1927、pid 1454624）：1927年の官公署・施設一覧
+
+いずれも保護期間満了の資料です。原本画像はこのリポジトリに含めていません。
+
+## 見どころ
+
+- [貞洞の一筆を四つの時期で見る](https://gyeongseong.seohosung.com/?lang=ja#dong=0014115846&lot=5&cmp=1)（帳簿の名義は李王職、20,282坪）
+- [漢江通](https://gyeongseong.seohosung.com/?lang=ja#dong=0014115512)：国有地の面積の半分以上が、わずか16筆のこの町にあります
+- [鍾路四丁目](https://gyeongseong.seohosung.com/?lang=ja#dong=0014115662)と[本町二丁目](https://gyeongseong.seohosung.com/?lang=ja#dong=0014116234)を見比べる
+- [1913年の時価を3Dで](https://gyeongseong.seohosung.com/?lang=ja#page=3d&m=price&v=jongno)
+- [地図あてクイズ](https://gyeongseong.seohosung.com/?lang=ja#page=quiz)
+
+## 出典・利用条件・誤りの報告
+
+- 土地調査簿・地籍原図（1912）：韓国国家記録院所蔵、[公共ヌリ第1類型（出典表示）](https://www.archives.go.kr/next/neworgan/copyrightProtection.do)
+- 1907年・1936年の地図：ソウル歴史博物館所蔵、公共ヌリ第1類型。現在の地図：© OpenStreetMap contributors（ODbL）
+- コードは [MIT](LICENSE)、データとフォントは [DATA-LICENSE.md](DATA-LICENSE.md)、各レイヤーの座標系・出典・制約は [DATA-PROVENANCE.json](DATA-PROVENANCE.json)
+- 誤りは、根拠を添えて [`errata.csv`](errata.csv) に1行追加し、Pull request を送ってください。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
