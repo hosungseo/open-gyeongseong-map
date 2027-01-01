@@ -1,0 +1,49 @@
+name: 새 사료 추가 / 新しい史料の追加
+description: 지도·장부·문서 같은 새 근거를 알려 주실 때 / 地図・帳簿・文書などの新しい史料
+title: "[사료] "
+labels: ["new-source"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 제목과 연도 / 題名と年
+    validations:
+      required: true
+  - type: input
+    id: holder
+    attributes:
+      label: 만든 곳·소장처 / 作成者・所蔵先
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 누구나 열 수 있는 주소 / 公開アドレス
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: 이용 조건 / 利用条件
+      description: 예) 공공누리 제1유형, Public Domain / 例：公共ヌリ第1類型、Public Domain
+    validations:
+      required: true
+  - type: textarea
+    id: covers
+    attributes:
+      label: 어느 동·필지에 쓸 수 있나 / どの洞・町・土地に使えるか
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 근거가 되는 쪽·도엽 / 根拠となる頁・図葉
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: 확인 / 確認
+      options:
+        - label: 원문을 직접 열어 확인했습니다. / 原本を自分で開いて確認しました。
+          required: true

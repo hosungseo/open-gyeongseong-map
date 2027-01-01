@@ -1,0 +1,39 @@
+{
+ "fetched": "2026-12-31",
+ "margin": 5,
+ "total": 1230,
+ "named": 240,
+ "kinds": {
+  "building": 663,
+  "gate": 43,
+  "wall": 494,
+  "bridge": 12,
+  "facility": 9,
+  "ground": 9
+ },
+ "late": 60,
+ "dateOnly": 399,
+ "onCard": 177,
+ "cardLots": 17,
+ "same1914": 4,
+ "out": {
+  "received": 10058,
+  "not1912": 7198,
+  "nosource": 1365,
+  "unknown": 1,
+  "license": 0,
+  "notPlace": 258,
+  "noShape": 0,
+  "duplicate": 4,
+  "outside": 2
+ },
+ "notPlace": {
+  "natural": 18,
+  "entrance": 12,
+  "other": 1,
+  "highway": 151,
+  "waterway": 65,
+  "railway": 2,
+  "landuse": 9
+ }
+}

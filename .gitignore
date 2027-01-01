@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+.DS_Store
+# ledger page images are fetched by each user from the archive, never committed
+web-dong/public/scans/

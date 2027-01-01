@@ -1,0 +1,261 @@
+"use client";
+
+import { LazyMotion, MotionConfig, domMax } from "motion/react";
+import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { BIG, inkOn, GROUPS, ROYAL, UNKNOWN, ranking, summarize } from "@/lib/derive";
+import { LangProvider, useLang } from "@/lib/lang";
+import { n, say } from "@/lib/say";
+import type { Lang } from "@/lib/words";
+import { namesDong, unpack, type Parcel, type ParcelFile, type Query } from "@/lib/parcels";
+import type { Dong, View } from "@/lib/types";
+import { findName, KINDS, type Kind, type PlaceFile } from "@/lib/who";
+import DongList from "./DongList";
+import DongMap from "./DongMap";
+import DongPanel from "./DongPanel";
+import NamePanel from "./NamePanel";
+import NameSearch from "./NameSearch";
+import Term from "./Term";
+import Ink from "./Ink";
+import Compare from "./Compare";
+import Num from "./Num";
+import { cssTimes } from "@/lib/motion";
+import FindPage from "./FindPage";
+import LedgerDialog from "./LedgerDialog";
+import Notes from "./Notes";
+import Quiz from "./Quiz";
+import Overview from "./Overview";
+import { StackBar } from "./StackBar";
+
+const PAGES = ["map", "find", "list", "quiz", "notes"] as const;
+type Page = (typeof PAGES)[number];
+/** Each language by its own name, whichever is on. */
+const LANGS: [Lang, string][] = [["ko", "한국어"], ["ja", "日本語"]];
+export type Mode = "lead" | string;
+
+function readHash() {
+  const q = new URLSearchParams(window.location.hash.slice(1));
+  return { page: (q.get("page") as Page) || "map", dong: q.get("dong"), lot: q.get("dong") ? q.get("lot") : null, mode: q.get("mode") || "lead", drop: q.get("drop") === "1",
+    cmp: q.get("cmp") === "1", who: q.get("who") ?? "", kind: KINDS.find((k) => k === q.get("kind")) ?? "same",
+    find: { name: q.get("name") ?? "", dong: q.get("at") ?? "", jibun: q.get("no") ?? "" } };
+}
+
+/** Puts the language into the address, beside the hash that holds everything else. */
+function keepLang(lang: Lang) {
+  const u = new URL(window.location.href);
+  if (lang === "ko") u.searchParams.delete("lang"); else u.searchParams.set("lang", lang);
+  if (u.href !== window.location.href) history.replaceState(null, "", u.pathname + u.search + u.hash);
+}
+
+export default function App() {
+  const [lang, setLang] = useState<Lang>("ko");
+  const [shownLang, setShownLang] = useState(false);
+  const [view, setView] = useState<View | null>(null);
+  const [error, setError] = useState(false);
+  const [file, setFile] = useState<ParcelFile | null>(null);
+  const [query, setQuery] = useState<Query>({ name: "", dong: "", jibun: "" });
+  const [page, setPage] = useState<Page>("map");
+  const [picked, setPicked] = useState<string | null>(null);
+  const [lot, setLot] = useState<string | null>(null);
+  const [mode, setMode] = useState<Mode>("lead");
+  const [dropBig, setDropBig] = useState(false);
+  const [cmp, setCmp] = useState(false);
+  // the name whose lots are shown together on the map
+  const [who, setWho] = useState(""), [kind, setKind] = useState<Kind>("same"), [places, setPlaces] = useState<PlaceFile | null>(null);
+  const side = useRef<HTMLElement>(null);
+  const [ledger, setLedger] = useState<Parcel | null>(null);
+
+  // the page is built in Korean; the language of the address is taken over before the first picture (see layout.tsx)
+  useLayoutEffect(() => { if (new URLSearchParams(window.location.search).get("lang") === "ja") setLang("ja"); setShownLang(true); }, []);
+  useLayoutEffect(() => {
+    if (!shownLang) return;
+    const el = document.documentElement;
+    el.lang = lang; el.removeAttribute("data-wait");
+    keepLang(lang);
+    // going back to an address from before the change keeps the language
+    const stay = () => keepLang(lang);
+    window.addEventListener("popstate", stay);
+    return () => window.removeEventListener("popstate", stay);
+  }, [lang, shownLang]);
+
+  useEffect(() => {
+    fetch("/data/view.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then(setView).catch(() => setError(true));
+    fetch("/data/parcels.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then(setFile).catch(() => setError(true));
+    const apply = () => { const h = readHash(); setPage(h.page); setPicked(h.dong); setLot(h.lot); setMode(h.mode); setDropBig(h.drop); setCmp(h.cmp); setWho(h.who); setKind(h.kind); setQuery(h.find); };
+    apply();
+    window.addEventListener("hashchange", apply);
+    return () => window.removeEventListener("hashchange", apply);
+  }, []);
+
+  // state lives in the address so back, reload and sharing within this PC keep the place
+  const go = useCallback((next: Partial<{ page: Page; dong: string | null; lot: string | null; mode: Mode; drop: boolean; cmp: boolean; who: string; kind: Kind; find: Query }>, quiet = false) => {
+    const h = { ...readHash(), ...("dong" in next ? { lot: null, cmp: false } : null), ...next }, q = new URLSearchParams();
+    if (h.page !== "map") q.set("page", h.page);
+    if (h.dong) q.set("dong", h.dong);
+    if (h.dong && h.lot) q.set("lot", h.lot);
+    if (h.mode !== "lead") q.set("mode", h.mode);
+    if (h.drop) q.set("drop", "1");
+    if (h.dong && h.cmp) q.set("cmp", "1");
+    if (h.page === "map" && h.who) { q.set("who", h.who); if (h.kind !== "same") q.set("kind", h.kind); }
+    if (h.page === "find") for (const [k, v] of [["name", h.find.name], ["at", h.find.dong], ["no", h.find.jibun]]) if (v) q.set(k, v);
+    // typing must not fill the browser history
+    if (quiet) history.replaceState(null, "", `#${q}`); else window.location.hash = q.toString();
+  }, []);
+
+  const shown = useMemo(() => view?.dongs.filter((d) => !dropBig || d.dong !== BIG) ?? [], [view, dropBig]);
+  const sum = useMemo(() => (shown.length ? summarize(shown) : null), [shown]);
+  const rows = useMemo(() => (file ? unpack(file) : null), [file]);
+  const names = useMemo(() => view?.dongs.map((d) => d.dong) ?? [], [view]);
+  const hanja = useMemo(() => view?.dongs.map((d) => d.hanja) ?? [], [view]);
+  const books = useMemo(() => view?.dongs.map((d) => d.book_mngno) ?? [], [view]);
+  const byName = (name: string) => go({ page: "find", find: { name, dong: "", jibun: "" } });
+  const dong = view?.dongs.find((d) => d.eid === picked) ?? null;
+  const found = useMemo(() => (who && rows && file ? findName(rows, who, file.variants) : null), [who, rows, file]);
+  const hits = found && (found[kind].length ? kind : KINDS.find((k) => found[k].length) ?? "same");
+  const marked = useMemo(() => (found && hits && places ? { rows: found[hits], places } : null), [found, hits, places]);
+  const chosen = useMemo(() => (dong && lot && found && hits ? found[hits].find((r) => r.jibun === lot && view!.dongs[r.dongAt] === dong) ?? null : null), [dong, lot, found, hits, view]);
+  const asked = useRef(false);
+  const wake = useCallback(() => {
+    if (asked.current) return;
+    asked.current = true;
+    fetch("/data/places.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then(setPlaces).catch(() => { asked.current = false; setError(true); });
+  }, []);
+  useEffect(() => { if (who) wake(); }, [who, wake]);
+
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape" && !ledger && !cmp && (picked || who) && !(e.target instanceof HTMLInputElement) && !document.querySelector("dialog[open]")) go(chosen ? { dong: null } : lot ? { lot: null } : picked ? { dong: null } : { who: "" }); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [ledger, cmp, picked, lot, who, chosen, go]);
+
+  const pickLang = (next: Lang) => {
+    if (next === lang || !view) return;
+    // a dong name in the search is the same dong in the other language
+    const at = view.dongs.find((d) => query.dong !== "" && (d.dong === query.dong || d.hanja === query.dong));
+    if (page === "find" && at) { const find = { ...query, dong: next === "ko" ? at.dong : at.hanja }; setQuery(find); go({ find }, true); }
+    setLang(next);
+  };
+  const t = (key: Parameters<typeof say>[1]) => say(lang, key);
+
+  return (
+    <LangProvider lang={lang} dongs={view?.dongs}>
+      <title>{`${say(lang, "title")} | ${say(lang, "subtitle")}`}</title><meta name="description" content={say(lang, "about")} />
+      <meta property="og:title" content={`${say(lang, "title")} | ${say(lang, "subtitle")}`} /><meta property="og:description" content={say(lang, "about")} /><meta property="og:type" content="website" />
+    <LazyMotion features={domMax} strict><MotionConfig reducedMotion="user">
+    <div className="app" style={cssTimes as CSSProperties}>
+      <header className="top">
+        <h1>{t("title")} <small>{t("subtitle")}</small></h1>
+        <nav aria-label={t("nav")}>
+          {PAGES.map((k) => (
+            <button key={k} aria-current={page === k ? "page" : undefined} onClick={() => go({ page: k })}><Ink group="page" on={page === k} />{t(`nav.${k}`)}</button>
+          ))}
+        </nav>
+        <p className="always">
+          <span>{t("always.tool")}</span>
+          <span>{t("always.ai")}</span>
+          <span>{t("always.then")}</span>
+        </p>
+        <div className="langs" role="group" aria-label={t("lang")}>
+          {LANGS.map(([k, name]) => <button key={k} lang={k} aria-pressed={lang === k} onClick={() => pickLang(k)}>{name}</button>)}
+        </div>
+      </header>
+
+      {error && <p className="state">{t("state.error")}</p>}
+      {!view && !error && <p className="state">{t("state.view")}</p>}
+
+      {view && sum && page === "map" && (
+        <main className={dong || who ? "mapPage picked" : "mapPage"}>
+          {/* while a dong is open its own figures stand beside the map, and the map takes this room */}
+          {!dong && !who && <Headline view={view} sum={sum} dropBig={dropBig} onDrop={(v) => go({ drop: v })} />}
+          <DongMap who={who ? marked ?? { rows: [], places: [] } : null} side={side} view={view} sum={sum} picked={picked} mode={mode} dropBig={dropBig} rows={rows} lot={lot} onLot={(dong, lot) => go({ dong, lot })} onPick={(eid) => go({ dong: eid })} onMode={(m) => go({ mode: m })} />
+          <aside className="side" ref={side} aria-label={t("picked.dong")}>
+            <div className="searches">
+              <NameSearch key={who} rows={rows} variants={file?.variants ?? {}} who={who} onWake={wake} onPick={(name, kind) => go({ who: name, kind, dong: null })} />
+              <DongSearch dongs={view.dongs} variants={file?.variants ?? {}} onPick={(eid) => go({ dong: eid, who: "" })} />
+            </div>
+            {who && (!dong || chosen) ? (rows && found && hits
+              ? found[hits].length > 0
+                ? <NamePanel key={who} view={view} rows={rows} found={found} kind={hits} places={places} chosen={chosen} onKind={(kind) => go({ kind, dong: null })} onLot={(dong, lot) => go({ dong, lot })} onOpen={setLedger} onClose={() => go({ who: "", dong: null })} />
+                : <div className="panel"><p className="fact">{t("who.none")}</p><button className="back" onClick={() => go({ who: "" })}>{t("who.close")}</button></div>
+              : <div className="panel"><p className="fact">{t("state.rows")}</p></div>)
+            : dong
+              ? <DongPanel key={dong.eid} dong={dong} index={view.lots[dong.eid]} lot={lot} onLot={(lot) => go({ lot })} old={view.old_map} loose={view.map.loose.find((l) => l.eid === dong.eid) ?? null} missing={view.missing.find((m) => m.eid === dong.eid) ?? null} onClose={() => go({ dong: null })} rows={rows?.filter((r) => view.dongs[r.dongAt].eid === dong.eid) ?? null} onOpen={setLedger} onName={byName} onBack={who ? () => go({ dong: null }) : undefined} />
+              : <Overview sum={sum} dropBig={dropBig} />}
+          </aside>
+        </main>
+      )}
+      {view && page === "list" && <DongList variants={file?.variants ?? {}} lots={view.lots} dongs={view.dongs} onPick={(eid) => go({ page: "map", dong: eid })} />}
+      {view && page === "notes" && <Notes view={view} />}
+      {view && page === "quiz" && (rows
+        ? <Quiz view={view} rows={rows} onOpen={setLedger} onMap={(eid, lot) => go({ page: "map", dong: eid, lot, who: "" })} />
+        : <p className="state">{t("state.rows")}</p>)}
+      {view && page === "find" && (rows && file
+        ? <FindPage rows={rows} file={file} dongNames={names} hanja={hanja} q={query} onQuery={(find) => { setQuery(find); go({ find }, true); }} onOpen={setLedger} onMap={(name, kind) => go({ page: "map", dong: null, who: name, kind })} />
+        : <p className="state">{t("state.rows")}</p>)}
+      {cmp && view && dong && page === "map" && <Compare view={view} rows={rows} eid={dong.eid} lot={lot} onClose={() => go({ cmp: false })} />}
+      {ledger && view && rows && file && <LedgerDialog start={ledger} rows={rows} file={file} dongNames={names} books={books} onClose={() => setLedger(null)} />}
+    </div>
+    </MotionConfig></LazyMotion>
+    </LangProvider>
+  );
+}
+
+function Headline({ view, sum, dropBig, onDrop }: { view: View; sum: ReturnType<typeof summarize>; dropBig: boolean; onDrop: (v: boolean) => void }) {
+  const { t, T, code, dong, pct0 } = useLang();
+  const [first] = ranking(sum.groups);
+  const big = view.dongs.find((d) => d.dong === BIG);
+  const share = big && first.key === "국유지" && !dropBig ? (100 * big.groups["국유지"].area_pyeong) / sum.groups["국유지"].area_pyeong : null;
+  const topKey = Object.entries(sum.leads).sort((a, b) => b[1] - a[1])[0];
+  const name = code("group", first.key), top = <Num key={first.key} v={first.area_pct} as="pct0" />;
+  return (
+    <section className="headline">
+      <div className="say">
+        <p>{share !== null && big ? T("head.big", { name, pct: top, share: pct0(share), bu: code("bu", big.bu), dong: dong(BIG) }) : T("head.area", { name, pct: top, state: <Num v={sum.groups["국유지"].area_pct} as="pct0" /> })}</p>
+        <p>{T("head.count", { name: code("group", topKey[0]), all: <Num v={sum.dongs} />, n: <Num key={topKey[0]} v={topKey[1]} /> })}</p>
+        <p className="source">{t("head.source")}</p>
+      </div>
+      <div className="totalBar">
+        <div className="barTitle">
+          <span>{T(dropBig ? "head.bar.without" : "head.bar", { big: dong(BIG), d: <Num v={sum.dongs} />, a: <Num v={sum.area_pyeong} />, u: n(sum.area_unread) })}</span>
+          <label className="switch"><input type="checkbox" checked={dropBig} onChange={(e) => onDrop(e.target.checked)} /> {t("head.drop", { big: dong(BIG) })}</label>
+        </div>
+        <StackBar groups={sum.groups} by="area" height={26} />
+        <ul className="barKeys">
+          {GROUPS.map((g) => (
+            <li key={g.key}><i className={g.key === UNKNOWN ? "sw mk dots" : "sw mk"} style={{ background: g.color, color: inkOn(g.key) }}>{g.key === UNKNOWN ? "" : code("mark", g.key)}</i>{g.key === "이왕직" ? <Term text={t("yi.what")}>{code("group", g.key)}</Term> : code("group", g.key)} <b><Num v={sum.groups[g.key].area_pct} as="pct0" /></b>
+              {g.key === "조선인" && <em>{t("royal.area", { royal: code("class", ROYAL), n: n(sum.royal.area_pyeong) })}</em>}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function DongSearch({ dongs, variants, onPick }: { dongs: Dong[]; variants: Record<string, string>; onPick: (eid: string) => void }) {
+  const { t, code, dong } = useLang();
+  const [q, setQ] = useState("");
+  const [at, setAt] = useState(0);
+  const hits = q.trim() ? dongs.filter((d) => namesDong(d.dong, d.hanja, q.trim(), variants)).slice(0, 8) : [];
+  const choose = (d: Dong) => { onPick(d.eid); setQ(""); };
+  return (
+    <div className="search">
+      <label className="field"><b>{t("col.dong")}</b><input role="combobox" aria-label={t("search.label")} aria-expanded={hits.length > 0} aria-controls="dong-hits" aria-activedescendant={hits[at] ? `hit-${hits[at].eid}` : undefined}
+        placeholder={t("search.hint")} value={q}
+        onChange={(e) => { setQ(e.target.value); setAt(0); }}
+        onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing) return;
+          if (e.key === "ArrowDown") { e.preventDefault(); setAt((i) => Math.min(i + 1, hits.length - 1)); }
+          if (e.key === "ArrowUp") { e.preventDefault(); setAt((i) => Math.max(i - 1, 0)); }
+          if (e.key === "Enter" && hits[at]) choose(hits[at]);
+          if (e.key === "Escape") setQ("");
+        }} /></label>
+      {q.trim() && (
+        <ul id="dong-hits" role="listbox">
+          {hits.map((d, i) => (
+            <li key={d.eid} id={`hit-${d.eid}`} role="option" aria-selected={i === at} onMouseDown={(e) => { e.preventDefault(); choose(d); }}>{dong(d.dong)} <span>{code("bu", d.bu)}</span></li>
+          ))}
+          {!hits.length && <li className="none">{t("search.none", { q: q.trim() })}</li>}
+        </ul>
+      )}
+    </div>
+  );
+}
