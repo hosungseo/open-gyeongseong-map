@@ -22,4 +22,5 @@ The MIT License in LICENSE covers the code only.
   각 문장에 코마(뷰어 쪽) 번호를 달았습니다.
 - 1914년 지도·1918년 보고서: 일본 국립국회도서관, Public Domain Mark 1.0.
 - 1912년 무렵 건물·시설: 항목마다 적힌 원래 출처를 확인하십시오.
+- 3D 지도 라이브러리 MapLibre GL JS: 3-Clause BSD (3D 화면을 열 때만 불러옵니다).
 - 글꼴 Pretendard GOV, Noto Sans CJK JP: SIL Open Font License 1.1.

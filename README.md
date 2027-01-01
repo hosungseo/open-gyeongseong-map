@@ -7,7 +7,7 @@
 
 ## 한국어
 
-- 동·필지별 지도, 이름·지번 찾기, 장부 원문 자리 표시, 네 시기(1907·1912·1936·지금) 비교, 블라인드 지도 퀴즈, 화면 안 「오류 제보 / 사료 보강」 창구, 동별 1913년 평당 시가(110개 동), 1913~1938년 원전 해설과 1927년 관공서·시설 목록(각 문장에 서명·연도·코마). 한국어·일본어(`?lang=ja`)·영어(`?lang=en`).
+- 동·필지별 지도, 이름·지번 찾기, 장부 원문 자리 표시, 네 시기(1907·1912·1936·지금) 비교, 블라인드 지도 퀴즈, 화면 안 「오류 제보 / 사료 보강」 창구, 동별 1913년 평당 시가(110개 동), 지도에 영역을 그려 1912년 필지를 바로 집계, 3D 입체 지도(1913년 시가·1912년 소유 비중), 1913~1938년 원전 해설과 1927년 관공서·시설 목록(각 문장에 서명·연도·코마). 한국어·일본어(`?lang=ja`)·영어(`?lang=en`).
 - 실행: `cd web-dong && pnpm install && pnpm dev` → <http://127.0.0.1:4994>. 정적 배포: `pnpm build` → `web-dong/out/`.
 - **장부 원문 그림은 이 저장소에 없습니다.** 장부 창의 그림을 보려면 국가기록원 원문을 직접 받아 `web-dong/public/scans/`에 두어야 합니다.
 - 자료를 만드는 작업 도구와 작업 기록은 들어 있지 않습니다. `web-dong/public/data/`는 완성된 결과입니다.
@@ -17,7 +17,7 @@
 
 1912年の土地調査簿に記載された京城（現在のソウル）の土地所有者を、洞・町ごとに見る個人の実験ツールです。**政府の公式サービスではなく、土地を売買する場所でもありません。** 値はAIが読み取ったもので、人による確認前です。当時の記録であり、現在の所有者とは関係ありません。
 
-- 洞・町と土地ごとの地図、名前・地番の検索、帳簿の原本の位置表示、四つの時期の比較、地図あてクイズ、画面内の「誤りの報告 / 史料の追加」、洞・町ごとの1913年の坪当たり時価（110か所）、1913～1938年の原典解説と1927年の官公署・施設一覧（各文に書名・年・コマ）。韓国語・日本語（`?lang=ja`）・英語（`?lang=en`）。
+- 洞・町と土地ごとの地図、名前・地番の検索、帳簿の原本の位置表示、四つの時期の比較、地図あてクイズ、画面内の「誤りの報告 / 史料の追加」、洞・町ごとの1913年の坪当たり時価（110か所）、地図に範囲を描いて1912年の土地をすぐに集計、3D地図（1913年の時価・1912年の所有比率）、1913～1938年の原典解説と1927年の官公署・施設一覧（各文に書名・年・コマ）。韓国語・日本語（`?lang=ja`）・英語（`?lang=en`）。
 - 実行：`cd web-dong && pnpm install && pnpm dev`。帳簿の原本画像はこのリポジトリに含まれません。
 - 報告の前に [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
@@ -25,7 +25,7 @@
 
 A personal experiment that shows who owned land in Gyeongseong (today's Seoul) as written in the 1912 Land Survey Ledger, neighbourhood by neighbourhood. **It is not a government service and nothing is bought or sold here.** All values were read by AI and have not been checked by a person. They are historical records and say nothing about present owners.
 
-- Lot-level map, search by name or lot number, position on the ledger page, a four-period comparison (1907, 1912, 1936, today), a blind map quiz, an in-screen “report an error / add a source” form, and 1913 land prices per pyeong for 110 neighbourhoods, and short notes from books of 1913–1938 with a 1927 list of offices and facilities (each with title, year and page frame). Korean, Japanese (`?lang=ja`) and English (`?lang=en`).
+- Lot-level map, search by name or lot number, position on the ledger page, a four-period comparison (1907, 1912, 1936, today), a blind map quiz, an in-screen “report an error / add a source” form, and 1913 land prices per pyeong for 110 neighbourhoods, figures for any area you draw on the map, a 3D view (1913 prices, 1912 ownership shares), and short notes from books of 1913–1938 with a 1927 list of offices and facilities (each with title, year and page frame). Korean, Japanese (`?lang=ja`) and English (`?lang=en`).
 - Run: `cd web-dong && pnpm install && pnpm dev`. Ledger page images are not included.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before reporting.
 
@@ -38,6 +38,22 @@ The National Archives page scans of the ledgers and cadastral sheets are **not**
 ## 이 저장소는
 
 작업 저장소의 git 이력을 옮기지 않고, 공개해도 되는 파일만 새로 담아 만듭니다.
+
+## 위치로 조회하기 · Lookup by position
+
+`web-dong/src/lib/lookup.mjs`는 화면과 무관한 순수 JavaScript 모듈입니다. 위경도를 넣으면 그 자리와 반경 안의 1912년 필지·동·1913년 시가·1927년 시설을 돌려줍니다.
+It is a plain ES module without UI dependencies: give it a latitude and longitude and it returns the 1912 lots, neighbourhood, 1913 price and 1927 facilities at and around that point.
+
+```js
+import { createLookup } from "./web-dong/src/lib/lookup.mjs";
+const site = "https://open-gyeongseong-map.vercel.app/data";
+const get = (p) => fetch(`${site}/${p}`).then((r) => r.json());
+const lookup = createLookup({ view: await get("view.json"), parcels: await get("parcels.json"), loadLots: (eid) => get(`lots/${eid}.json`) });
+console.log(await lookup.lookupByLatLng(37.5796, 126.9849, { radius: 100 }));
+```
+
+1913년 시가와 1927년 시설은 `web-dong/src/lib/price1913.json`, `facilities1927.json`을 `price`, `facilities`로 함께 넘기면 담깁니다.
+좌표는 지적원도를 맞춘 결과라 수십 m 어긋날 수 있습니다. Positions come from fitted 1912 sheets and may be off by tens of metres.
 
 ## 라이선스 · ライセンス · License
 

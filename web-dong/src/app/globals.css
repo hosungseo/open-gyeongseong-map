@@ -13,14 +13,14 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .state { padding: 40px; font-size: 16px; }
 .app { height: 100vh; min-width: 1280px; display: flex; flex-direction: column; overflow: hidden; }
 
-.top { display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 20px; background: var(--card); border-bottom: 1px solid var(--line); flex: none; }
+.top { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 20px; background: var(--card); border-bottom: 1px solid var(--line); flex: none; }
 .top h1 { font-size: 20px; font-weight: 700; white-space: nowrap; }
-.top nav { display: flex; gap: 4px; }
-.top nav button, .top nav a { white-space: nowrap; padding: 6px 10px; border-radius: 6px; font-weight: 500; color: inherit; text-decoration: none; }
+.top nav { display: flex; gap: 2px; }
+.top nav button, .top nav a { white-space: nowrap; padding: 6px 8px; border-radius: 6px; font-weight: 500; color: inherit; text-decoration: none; }
 .top nav [aria-current] { color: #fff; }
 .top nav button:not([aria-current]):hover, .top nav a:hover { background: #eceef1; }
-.always { margin-left: auto; display: flex; gap: 14px; font-size: 13px; color: var(--ink); white-space: nowrap; }
-.always span + span::before { content: "|"; margin-right: 14px; color: #a5aab2; }
+.always { margin-left: auto; display: flex; gap: 8px; font-size: 12px; color: var(--ink); white-space: nowrap; }
+.always span + span::before { content: "|"; margin-right: 8px; color: #a5aab2; }
 
 .langs { display: flex; flex: none; border: 1px solid #8d939c; border-radius: 6px; overflow: hidden; font-size: 13px; white-space: nowrap; }
 .langs button { padding: 3px 7px; }
@@ -286,7 +286,7 @@ html:is([lang="ja"], [lang="en"]) .tableWrap :is(th, td) { padding: 5px 7px; }
 html:is([lang="ja"], [lang="en"]) .tableWrap thead th { white-space: normal; word-break: keep-all; vertical-align: bottom; line-height: 1.3; }
 
 /* Names */
-.top h1 small { margin-left: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+.top h1 small { margin-left: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .searches { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; position: relative; z-index: 3; }
 .whoBox { position: relative; }
 .field { display: flex; align-items: center; border: 1px solid #8d939c; border-radius: 6px; background: var(--card); overflow: hidden; }
@@ -396,6 +396,45 @@ dialog.compare::backdrop { background: #0006; }
 .records li { padding: 5px 10px; background: #f4f5f7; border-radius: 6px; }
 .notes .records { max-width: 100%; font-size: 14px; }
 .srcCite { display: inline-block; font-size: 11.5px; color: var(--act); text-decoration: underline; text-underline-offset: 2px; }
+
+/* drawing an area on the map and its figures */
+.areaOn { padding: 3px 9px; white-space: nowrap; font-weight: 700; border: 1px solid #8d939c; border-radius: 6px; background: var(--card); }
+.areaOn[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: #fff; }
+.mapFrame > svg.drawing, .mapFrame > svg.drawing * { cursor: crosshair; }
+.areaShape { fill: #c2185b; fill-opacity: 0.12; stroke: #c2185b; stroke-width: 2.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.areaDraft { fill: none; stroke: #c2185b; stroke-width: 2px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; pointer-events: none; }
+.areaCorner { fill: #fff; stroke: #c2185b; stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.areaPanel .stages { flex-wrap: wrap; margin: 6px 0; }
+.areaPanel .stages span { align-self: center; font-size: 12.5px; color: var(--muted); }
+.areaActs { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.areaActs button { padding: 4px 12px; border: 1px solid #8d939c; border-radius: 6px; }
+.areaActs button:disabled { opacity: 0.45; cursor: default; }
+.areaBig { font-size: 17px; margin: 6px 0 2px; }
+.areaBar { display: block; height: 4px; margin-top: 2px; border-radius: 2px; }
+.areaPrices { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.areaResult .price1913 { margin-top: 10px; }
+
+/* 3D view */
+.map3d { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 20px 12px; }
+.m3Tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.m3Box { position: relative; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+/* the few rules of maplibre-gl.css this screen needs; the whole sheet would ride along with the first page */
+.m3Map { position: absolute; inset: 0; overflow: hidden; }
+.m3Map .maplibregl-canvas-container { width: 100%; height: 100%; }
+.m3Map .maplibregl-canvas { position: absolute; top: 0; left: 0; cursor: grab; }
+.m3Map .maplibregl-marker { position: absolute; top: 0; left: 0; will-change: transform; }
+.m3Turn { position: absolute; right: 14px; top: 14px; display: flex; gap: 4px; }
+.m3Turn button { min-width: 34px; padding: 4px 8px; background: var(--card); border: 1px solid #8d939c; border-radius: 6px; white-space: nowrap; }
+.m3Box .state { position: absolute; inset: 0 auto auto 0; }
+.m3Title { position: absolute; left: 14px; top: 14px; max-width: 460px; padding: 10px 14px; background: #ffffffee; border: 1px solid #b9bec6; border-radius: 8px; pointer-events: none; }
+.m3Title h2 { font-size: 19px; line-height: 1.35; }
+.m3Title p { font-size: 12.5px; line-height: 1.5; margin-top: 3px; }
+.m3Legend { position: absolute; left: 14px; bottom: 40px; display: flex; flex-wrap: wrap; gap: 2px 12px; max-width: 520px; padding: 6px 12px; font-size: 12.5px; background: #ffffffee; border: 1px solid #b9bec6; border-radius: 8px; }
+.m3Source { position: absolute; left: 14px; right: 14px; bottom: 10px; width: fit-content; padding: 2px 10px; font-size: 11.5px; background: #ffffffee; border-radius: 6px; }
+.m3Card { position: absolute; right: 14px; bottom: 44px; width: 260px; padding: 10px 14px; background: var(--card); border: 1px solid #8d939c; border-radius: 8px; }
+.m3Card .shut { float: right; }
+.m3Go { margin-top: 6px; padding: 3px 12px; border: 1px solid #8d939c; border-radius: 6px; }
+.label3d { padding: 1px 7px; font: 700 12px/1.5 var(--font-pretendard), var(--font-ja), sans-serif; white-space: nowrap; background: #fff; border: 1px solid #555c66; border-radius: 5px; pointer-events: none; }
 
 /* blind map quiz */
 .quiz { flex: 1; min-height: 0; overflow-y: auto; }

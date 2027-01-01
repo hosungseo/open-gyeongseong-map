@@ -24,6 +24,11 @@ type Box = [number, number, number, number]; // x, y, width, height in metres
 const pad = ([a, b, c, d]: number[], f: number): Box => { const m = Math.max(c - a, d - b) * f; return [a - m, b - m, c - a + 2 * m, d - b + 2 * m]; };
 const union = (s: Shape[]) => s.reduce((b, x) => [Math.min(b[0], x.box[0]), Math.min(b[1], x.box[1]), Math.max(b[2], x.box[2]), Math.max(b[3], x.box[3])], [Infinity, Infinity, -Infinity, -Infinity]);
 
+export type Tool = "polygon" | "rect" | "circle";
+export type Area = { type: "polygon"; rings: number[][] } | { type: "circle"; x: number; y: number; r: number };
+/** Drawing an area on the map: while set, the map draws instead of picking. */
+export type Draw = { tool: Tool; area: Area | null; /** Counts the presses of 「clear」, which also drops a half-drawn shape. */ cleared: number; /** A shape is being drawn. */ drawing: boolean; onArea: (a: Area | null) => void; onTool: (t: Tool) => void; onDrawing: (d: boolean) => void };
+
 const GROUND = "#fafbfc";
 const ASIDE = 136; // pixels on the right taken by the map buttons
 const lotCount = ({ t, pct }: Say, d: Dong, v: View) => (v.lots[d.eid] ? t("tip.lots", { all: n(d.parcels), n: n(v.lots[d.eid].n), pct: pct((100 * v.lots[d.eid].n) / d.parcels) }) : t("tip.nolots"));
@@ -31,8 +36,8 @@ const lotCount = ({ t, pct }: Say, d: Dong, v: View) => (v.lots[d.eid] ? t("tip.
 const keyOf = (h: Hit) => ("lot" in h ? h.lot.row.jibun : "doubt" in h ? h.doubt.row.jibun : "place" in h ? h.place.rows[0].jibun : `?${h.blank}`);
 const Key = ({ kind }: { kind: string }) => <svg className="greyKey" viewBox="0 0 22 13" aria-hidden><rect x="1" y="1" width="20" height="11" className={kind} /></svg>;
 
-export default function DongMap({ side, who, view, rows, sum, picked, lot, mode, dropBig, onPick, onLot, onMode }: {
-  /** The lots of one name, to stand out alone. */ who: { rows: Parcel[]; places: PlaceFile } | null; side: RefObject<HTMLElement | null>; view: View; rows: Parcel[] | null; lot: string | null; onLot: (eid: string, jibun: string | null) => void; sum: Summary; picked: string | null; mode: string; dropBig: boolean; onPick: (eid: string | null) => void; onMode: (m: string) => void;
+export default function DongMap({ side, who, view, rows, sum, picked, lot, mode, dropBig, onPick, onLot, onMode, draw: drawArea, onDrawStart }: {
+  /** The lots of one name, to stand out alone. */ who: { rows: Parcel[]; places: PlaceFile } | null; side: RefObject<HTMLElement | null>; view: View; rows: Parcel[] | null; lot: string | null; onLot: (eid: string, jibun: string | null) => void; sum: Summary; picked: string | null; mode: string; dropBig: boolean; onPick: (eid: string | null) => void; onMode: (m: string) => void; draw: Draw | null; onDrawStart: () => void;
 }) {
   const L = useLang(), { ko, t, T, code, book, pct, comma, dot } = L, group = (key: string) => code("group", key), name1 = (key: string) => code("mark", key), say1 = (key: string) => (key === "이왕직" ? <Term up text={t("yi.what")}>{group(key)}</Term> : group(key));
   const wrap = useRef<HTMLDivElement>(null);
@@ -252,6 +257,13 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
     if (mark) { setHover({ eid: view.dongs[mark.dongAt].eid, mark, x: e.clientX - r.left, y: e.clientY - r.top }); return; }
     setHover(hit || eid ? { eid: hit?.eid ?? eid!, hit: hit?.hit, x: e.clientX - r.left, y: e.clientY - r.top } : null);
   };
+  // the shape being drawn: corners of a polygon, or the two ends of a drag
+  const [draft, setDraft] = useState<number[][]>([]);
+  const tool = drawArea?.tool;
+  useEffect(() => { setDraft([]); }, [tool, drawArea?.area, drawArea?.cleared, Boolean(drawArea)]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { drawArea?.onDrawing(draft.length > 0); }, [draft.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  const closePolygon = (corners: number[][]) => { if (corners.length >= 3) { drawArea!.onArea({ type: "polygon", rings: [[...corners, corners[0]].flat()] }); setDraft([]); } };
+  const dragged = (a: number[], b: number[]): Area => (tool === "circle" ? { type: "circle", x: a[0], y: a[1], r: Math.hypot(b[0] - a[0], b[1] - a[1]) } : { type: "polygon", rings: [[a[0], a[1], b[0], a[1], b[0], b[1], a[0], b[1], a[0], a[1]]] });
   const tip = hover ? byId[hover.eid] : focus ? byId[focus] : null;
   const tipShape = tip && shapes.find((s) => s.eid === tip.eid)!;
   const tipAt = hover ?? (tipShape && { x: (tipShape.cx - box[0] - box[2] / 2) * k + size.w / 2, y: (tipShape.cy - box[1] - box[3] / 2) * k + size.h / 2 });
@@ -315,15 +327,27 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
             <button aria-pressed={grey} onClick={() => setGrey(true)}><Ink group="guess" on={grey} />{t("guess.both")}</button>
           </span>
           <span>{T(grey ? "guess.count" : "guess.hidden", { at: here.at, n: n(here.sure), g: n(here.guess) })}</span>
-          {!picked && !allDrawn && !who && <span className="muted">{t("guess.hint")}</span>}
+          <button className="areaOn" aria-pressed={Boolean(drawArea)} onClick={onDrawStart}>{t("area.button")}</button>
+          {!picked && !allDrawn && !who && !drawArea && <span className="muted">{t("guess.hint")}</span>}
         </div>
       </div>
       <div className="mapBox" ref={wrap}><div className={old ? "mapFrame faded" : "mapFrame"} ref={frame}>
-        <svg ref={svg} className={who ? "who" : undefined} aria-label={t("map.aria")}
-          onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY, box: seen(box), moved: false }; }}
+        <svg ref={svg} className={drawArea ? "drawing" : who ? "who" : undefined} aria-label={t("map.aria")}
+          onPointerDown={(e) => {
+            if (drawArea && tool !== "polygon") { const p = [...toMap(e)]; svg.current!.setPointerCapture(e.pointerId); setDraft([p, p]); drag.current = null; return; }
+            drag.current = { x: e.clientX, y: e.clientY, box: seen(box), moved: false };
+          }}
+          onPointerUp={(e) => {
+            if (!drawArea || tool === "polygon" || draft.length !== 2) return;
+            const end = [...toMap(e)];
+            if (Math.hypot(end[0] - draft[0][0], end[1] - draft[0][1]) * k >= 8) drawArea.onArea(dragged(draft[0], end));
+            setDraft([]);
+          }}
+          onDoubleClick={() => { if (drawArea && tool === "polygon") closePolygon(draft); }}
           onPointerMove={(e) => {
             const g = drag.current;
-            if (!g || !e.buttons) { point(e, (e.target as Element).getAttribute("data-eid")); return; }
+            if (drawArea && tool !== "polygon") { if (draft.length === 2 && e.buttons) setDraft([draft[0], [...toMap(e)]]); return; }
+            if (!g || !e.buttons) { if (!drawArea) point(e, (e.target as Element).getAttribute("data-eid")); return; }
             if (!g.moved && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 4) return;
             if (!g.moved) { g.moved = true; svg.current!.setPointerCapture(e.pointerId); setHover(null); }
             smooth.current = false;
@@ -331,6 +355,13 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
           }}
           onClick={(e) => {
             if (drag.current?.moved) return;
+            if (drawArea) {
+              if (tool !== "polygon") return;
+              const p = [...toMap(e)], near = (a: number[]) => Math.hypot(a[0] - p[0], a[1] - p[1]) * k;
+              if (draft.length >= 3 && near(draft[0]) < 10) closePolygon(draft);
+              else if (!draft.length || near(draft[draft.length - 1]) > 4) setDraft([...draft, p]); // an earlier area stays until the new one is closed
+              return;
+            }
             // buildings answer only close up, where they can be told apart
             const found = ohm && k > 1 && !markAt(e) ? ohmAt(ohm, ...toMap(e), 4 / k) : null;
             setOhmId(found?.id ?? null);
@@ -391,6 +422,10 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
             {pickedLot?.all && <path d={pickedD!.paths.blank} className="pickBlank" />}
             {dots.length > 0 && <g className="whoDots"><path d={dotPath(true) + dotPath(false)} className="halo" /><path d={dotPath(true) + dotPath(false)} className="dot" /><path d={dotPath(false)} className="hole" /></g>}
             {focus && <path d={tipShape!.path} className="focusRing" />}
+            {drawArea?.area && (drawArea.area.type === "circle" ? <circle cx={drawArea.area.x} cy={drawArea.area.y} r={drawArea.area.r} className="areaShape" /> : <path d={pathOf(drawArea.area.rings)} className="areaShape" fillRule="evenodd" />)}
+            {drawArea && draft.length > 0 && (tool === "polygon"
+              ? <><path d={`M${draft.map((p) => p.join(" ")).join("L")}`} className="areaDraft" />{draft.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={(i ? 3.5 : 5.5) / k} className="areaCorner" />)}</>
+              : tool === "circle" ? <circle cx={draft[0][0]} cy={draft[0][1]} r={Math.hypot(draft[1][0] - draft[0][0], draft[1][1] - draft[0][1])} className="areaShape" /> : <path d={pathOf((dragged(draft[0], draft[1]) as { rings: number[][] }).rings)} className="areaShape" />)}
             <g id="px">
             {pickedLot?.spots.map((s) => <circle key={`${s.cx} ${s.cy}`} cx={s.cx} cy={s.cy} r="9em" className="pickSpot" />)}
             {(old || fac) && view.old_map && <text id="sureText" y={view.old_map.sure_to} dy="1.33em" fontSize="12em" className="label facLabel">{t("map.sureline", { year: view.old_map.year })}</text>}

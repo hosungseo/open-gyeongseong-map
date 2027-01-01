@@ -1,7 +1,7 @@
 "use client";
 
 import { LazyMotion, MotionConfig, domMax } from "motion/react";
-import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BIG, inkOn, GROUPS, ROYAL, UNKNOWN, ranking, summarize } from "@/lib/derive";
 import { LangProvider, useLang } from "@/lib/lang";
 import { romanize } from "@/lib/romanize";
@@ -23,11 +23,16 @@ import { cssTimes } from "@/lib/motion";
 import FindPage from "./FindPage";
 import LedgerDialog from "./LedgerDialog";
 import Notes from "./Notes";
+import AreaPanel from "./AreaPanel";
+import type { Area, Draw, Tool } from "./DongMap";
 import Quiz from "./Quiz";
 import Overview from "./Overview";
 import { StackBar } from "./StackBar";
 
-const PAGES = ["map", "find", "list", "quiz", "notes"] as const;
+// the 3D map and its library are fetched only when that page is opened
+const Map3D = lazy(() => import("./Map3D"));
+
+const PAGES = ["map", "3d", "find", "list", "quiz", "notes"] as const;
 type Page = (typeof PAGES)[number];
 /** Each language by its own name, whichever is on. */
 const LANGS: [Lang, string][] = [["ko", "한국어"], ["ja", "日本語"], ["en", "English"]];
@@ -63,6 +68,8 @@ export default function App() {
   // the name whose lots are shown together on the map
   const [who, setWho] = useState(""), [kind, setKind] = useState<Kind>("same"), [places, setPlaces] = useState<PlaceFile | null>(null);
   const side = useRef<HTMLElement>(null);
+  // an area drawn on the map, and the tool drawing it; off until asked for
+  const [areaOn, setAreaOn] = useState(false), [tool, setTool] = useState<Tool>("polygon"), [area, setArea] = useState<Area | null>(null), [drawing, setDrawing] = useState(false), [cleared, setCleared] = useState(0);
   const [ledger, setLedger] = useState<Parcel | null>(null);
 
   // the page is built in Korean; the language of the address is taken over before the first picture (see layout.tsx)
@@ -136,6 +143,8 @@ export default function App() {
     setLang(next);
   };
   const t = (key: Parameters<typeof say>[1]) => say(lang, key);
+  const draw: Draw | null = areaOn && !picked && !who ? { tool, area, drawing, cleared, onArea: (a) => { setArea(a); if (!a) setCleared((c) => c + 1); }, onTool: (k) => { setTool(k); setArea(null); }, onDrawing: setDrawing } : null;
+  const toggleArea = () => { if (draw) { setAreaOn(false); setArea(null); } else { setAreaOn(true); go({ dong: null, who: "" }); } };
 
   return (
     <LangProvider lang={lang} dongs={view?.dongs}>
@@ -167,7 +176,7 @@ export default function App() {
         <main className={dong || who ? "mapPage picked" : "mapPage"}>
           {/* while a dong is open its own figures stand beside the map, and the map takes this room */}
           {!dong && !who && <Headline view={view} sum={sum} dropBig={dropBig} onDrop={(v) => go({ drop: v })} />}
-          <DongMap who={who ? marked ?? { rows: [], places: [] } : null} side={side} view={view} sum={sum} picked={picked} mode={mode} dropBig={dropBig} rows={rows} lot={lot} onLot={(dong, lot) => go({ dong, lot })} onPick={(eid) => go({ dong: eid })} onMode={(m) => go({ mode: m })} />
+          <DongMap who={who ? marked ?? { rows: [], places: [] } : null} side={side} view={view} sum={sum} picked={picked} mode={mode} dropBig={dropBig} rows={rows} lot={lot} onLot={(dong, lot) => go({ dong, lot })} onPick={(eid) => go({ dong: eid })} onMode={(m) => go({ mode: m })} draw={draw} onDrawStart={toggleArea} />
           <aside className="side" ref={side} aria-label={t("picked.dong")}>
             <div className="searches">
               <NameSearch key={who} rows={rows} variants={file?.variants ?? {}} who={who} onWake={wake} onPick={(name, kind) => go({ who: name, kind, dong: null })} />
@@ -180,10 +189,12 @@ export default function App() {
               : <div className="panel"><p className="fact">{t("state.rows")}</p></div>)
             : dong
               ? <DongPanel key={dong.eid} dong={dong} index={view.lots[dong.eid]} lot={lot} onLot={(lot) => go({ lot })} old={view.old_map} loose={view.map.loose.find((l) => l.eid === dong.eid) ?? null} missing={view.missing.find((m) => m.eid === dong.eid) ?? null} onClose={() => go({ dong: null })} rows={rows?.filter((r) => view.dongs[r.dongAt].eid === dong.eid) ?? null} onOpen={setLedger} onName={byName} onBack={who ? () => go({ dong: null }) : undefined} />
+              : draw ? <AreaPanel view={view} file={file} draw={draw} onClose={toggleArea} />
               : <Overview sum={sum} dropBig={dropBig} />}
           </aside>
         </main>
       )}
+      {view && page === "3d" && <Suspense fallback={<p className="state">{t("m3.loading")}</p>}><Map3D view={view} onDong={(eid) => go({ page: "map", dong: eid, who: "" })} /></Suspense>}
       {view && page === "list" && <DongList variants={file?.variants ?? {}} lots={view.lots} dongs={view.dongs} onPick={(eid) => go({ page: "map", dong: eid })} />}
       {view && page === "notes" && <Notes view={view} />}
       {view && page === "quiz" && (rows
