@@ -2,11 +2,12 @@ export type Cell = { parcels: number; area_pyeong: number; area_unread: number }
 export type GroupCell = Cell & { area_pct: number | null; parcel_pct: number; area_pct_max?: number | null };
 export type Dong = Cell & {
   eid: string; dong: string; /** As written on the first page of its ledger. */ hanja: string; bu: string; book_mngno: string;
+  gyeolbeon: number;
   groups: Record<string, GroupCell>; classes: Record<string, Cell>; jimok: Record<string, Cell>; co_owned: Cell;
   ledger_total: { status: string; parcels: number | null; area_pyeong: number | null; page: number | null; side: string | null; diff_parcels: number | null; diff_area_pyeong: number | null };
   open_side: string | null; /** Part of the dashed side was joined again along large lots. */ fitted?: boolean;
 };
-export type Total = Cell & { dongs: number; groups: Record<string, GroupCell>; classes: Record<string, Cell>; jimok: Record<string, Cell>; co_owned: Cell };
+export type Total = Cell & { dongs: number; gyeolbeon: number; groups: Record<string, GroupCell>; classes: Record<string, Cell>; jimok: Record<string, Cell>; co_owned: Cell };
 export type Shape = { eid: string; path: string; box: [number, number, number, number]; cx: number; cy: number; r: number };
 export type Fact = {
   id: string; group: string; source_title: string; source_year: string; pages: string; text: string; note?: string; certainty: string;

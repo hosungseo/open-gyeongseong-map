@@ -542,8 +542,8 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
       {ohmOn && <p className="oldNote ohmNote">{ohmFailed ? T("ohm.failed") : T("ohm.note", { n: n(meta.total) })}</p>}
       {gaps.length > 0 && <p className="gapNote">{t("gap", { list: gaps.map((g) => t("gap.item", { dong: L.dong(byId[picked!].dong), no: book(g.jibun), n: n(g.area!) })).join(comma) })}</p>}
       <div className="mapNote">
-        <button aria-expanded={unfolded.note} onClick={() => fold("note")}>{unfolded.note ? "▾" : "▸"} {t("map.note.more", { pct: pct((100 * count("n")) / view.total.parcels) })}</button>
-        <p hidden={!unfolded.note}>{T("map.note", { all: n(view.total.parcels), n: n(count("n")), pct: pct((100 * count("n")) / view.total.parcels), doubt: n(count("doubt")), placed: n(count("placed")), list: n(count("list")) })}{t("map.note.line")}</p>
+        <button aria-expanded={unfolded.note} onClick={() => fold("note")}>{unfolded.note ? "▾" : "▸"} {t("map.note.more", { pct: pct((100 * count("n")) / view.total.parcels), vpct: pct((100 * count("n")) / (view.total.parcels - (view.total.gyeolbeon ?? 0))) })}</button>
+        <p hidden={!unfolded.note}>{T("map.note", { all: n(view.total.parcels), gyeol: n(view.total.gyeolbeon ?? 0), valid: n(view.total.parcels - (view.total.gyeolbeon ?? 0)), n: n(count("n")), pct: pct((100 * count("n")) / view.total.parcels), vpct: pct((100 * count("n")) / (view.total.parcels - (view.total.gyeolbeon ?? 0))), doubt: n(count("doubt")), placed: n(count("placed")), list: n(count("list")) })}{t("map.note.line")}</p>
         {failed && <p role="alert">{T("map.failed")}</p>}
       </div>
     </section>

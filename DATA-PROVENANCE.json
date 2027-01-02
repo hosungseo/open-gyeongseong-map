@@ -4,11 +4,12 @@
     "name": "Open Gyeongseong Map (오픈경성맵 · オープン京城マップ)",
     "edition": "1.3.7",
     "generated_at": "2027-01-02",
-    "site_url": "https://open-gyeongseong-map.vercel.app",
+    "site_url": "https://gyeongseong.seohosung.com",
     "repository_url": "https://github.com/hosungseo/open-gyeongseong-map",
     "code_license": "MIT",
     "data_license_doc": "DATA-LICENSE.md",
-    "disclaimer": "Personal experimental tool; not an official government service. Historical 1912 records read by AI prior to full human verification; unrelated to present-day owners."
+    "disclaimer": "Personal experimental tool; not an official government service. Historical 1912 records read by AI prior to full human verification; unrelated to present-day owners.",
+    "version": "1.1.1"
   },
   "crs": {
     "storage": {
@@ -69,7 +70,7 @@
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
       "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
-      "sha256": "fa9d5f67ffc2c0c9e13439f693121009783446060a0df1973ef8872b4eb55ec9",
+      "sha256": "3862636518571d0a0ee7f41c11e27c5598e8c5560b085e502810db133b3c3aa6",
       "generator_script": "web-dong/scripts/build-view.mjs + scripts/publish/compact.py",
       "limitations": [
         "Values were read by AI from ledger/sheet scans and have not been fully verified by a human.",
@@ -86,7 +87,9 @@
       "crs": "non-spatial table linked to dong index and scan page slots",
       "count": {
         "rows": 33456,
-        "ledger_pages": 1446
+        "ledger_pages": 1446,
+        "gyeolbeon_pure": 64,
+        "valid_rows_excl_gyeolbeon": 33392
       },
       "source_name": "Land Survey Ledger of Gyeongseong (토지조사부)",
       "source_holder": "National Archives of Korea (국가기록원)",
@@ -111,11 +114,15 @@
       "crs": "display_plane (derived from EPSG:4326)",
       "count": {
         "dongs": 186,
-        "confirmed": 25858,
-        "estimated": 5120,
-        "placed": 663,
-        "list_only": 1815,
-        "blank_cells": 484
+        "confirmed": 28085,
+        "estimated": 2952,
+        "placed": 624,
+        "list_only": 1795,
+        "blank_cells": 472,
+        "gyeolbeon_pure": 64,
+        "valid_denominator": 33392,
+        "area_confirmed_pyeong": 5952756.5,
+        "area_total_pyeong": 6624347.5
       },
       "source_name": "1:600 Cadastral Sheets of Gyeongseong (지적원도)",
       "source_holder": "National Archives of Korea (국가기록원)",
@@ -124,7 +131,7 @@
       "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
       "generator_script": "web-dong/scripts/lots.mjs + scripts/publish/compact.py",
       "limitations": [
-        "Confirmed lots match printed ledger area within 5.05%.",
+        "Confirmed lots pass the exact 1-pyeong integer rounding gate |map - ledger| <= 0.05 * ledger + 0.5 with zero polygon distortion and strict overlap rejection (> 1.5 m^2).",
         "Estimated (doubt) and placed lots carry explicit uncertainty codes and are excluded from confirmed area sums.",
         "Some doubt lots lie outside the confirmed-only dong bbox; lookup.mjs applies a 160 m bbox pad before exact filtering.",
         "Shared doubt outlines (13 dongs, notably Ichon-dong pair302 lots 302/303 at 168,732.55 pyeong) are stored on both lot records for clickability; uniqueDoubtArea() counts each distinct outline once."
@@ -143,7 +150,7 @@
       "source_holder": "National Archives of Korea (국가기록원)",
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
-      "sha256": "a8e6f492749116bf3641a75297ffd048d01fcd5434e36f348a9c6cc326af11d7",
+      "sha256": "389d86ed5bc1e4d4b803a1cce4da4727030208a20cbd582de5d56df18028844b",
       "generator_script": "web-dong/scripts/places.mjs",
       "limitations": [
         "Coordinates reflect lot label points (poles of inaccessibility), not street entrances."
@@ -325,7 +332,7 @@
       "source_holder": "National Archives of Korea / OpenStreetMap contributors",
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 / ODbL 1.0",
-      "sha256": "d0dc86b7dd44d14044afaf93faec62c299cb181f6369ab8bd5a88ed1f45fd7ca",
+      "sha256": "b2cdc122b5edb1f97b2b33f1261b975290130db1d8a0f7ca39ed9ee1c3c50e70",
       "generator_script": "web-dong/scripts/quiz.mjs",
       "limitations": [
         "Modern neighbourhood matching uses OSM point labels, not authoritative administrative polygons."

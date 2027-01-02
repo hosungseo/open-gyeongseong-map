@@ -40,12 +40,14 @@ Gyeongseong was the name of Seoul under Japanese rule. This map puts the 1912 La
 
 | Lots | Meaning |
 |---|---|
-| 25,858 (77.3%) | **AI-matched**: ledger entry and cadastral lot agree between AI readings |
-| 5,120 | Estimated position, drawn pale and slanted |
-| 663 | Position uncertain |
-| 1,815 | In the ledger list only, not drawn |
+| 28,085 (83.9%, 84.1% excl. 64 missing lot nos.) | **AI-matched**: ledger entry and cadastral lot agree between AI readings (`v1.1.1`) |
+| 2,952 | Estimated position, drawn pale and slanted |
+| 624 | Position uncertain |
+| 1,795 | In the ledger list only, not drawn |
 
 - “AI-matched” is not “verified”. Nobody has checked these by hand.
+- Pure missing-lot rows (`결번` / `欠番`, 64 rows: Namdaemun-tong 3-jeongmok 63, Sung 3-dong 1) are reported alongside the raw 33,456 ledger count so both denominators stay transparent (33,392 valid rows; **84.1%** lot-matched, **89.9%** of printed ledger area).
+- **v1.1.1** fixed the `BJCA000404` (+200 m N) misregistration, extended Namdaemun-tong 1-jeongmok 55 m south along real 1:600 vertices, applied the exact mathematical `±0.5 pyeong` ledger integer rounding gate (zero polygon distortion), and promoted 2,227 zero-overlap lots (`25,858 → 28,085`).
 - After a strict blind second-pass cross-check between two AIs (49 confirmed overrides: 12 exact-match owner names including 4 metal-radical characters, 34 missing lot numbers marked `欠番` / `missing lot no.`, 1 struck-out row, and 2 column-highlight fixes) plus 2 reader-verified corrections from [`errata.csv`](errata.csv) (`洪興乭`, `朴羲敬`), **99 rows (0.30%)** remain unread (down from 148).
 - Sheet positions can be off by tens of metres.
 - Owner groups (Korean or Japanese individuals) are estimates from names and addresses.

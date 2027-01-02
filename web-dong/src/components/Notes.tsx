@@ -108,7 +108,7 @@ export default function Notes({ view, onLot }: { view: View; onLot?: (eid: strin
         <p>{T("n4.lines", { n: n(Object.keys(view.map.open).length) })}</p>
         <p>{T("n4.survey")}</p>
         {loose.length > 0 && <p>{T("n4.loose", { list: loose.map((l) => l.dong).join(comma), n: n(loose.length), each: loose.map((l) => t("n4.loose.each", { dong: l.dong, d: n(l.drawn_pyeong), l: n(l.ledger_pyeong) })).join(" ") })}</p>}
-        <p>{T("n4.shapes", { all: n(all.parcels), n: n(drawn), pct: pct((100 * drawn) / all.parcels) })}</p>
+        <p>{T("n4.shapes", { all: n(all.parcels), gyeol: n(all.gyeolbeon ?? 0), valid: n(all.parcels - (all.gyeolbeon ?? 0)), n: n(drawn), pct: pct((100 * drawn) / all.parcels), vpct: pct((100 * drawn) / (all.parcels - (all.gyeolbeon ?? 0))) })}</p>
         <p>{T("n4.grey", { doubt: n(count("doubt")), placed: n(count("placed")), list: n(count("list")) })}</p>
         <p>{T("n4.guess")}</p>
         <p>{T("n4.blank", { n: n(count("blank")) })}</p>
