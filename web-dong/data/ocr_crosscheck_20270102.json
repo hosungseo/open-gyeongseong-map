@@ -7,6 +7,7 @@
     "names": 14,
     "blind_exact_names": 12,
     "reader_verified_names": 2,
+    "reader_confirmed_issues": 3,
     "metal_radical": 4,
     "ketsuban": 34,
     "struck": 1,
@@ -145,7 +146,10 @@
       "kind": "name",
       "prev_name": "崔福못 읽음",
       "new_name": "崔福鉉",
-      "new_sound": "최복현"
+      "new_sound": "최복현",
+      "new_cls_idx": 2,
+      "clear_unread_mark": true,
+      "basis": "blind 2nd pass exact match + reader issue #3 (@Whitedove123) confirmed"
     },
     {
       "no": 74,

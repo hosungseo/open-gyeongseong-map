@@ -10,8 +10,9 @@ import eras from "@/lib/erasMeta.json";
 import price1913 from "@/lib/price1913.json";
 import { NoteList } from "./Records";
 import { FACILITIES, notesForTopic } from "@/lib/records";
+import { ContributorsList } from "./Contributors";
 
-export default function Notes({ view }: { view: View }) {
+export default function Notes({ view, onLot }: { view: View; onLot?: (eid: string, jibun: string) => void }) {
   const { t, T, code, dong, comma, pct } = useLang();
   const all = view.total, c = (k: string) => cellOf(all.classes, k), lc = view.ledger_check, unk = all.groups[UNKNOWN];
   const big = view.dongs.find((d) => d.dong === BIG);
@@ -25,6 +26,10 @@ export default function Notes({ view }: { view: View }) {
         <h2>{t("n0.h")}</h2>
         <p>{T("n0.name")}</p>
         <p>{T("n0.not")}</p>
+      </section>
+      <section className="span" id="contributors">
+        <h2>{t("contrib.title")}</h2>
+        <ContributorsList onLot={onLot} />
       </section>
       <section className="span">
         <h2>{t("n8.h")}</h2>

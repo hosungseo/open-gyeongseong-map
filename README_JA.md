@@ -51,6 +51,15 @@
 - [1913年の時価を3Dで](https://gyeongseong.seohosung.com/?lang=ja#page=3d&m=price&v=jongno)
 - [地図あてクイズ](https://gyeongseong.seohosung.com/?lang=ja#page=quiz)
 
+## 貢献者
+
+原本画像を確認して訂正を報告してくださった皆さまに感謝いたします。1文字だけの小さな訂正でも、[`errata.csv`](errata.csv)に反映されると**公開サイトの該当する土地のカードと「貢献者・訂正履歴」の一覧に自動で掲載されます**（外部アバター画像を使わず通常のリンクで表示）。
+
+- **[@Whitedove123](https://github.com/Whitedove123)** — 原本確認・報告 3件
+  - [Issue #1](https://github.com/hosungseo/open-gyeongseong-map/issues/1): 蓬萊町四丁目 137（`読めず` → `洪興乭`）
+  - [Issue #2](https://github.com/hosungseo/open-gyeongseong-map/issues/2): 錦町 154（`朴義読めず` → `朴羲敬`）
+  - [Issue #3](https://github.com/hosungseo/open-gyeongseong-map/issues/3): 三坂通 365（`崔福読めず` → `崔福鉉`、原本確認）
+
 ## 出典・利用条件・誤りの報告
 
 - 土地調査簿・地籍原図（1912）：韓国国家記録院所蔵、[公共ヌリ第1類型（出典表示）](https://www.archives.go.kr/next/neworgan/copyrightProtection.do)

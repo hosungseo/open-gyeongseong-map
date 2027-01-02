@@ -49,6 +49,15 @@
 cd web-dong && pnpm install && pnpm dev   # http://127.0.0.1:4994
 ```
 
+## 기여자
+
+원문 스캔을 직접 확인해 교정을 제보해 주신 분들께 감사드립니다. 한 글자의 작은 교정도 [`errata.csv`](errata.csv)에 반영되면 **웹사이트의 해당 필지 카드와 「기여자 · 정정 이력」 목록에 자동으로 이름이 올라갑니다**(외부 아바타 이미지 없이 일반 링크로 표시).
+
+- **[@Whitedove123](https://github.com/Whitedove123)** — 원문 확인·제보 3건
+  - [Issue #1](https://github.com/hosungseo/open-gyeongseong-map/issues/1): 봉래정4정목 137 (`못 읽음` → `洪興乭`)
+  - [Issue #2](https://github.com/hosungseo/open-gyeongseong-map/issues/2): 금정 154 (`朴義못 읽음` → `朴羲敬`)
+  - [Issue #3](https://github.com/hosungseo/open-gyeongseong-map/issues/3): 삼판통 365 (`崔福못 읽음` → `崔福鉉`, 원문 확인)
+
 ## 출처 · 이용 조건 · 제보
 
 - 토지조사부·지적원도(1912): 국가기록원 소장, [공공누리 제1유형(출처표시)](https://www.archives.go.kr/next/neworgan/copyrightProtection.do). 원문 스캔은 저장소에 넣지 않았습니다.

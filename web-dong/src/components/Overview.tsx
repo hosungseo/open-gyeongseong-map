@@ -2,10 +2,13 @@ import Num from "./Num";
 import { inkOn, GROUPS, UNKNOWN, BIG } from "@/lib/derive";
 import type { Summary } from "@/lib/derive";
 import { useLang } from "@/lib/lang";
+import { ERRATA, listContributors } from "@/lib/errata";
+import { n } from "@/lib/say";
 
 /** Shown before a dong is picked: the same groups measured three ways. */
-export default function Overview({ sum, dropBig }: { sum: Summary; dropBig: boolean }) {
+export default function Overview({ sum, dropBig, onContrib }: { sum: Summary; dropBig: boolean; onContrib: () => void }) {
   const { t, T, code, dong } = useLang();
+  const contribCount = listContributors().length;
   return (
     <div className="panel">
       <h2>{t("over.title")}</h2>
@@ -29,6 +32,12 @@ export default function Overview({ sum, dropBig }: { sum: Summary; dropBig: bool
         <li>{T("over.yi", { yi: T("yi.what") })}</li>
         <li>{T("over.roads")}</li>
       </ul>
+      <div className="overContrib">
+        <button type="button" className="contribOpenBtn" onClick={onContrib}>
+          {t("contrib.open")}
+          <span>{t("contrib.summary", { people: n(contribCount), n: n(ERRATA.length) })}</span>
+        </button>
+      </div>
     </div>
   );
 }

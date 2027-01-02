@@ -28,6 +28,7 @@ import AreaPanel from "./AreaPanel";
 import type { Area, Draw, Tool } from "./DongMap";
 import Quiz from "./Quiz";
 import Overview from "./Overview";
+import { ContributorsDialog } from "./Contributors";
 import { StackBar } from "./StackBar";
 
 // the 3D map and its library are fetched only when that page is opened
@@ -72,6 +73,7 @@ export default function App() {
   // an area drawn on the map, and the tool drawing it; off until asked for
   const [areaOn, setAreaOn] = useState(false), [tool, setTool] = useState<Tool>("polygon"), [area, setArea] = useState<Area | null>(null), [drawing, setDrawing] = useState(false), [cleared, setCleared] = useState(0);
   const [ledger, setLedger] = useState<Parcel | null>(null);
+  const [contrib, setContrib] = useState(false);
 
   // the page is built in Korean; the language of the address is taken over before the first picture (see layout.tsx)
   useLayoutEffect(() => { const asked = new URLSearchParams(window.location.search).get("lang"); if (asked === "ja" || asked === "en") setLang(asked); setShownLang(true); }, []);
@@ -146,6 +148,7 @@ export default function App() {
   const t = (key: Parameters<typeof say>[1]) => say(lang, key);
   const goHome = useCallback(() => {
     setLedger(null);
+    setContrib(false);
     setAreaOn(false);
     setArea(null);
     setDrawing(false);
@@ -214,13 +217,13 @@ export default function App() {
             : dong
               ? <DongPanel key={dong.eid} dong={dong} index={view.lots[dong.eid]} lot={lot} onLot={(lot) => go({ lot })} old={view.old_map} loose={view.map.loose.find((l) => l.eid === dong.eid) ?? null} missing={view.missing.find((m) => m.eid === dong.eid) ?? null} onClose={() => go({ dong: null })} rows={rows?.filter((r) => view.dongs[r.dongAt].eid === dong.eid) ?? null} onOpen={setLedger} onName={byName} onBack={who ? () => go({ dong: null }) : undefined} />
               : draw ? <AreaPanel view={view} file={file} draw={draw} onClose={toggleArea} />
-              : <Overview sum={sum} dropBig={dropBig} />}
+              : <Overview sum={sum} dropBig={dropBig} onContrib={() => setContrib(true)} />}
           </aside>
         </main>
       )}
       {view && page === "3d" && <Suspense fallback={<p className="state">{t("m3.loading")}</p>}><Map3D view={view} onDong={(eid) => go({ page: "map", dong: eid, who: "" })} /></Suspense>}
       {view && page === "list" && <DongList variants={file?.variants ?? {}} lots={view.lots} dongs={view.dongs} onPick={(eid) => go({ page: "map", dong: eid })} />}
-      {view && page === "notes" && <Notes view={view} />}
+      {view && page === "notes" && <Notes view={view} onLot={(eid, lot) => go({ page: "map", dong: eid, lot, who: "" })} />}
       {view && page === "quiz" && (rows
         ? <Quiz view={view} rows={rows} onOpen={setLedger} onMap={(eid, lot) => go({ page: "map", dong: eid, lot, who: "" })} />
         : <p className="state">{t("state.rows")}</p>)}
@@ -229,6 +232,7 @@ export default function App() {
         : <p className="state">{t("state.rows")}</p>)}
       {cmp && view && dong && page === "map" && <Compare view={view} rows={rows} eid={dong.eid} lot={lot} onClose={() => go({ cmp: false })} />}
       {ledger && view && rows && file && <LedgerDialog start={ledger} rows={rows} file={file} dongNames={names} books={books} eids={view.dongs.map((d) => d.eid)} onClose={() => setLedger(null)} />}
+      {contrib && <ContributorsDialog onClose={() => setContrib(false)} onLot={(eid, lot) => go({ page: "map", dong: eid, lot, who: "" })} />}
     </div>
     </MotionConfig></LazyMotion>
     </LangProvider>

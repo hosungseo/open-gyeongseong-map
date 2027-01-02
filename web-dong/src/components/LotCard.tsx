@@ -11,6 +11,7 @@ import type { Dong } from "@/lib/types";
 import Report from "./Report";
 import { RecordFold } from "./Records";
 import { notesForClass } from "@/lib/records";
+import { errataFor } from "@/lib/errata";
 
 const p1 = (v: number) => Math.abs(v).toFixed(1);
 
@@ -33,6 +34,7 @@ export default function LotCard({ picked, at, dong, listed, onOpen, onLot }: { p
     </section>
   );
   const row = "lot" in picked ? picked.lot.row : "doubt" in picked ? picked.doubt.row : picked.lost.row, group = GROUP_OF_CLASS[row.cls];
+  const credits = at ? errataFor(at.eid, row.id) : [];
   const sheets = "lot" in picked ? picked.lot.sheets : "doubt" in picked ? picked.doubt.sheets : [...new Set(picked.lost.places.flatMap((p) => p.sheets))];
   const lost = "lost" in picked ? picked.lost : null, doubt = "doubt" in picked ? picked.doubt : null, maybe = lost && (LOST[lost.why].maybe || lost.places.length > 1);
   const cells = lost?.places.filter((p) => p.area !== null) ?? [], joined = cells.find((p) => p.rows.length > 1 || p.numbers.length > 1);
@@ -61,6 +63,14 @@ export default function LotCard({ picked, at, dong, listed, onOpen, onLot }: { p
         {row.marks.length > 0 && <div><dt>{t("card.flags")}</dt><dd>{row.marks.map((m) => code("flag", m)).join(comma)}</dd></div>}
       </dl>
       {here && <OhmLotLine list={here} />}
+      {credits.map((e) => (
+        <p key={`${e.id}-${e.issue ?? e.by}`} className="lotCredit">
+          {T("card.credit", {
+            who: <a href={`https://github.com/${e.by}`} target="_blank" rel="noreferrer">@{e.by}</a>,
+            ref: e.url ? <a href={e.url} target="_blank" rel="noreferrer">{e.issue ? `GitHub #${e.issue}` : "GitHub"}</a> : (e.issue ? `GitHub #${e.issue}` : "GitHub"),
+          })}
+        </p>
+      ))}
       <p>{t(doubt || lost ? "card.unsure" : "card.sure")}</p>
       <RecordFold key={row.id} notes={notesForClass(row.cls)} />
       {at && <Report form={() => ({

@@ -88,6 +88,15 @@ Original ledger and cadastral scans are not in this repository.
 
 Code is [MIT](LICENSE). Data and fonts follow [DATA-LICENSE.md](DATA-LICENSE.md). Coordinate systems, sources, checksums and limitations of each layer are in [DATA-PROVENANCE.json](DATA-PROVENANCE.json).
 
+## Contributors
+
+Thanks to everyone who checks original scans and reports corrections — even a single character matters. Accepted entries in [`errata.csv`](errata.csv) automatically appear on both the lot card and the **Contributors & errata** list on the website (text links only, no external avatar requests).
+
+- **[@Whitedove123](https://github.com/Whitedove123)** — 3 verified scan reports:
+  - [Issue #1](https://github.com/hosungseo/open-gyeongseong-map/issues/1): Bongnaejeong 4-jeongmok 137 (`못 읽음` → `洪興乭`)
+  - [Issue #2](https://github.com/hosungseo/open-gyeongseong-map/issues/2): Geumjeong 154 (`朴義못 읽음` → `朴羲敬`)
+  - [Issue #3](https://github.com/hosungseo/open-gyeongseong-map/issues/3): Sampantong 365 (`崔福못 읽음` → `崔福鉉`, confirmed)
+
 ## Found a mistake?
 
-Add one line, with its evidence, to [`errata.csv`](errata.csv) and send a pull request, or use “Report an error / add a source” on the site. See [CONTRIBUTING.md](CONTRIBUTING.md). AI help is fine if you opened the original yourself.
+Add one line, with its evidence, to [`errata.csv`](errata.csv) and send a pull request, or use “Report an error / add a source” on the site. See [CONTRIBUTING.md](CONTRIBUTING.md). AI help is fine if you opened the original yourself. Every accepted correction is credited automatically on the live lot card and the contributors list.
