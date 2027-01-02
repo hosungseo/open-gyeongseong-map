@@ -9,7 +9,7 @@
     "code_license": "MIT",
     "data_license_doc": "DATA-LICENSE.md",
     "disclaimer": "Personal experimental tool; not an official government service. Historical 1912 records read by AI prior to full human verification; unrelated to present-day owners.",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "crs": {
     "storage": {
@@ -70,7 +70,7 @@
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
       "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
-      "sha256": "3862636518571d0a0ee7f41c11e27c5598e8c5560b085e502810db133b3c3aa6",
+      "sha256": "92020a62342f292f34f587b5b79cfc266258fa3e96b52e0857bc9253cd7cd6d1",
       "generator_script": "web-dong/scripts/build-view.mjs + scripts/publish/compact.py",
       "limitations": [
         "Values were read by AI from ledger/sheet scans and have not been fully verified by a human.",
@@ -97,10 +97,10 @@
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
       "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
       "ledger_source_sha256": "4b1d87403859f181ac9efe8b047b76b563c88f6f6661484bd7008dacf0b60ec7",
-      "sha256": "afdb3c89a0103111417c67c62a7a04b6396cd17ddfa8a98b10033d8cbd494974",
+      "sha256": "1dd67569e536c4cc1a074eeeb33174cc24cd8b681e7097dfddfa2206cf524fc1",
       "generator_script": "web-dong/scripts/parcels.mjs + web-dong/data/ocr_crosscheck_20270102.json + opensource/errata.csv + scripts/publish/compact.py",
       "limitations": [
-        "99 rows (0.30%) still contain unreadable owner characters after 51 verified overrides (49 blind 2nd-pass incl. reader issue #3 confirmation + 2 reader-verified name reports).",
+        "68 rows (0.20%) still contain unreadable owner characters after 82 verified overrides (49 blind 2nd-pass + 31 gs99 unanimous cross-adjudicated names + 2 reader-verified name reports).",
         "Individual owner class overrides for reader-verified rows (#1, #2, #3) apply in parcels.json; v1.3.7 dong_stats.json aggregates remain immutable.",
         "Original page scan images are excluded; page slot coordinates reference image fractions only."
       ]
@@ -114,14 +114,14 @@
       "crs": "display_plane (derived from EPSG:4326)",
       "count": {
         "dongs": 186,
-        "confirmed": 28085,
-        "estimated": 2952,
-        "placed": 624,
-        "list_only": 1795,
-        "blank_cells": 472,
+        "confirmed": 28669,
+        "estimated": 2373,
+        "placed": 621,
+        "list_only": 1793,
+        "blank_cells": 471,
         "gyeolbeon_pure": 64,
         "valid_denominator": 33392,
-        "area_confirmed_pyeong": 5952756.5,
+        "area_confirmed_pyeong": 5995493.5,
         "area_total_pyeong": 6624347.5
       },
       "source_name": "1:600 Cadastral Sheets of Gyeongseong (지적원도)",
@@ -150,7 +150,7 @@
       "source_holder": "National Archives of Korea (국가기록원)",
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
-      "sha256": "389d86ed5bc1e4d4b803a1cce4da4727030208a20cbd582de5d56df18028844b",
+      "sha256": "4c21556b28880015f157ee419e6b5b73cf11a69c20ce156d6538f450ba0a4ad8",
       "generator_script": "web-dong/scripts/places.mjs",
       "limitations": [
         "Coordinates reflect lot label points (poles of inaccessibility), not street entrances."
@@ -332,7 +332,7 @@
       "source_holder": "National Archives of Korea / OpenStreetMap contributors",
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 / ODbL 1.0",
-      "sha256": "b2cdc122b5edb1f97b2b33f1261b975290130db1d8a0f7ca39ed9ee1c3c50e70",
+      "sha256": "d7d257eb3739295172d899e55d42f209f60581cd97343d86b095ae231ee9776d",
       "generator_script": "web-dong/scripts/quiz.mjs",
       "limitations": [
         "Modern neighbourhood matching uses OSM point labels, not authoritative administrative polygons."
@@ -436,6 +436,55 @@
       "limitations": [
         "Stories 4 and 5 show neighbourhood-level aggregates only for 1917 forest and 1950 farmland records.",
         "All text is AI-assisted prior to full human review and unrelated to present-day owners."
+      ]
+    },
+    {
+      "id": "v121_future_heritage",
+      "path": "web-dong/public/data/v12/future_heritage.json",
+      "format": "JSON compact array (lazy-loaded, ~8.5 KB gzip)",
+      "years": [
+        1912,
+        2026
+      ],
+      "crs": "EPSG:4326 (lon/lat converted to display_plane in browser)",
+      "count": {
+        "sites": 184
+      },
+      "source_name": "Seoul Future Heritage (서울특별시 서울미래유산) cross-matched with 1912 ledger and V-World",
+      "source_holder": "Seoul Metropolitan Government / MOLIT V-World",
+      "source_url": "https://www.data.go.kr",
+      "license": "Open Data / KOGL attribution (metadata only; zero personal names)",
+      "sha256": "328e91ac562d809df443daed5318285088ea683ed1c2084a794d9edb70816ba9",
+      "generator_script": "scripts/v121/build_v121_layers.py",
+      "limitations": [
+        "Personal names are omitted; 1912 parcel linkage shows jibun, land category (jimok), and owner type only."
+      ]
+    },
+    {
+      "id": "v121_hgis_gyeongseong",
+      "path": "web-dong/public/data/v12/hgis_gyeongseong.json",
+      "format": "JSON compact array (lazy-loaded, ~9.6 KB gzip)",
+      "years": [
+        1910,
+        1945
+      ],
+      "crs": "EPSG:4326 (lon/lat converted to display_plane in browser)",
+      "count": {
+        "symbols": 169,
+        "rail_lines_1935": 2,
+        "rail_stations_1935": 4,
+        "admin_dongs": 179,
+        "admin_rows": 240
+      },
+      "source_name": "NIKH Modern Geography DB, Historical Rail Network GIS & 1910-1945 Admin Boundary Changes",
+      "source_holder": "National Institute of Korean History (국사편찬위원회)",
+      "source_url": "https://db.history.go.kr",
+      "license": "KOGL attribution (공공누리 출처표시; personal-name columns excluded)",
+      "sha256": "b39730a6f4684657d6a878da5067b75dc780182dc5fdfe89bacb83f79facde8b",
+      "generator_script": "scripts/v121/build_v121_layers.py",
+      "limitations": [
+        "Rail network covers Gyeongbu and Gyeongin lines active in 1935 within the Gyeongseong viewport (4 stations: Yeongdeungpo, Noryangjin, Yongsan, Gyeongseong).",
+        "No personal names or researcher/developer columns are included."
       ]
     }
   ],

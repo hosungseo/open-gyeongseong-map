@@ -213,3 +213,105 @@ export const dongLandmarks = (b: V12Bundle, eid: string): Landmark[] =>
 export const BENCH_COLORS = [
   "#1d4ed8", "#2563eb", "#b91c1c", "#0f766e", "#047857", "#d97706", "#6d28d9", "#9333ea", "#4b5563",
 ];
+
+// v1.2.1 lazy-loaded layers (0 KB on initial load, 0 personal names, 0 external URLs)
+export type FutureHeritageItem = [
+  id: string,
+  title: string,
+  gu: string,
+  field: string,
+  type: string,
+  year: number,
+  built: string,
+  lon: number,
+  lat: number,
+  eid: string,
+  dong12: string,
+  jibun12: string,
+  jimok12: string,
+  owner12: string,
+  match: string,
+  fate: string,
+  jm26: string,
+  ev26: number,
+];
+
+export type FutureHeritageData = {
+  schema: string;
+  pub_grade: string;
+  source: string;
+  cols: string[];
+  count: number;
+  items: FutureHeritageItem[];
+};
+
+export type HgisSymbol = [
+  id: string,
+  ko: string,
+  hj: string,
+  cls: string,
+  sub: string,
+  yr: number,
+  lon: number,
+  lat: number,
+  ref: string,
+];
+
+export type HgisData = {
+  schema: string;
+  pub_grade: string;
+  source: string;
+  symbol_cols: string[];
+  symbols: HgisSymbol[];
+  rail_lines: [lineName: string, pts: [lon: number, lat: number][]][];
+  rail_stations: [name: string, line: string, lon: number, lat: number][];
+  admin_cols: string[];
+  admin_by_eid: Record<string, [yr: string, before: string, after: string][]>;
+  counts: { symbols: number; rail_lines: number; rail_stations: number; admin_dongs: number; admin_rows: number };
+};
+
+let fhCache: Promise<FutureHeritageData> | null = null;
+export function loadFutureHeritage(): Promise<FutureHeritageData> {
+  if (!fhCache) {
+    fhCache = fetch("/data/v12/future_heritage.json").then((r) =>
+      r.ok ? (r.json() as Promise<FutureHeritageData>) : Promise.reject(new Error(`future_heritage: ${r.status}`)),
+    );
+    fhCache.catch(() => { fhCache = null; });
+  }
+  return fhCache;
+}
+
+export function useFutureHeritage(enabled: boolean): { data: FutureHeritageData | null; error: boolean } {
+  const [data, setData] = useState<FutureHeritageData | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    loadFutureHeritage().then((d) => { if (alive) setData(d); }).catch(() => { if (alive) setError(true); });
+    return () => { alive = false; };
+  }, [enabled]);
+  return { data, error };
+}
+
+let hgCache: Promise<HgisData> | null = null;
+export function loadHgis(): Promise<HgisData> {
+  if (!hgCache) {
+    hgCache = fetch("/data/v12/hgis_gyeongseong.json").then((r) =>
+      r.ok ? (r.json() as Promise<HgisData>) : Promise.reject(new Error(`hgis_gyeongseong: ${r.status}`)),
+    );
+    hgCache.catch(() => { hgCache = null; });
+  }
+  return hgCache;
+}
+
+export function useHgis(enabled: boolean): { data: HgisData | null; error: boolean } {
+  const [data, setData] = useState<HgisData | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    loadHgis().then((d) => { if (alive) setData(d); }).catch(() => { if (alive) setError(true); });
+    return () => { alive = false; };
+  }, [enabled]);
+  return { data, error };
+}

@@ -19,6 +19,8 @@ import { ohmAt, ohmPath, useOhm } from "@/lib/ohm";
 import meta from "@/lib/ohmMeta.json";
 import { OhmCard, OhmNames, OhmShapes } from "./Ohm";
 import Num from "./Num";
+import { useFutureHeritage, useHgis } from "@/lib/v12";
+import { HeritageCard, HeritageLayer, HgisCard, HgisLayer } from "./V12Overlays";
 
 type Box = [number, number, number, number]; // x, y, width, height in metres
 const pad = ([a, b, c, d]: number[], f: number): Box => { const m = Math.max(c - a, d - b) * f; return [a - m, b - m, c - a + 2 * m, d - b + 2 * m]; };
@@ -56,6 +58,10 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
   const [fac, setFac] = useState(false);
   const [ohmOn, setOhmOn] = useState(false), [ohmId, setOhmId] = useState<string | null>(null), { items: ohm, failed: ohmFailed } = useOhm(ohmOn);
   const ohmPicked = ohmOn ? ohm?.find((i) => i.id === ohmId) ?? null : null;
+  const [fhOn, setFhOn] = useState(false), [fhId, setFhId] = useState<string | null>(null), { data: fhData, error: fhFailed } = useFutureHeritage(fhOn);
+  const fhPicked = fhOn ? fhData?.items.find((i) => i[0] === fhId) ?? null : null;
+  const [hgOn, setHgOn] = useState(false), [hgId, setHgId] = useState<string | null>(null), { data: hgData, error: hgFailed } = useHgis(hgOn);
+  const hgPicked = hgOn ? hgData?.symbols.find((i) => i[0] === hgId) ?? null : null;
   const [focus, setFocus] = useState<string | null>(null);
   const byId = useMemo(() => Object.fromEntries(view.dongs.map((d) => [d.eid, d])), [view]);
   const info = useMemo(() => Object.fromEntries(view.dongs.map((d) => [d.eid, lead(d)])), [view]);
@@ -333,6 +339,8 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
             {view.old_map.facilities.length > 0 && <label><input type="checkbox" checked={fac} onChange={(e) => setFac(e.target.checked)} /> {t("map.fac", { year: view.old_map.year })}</label>}
             {(old || fac) && <span>{t("map.oldfit", { year: view.old_map.year, m: view.old_map.fit_m })}</span>}
             <label><input type="checkbox" checked={ohmOn} onChange={(e) => { setOhmOn(e.target.checked); setOhmId(null); }} /> {t("ohm.toggle")}</label>
+            <label><input type="checkbox" checked={fhOn} onChange={(e) => { setFhOn(e.target.checked); setFhId(null); if (e.target.checked) setHgId(null); }} /> {t("fh.toggle")}</label>
+            <label><input type="checkbox" checked={hgOn} onChange={(e) => { setHgOn(e.target.checked); setHgId(null); if (e.target.checked) setFhId(null); }} /> {t("hg.toggle")}</label>
           </div>
         )}
         <div className="guessBar">
@@ -472,6 +480,8 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
             {ohmOn && ohm && <OhmNames items={ohm} k={lk} view={[box[0] + box[2] / 2 - size.w / lk / 2, box[1] + box[3] / 2 - size.h / lk / 2, box[0] + box[2] / 2 + size.w / lk / 2, box[1] + box[3] / 2 + size.h / lk / 2]} taken={ohmTaken()} />}
             </g>
           </g>
+          {hgOn && hgData && <HgisLayer data={hgData} selectedId={hgId} k={lk} onPick={(id) => { setHgId(id); setFhId(null); setOhmId(null); }} />}
+          {fhOn && fhData && <HeritageLayer items={fhData.items} selectedId={fhId} k={lk} onPick={(id) => { setFhId(id); setHgId(null); setOhmId(null); }} />}
         </svg>
         {drawArea && tool === "polygon" && draft.length > 0 && (
           <div className="drawActs">
@@ -480,6 +490,8 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
           </div>
         )}
         {ohmPicked && <OhmCard key={ohmPicked.id} item={ohmPicked} year={view.old_map?.year ?? null} onClose={() => setOhmId(null)} />}
+        {fhPicked && <HeritageCard key={fhPicked[0]} item={fhPicked} onClose={() => setFhId(null)} onOpenDong={(eid, jibun) => { setFhId(null); if (jibun) onLot(eid, jibun); else onPick(eid); }} />}
+        {hgPicked && <HgisCard key={hgPicked[0]} sym={hgPicked} onClose={() => setHgId(null)} />}
         <div className={unfolded.areas ? "zoom" : "zoom shut"} role="group" aria-label={t("map.size")}>
           <button onClick={() => zoomBy(0.65)} aria-label={t("map.in")}>＋</button>
           <button onClick={() => zoomBy(1.5)} aria-label={t("map.outward")}>－</button>
@@ -540,6 +552,8 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
         <p className="oldNote">{T("old.note", { title: t("map1914"), year: view.old_map.year })}{fac && t("old.fac")}</p>
       )}
       {ohmOn && <p className="oldNote ohmNote">{ohmFailed ? T("ohm.failed") : T("ohm.note", { n: n(meta.total) })}</p>}
+      {fhOn && <p className="oldNote">{fhFailed ? T("v12.error") : T("fh.note", { n: n(fhData?.count ?? 184) })}</p>}
+      {hgOn && <p className="oldNote">{hgFailed ? T("v12.error") : T("hg.note", { s: n(hgData?.counts.symbols ?? 169), r: n(hgData?.counts.rail_stations ?? 4) })}</p>}
       {gaps.length > 0 && <p className="gapNote">{t("gap", { list: gaps.map((g) => t("gap.item", { dong: L.dong(byId[picked!].dong), no: book(g.jibun), n: n(g.area!) })).join(comma) })}</p>}
       <div className="mapNote">
         <button aria-expanded={unfolded.note} onClick={() => fold("note")}>{unfolded.note ? "▾" : "▸"} {t("map.note.more", { pct: pct((100 * count("n")) / view.total.parcels), vpct: pct((100 * count("n")) / (view.total.parcels - (view.total.gyeolbeon ?? 0))) })}</button>

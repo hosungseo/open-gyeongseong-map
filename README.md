@@ -32,7 +32,7 @@ Gyeongseong was the name of Seoul under Japanese rule. This map puts the 1912 La
 - Four periods side by side: 1907, 1912, 1936, today
 - Draw an area and get its 1912 figures (WGS84 geodesic distance and area)
 - 3D view of 1913 prices and 1912 ownership shares
-- **Seoul 133-Year Land Chronicle (`v1.2.0`, lazy-loaded, 46 KB gzip)**: 172 official gazette & sillok notices (1896–1983) with 16 notice-to-execution lags, 1914–1925 NDL sale prices/rents/yields (9 benchmarks) and 1923/1925 population density (197 rows), a **Fate & Population** tab inside each neighbourhood panel (186 dongs × V-World 114-year parcel transitions), **5 curated stories (30 steps)**, and **6 landmark timelines** with RELJIBN lineage highlights (99.99% join rate).
+- **Seoul 133-Year Land Chronicle (`v1.2.0` / `v1.2.1`, lazy-loaded)**: 172 official gazette & sillok notices (1896–1983) with 16 notice-to-execution lags, 1914–1925 NDL sale prices/rents/yields (9 benchmarks) and 1923/1925 population density (197 rows), a **Fate & Population** tab inside each neighbourhood panel (186 dongs × V-World 114-year parcel transitions + **NIKH HGIS 1914·1936·1943 boundary changes**), **5 curated stories (30 steps)**, **6 landmark timelines** with RELJIBN lineage highlights (99.99% join rate), **184 Seoul Future Heritage sites** (`8.5 KB` gzip), and **NIKH modern-geography symbols (169) & 1935 rail lines (4 stations)** (`9.6 KB` gzip).
 - **5 thematic walking tours (25 stops)** with 2-line historical commentary in Korean, Japanese and English (Jeong-dong legations, Bonjeong 2-jeongmok, state vs. royal palaces, Oriental Development Co. holdings, and 1913 land-price TOP 10)
 - Short cited notes from books of 1913–1938, and a 1927 list of offices and facilities (**89/93 matched across 51 neighbourhoods** after v1.1 address normalization; Ichon-dong `pair302` shared outline deduplicated via `uniqueDoubtArea`)
 - Korean, Japanese and English
@@ -41,15 +41,16 @@ Gyeongseong was the name of Seoul under Japanese rule. This map puts the 1912 La
 
 | Lots | Meaning |
 |---|---|
-| 28,085 (83.9%, 84.1% excl. 64 missing lot nos.) | **AI-matched**: ledger entry and cadastral lot agree between AI readings (`v1.1.1`) |
-| 2,952 | Estimated position, drawn pale and slanted |
-| 624 | Position uncertain |
-| 1,795 | In the ledger list only, not drawn |
+| 28,669 (85.7%, 85.9% excl. 64 missing lot nos.) | **AI-matched**: ledger entry and cadastral lot agree between AI readings (`v1.2.1`) |
+| 2,373 | Estimated position, drawn pale and slanted |
+| 621 | Position uncertain |
+| 1,793 | In the ledger list only, not drawn |
 
 - “AI-matched” is not “verified”. Nobody has checked these by hand.
-- Pure missing-lot rows (`결번` / `欠番`, 64 rows: Namdaemun-tong 3-jeongmok 63, Sung 3-dong 1) are reported alongside the raw 33,456 ledger count so both denominators stay transparent (33,392 valid rows; **84.1%** lot-matched, **89.9%** of printed ledger area).
+- Pure missing-lot rows (`결번` / `欠番`, 64 rows: Namdaemun-tong 3-jeongmok 63, Sung 3-dong 1) are reported alongside the raw 33,456 ledger count so both denominators stay transparent (33,392 valid rows; **85.9%** lot-matched, **90.5%** of printed ledger area).
+- **v1.2.1** added Wave 2 (`+584` net zero-overlap lots, `28,085 → 28,669`, breaking **90.5%** of ledger area; Namdaemun-tong 1-jeongmok lot 6 held to avoid swallowing tiny lot 5), restored 31 unanimous `gs99` unread owner names (`99 → 68` rows, `0.20%`), and added lazy-loaded overlays for **Seoul Future Heritage (184 sites)** and **NIKH HGIS (169 modern-geo symbols, 1935 rail lines / 4 stations, and 1914·1936·1943 admin boundary changes across 179 dongs)**.
 - **v1.1.1** fixed the `BJCA000404` (+200 m N) misregistration, extended Namdaemun-tong 1-jeongmok 55 m south along real 1:600 vertices, applied the exact mathematical `±0.5 pyeong` ledger integer rounding gate (zero polygon distortion), and promoted 2,227 zero-overlap lots (`25,858 → 28,085`).
-- After a strict blind second-pass cross-check between two AIs (49 confirmed overrides: 12 exact-match owner names including 4 metal-radical characters, 34 missing lot numbers marked `欠番` / `missing lot no.`, 1 struck-out row, and 2 column-highlight fixes) plus 2 reader-verified corrections from [`errata.csv`](errata.csv) (`洪興乭`, `朴羲敬`), **99 rows (0.30%)** remain unread (down from 148).
+- After the blind second-pass cross-check (49 overrides), 31 unanimous `gs99` restorations, and 2 reader-verified corrections from [`errata.csv`](errata.csv) (`洪興乭`, `朴羲敬`), **68 rows (0.20%)** remain unread (down from 148).
 - Sheet positions can be off by tens of metres.
 - Owner groups (Korean or Japanese individuals) are estimates from names and addresses.
 - Read the engineering write-up: [DEVLOG_EN.md](docs/DEVLOG_EN.md) · [DEVLOG_JA.md](docs/DEVLOG_JA.md).

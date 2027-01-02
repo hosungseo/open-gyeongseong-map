@@ -2,7 +2,7 @@
 
 import { useLang } from "@/lib/lang";
 import { n } from "@/lib/say";
-import { dongFate, dongLandmarks, dongNotices, dongPop, useV12 } from "@/lib/v12";
+import { dongFate, dongLandmarks, dongNotices, dongPop, useHgis, useV12 } from "@/lib/v12";
 
 const MT_WORDS: Record<number, "v12.mt.0" | "v12.mt.1" | "v12.mt.2"> = {
   0: "v12.mt.0", 1: "v12.mt.1", 2: "v12.mt.2",
@@ -18,6 +18,7 @@ export default function DongFateTab({
 }) {
   const { t } = useLang();
   const { data, error } = useV12(true);
+  const { data: hgis } = useHgis(true);
 
   if (error) return <p className="fact">{t("v12.error")}</p>;
   if (!data) return <p className="fact">{t("v12.loading")}</p>;
@@ -26,6 +27,7 @@ export default function DongFateTab({
   const pops = dongPop(data, eid);
   const notices = dongNotices(data, eid);
   const landmarks = dongLandmarks(data, eid);
+  const adminHist = hgis?.admin_by_eid[eid] ?? [];
 
   return (
     <div className="v12FateTab">
@@ -113,6 +115,20 @@ export default function DongFateTab({
           <p className="muted v12Note">{t("v12.pop.none")}</p>
         )}
       </div>
+
+      {adminHist.length > 0 && (
+        <div className="v12Block">
+          <p className="v12SectionLbl">{t("hg.admin.title")}</p>
+          <ul className="v12MiniNotices">
+            {adminHist.map(([yr, before, after], i) => (
+              <li key={`${yr}-${i}`}>
+                <span className="v12Date">{yr}</span> {before} → <b>{after}</b>
+              </li>
+            ))}
+          </ul>
+          <p className="muted v12Note">{t("hg.admin.src")}</p>
+        </div>
+      )}
 
       {notices.length > 0 && (
         <div className="v12Block">
