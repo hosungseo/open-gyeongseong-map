@@ -94,10 +94,11 @@
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
       "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
       "ledger_source_sha256": "4b1d87403859f181ac9efe8b047b76b563c88f6f6661484bd7008dacf0b60ec7",
-      "sha256": "670b53c9a392c25b700a49dada7cb920036e378e675835647636038ef8d0d226",
+      "sha256": "b3e5b66fde850c6c87fe5f9fe19eac7dccf83c1c13991e301631c262105a5311",
       "generator_script": "web-dong/scripts/parcels.mjs + web-dong/data/ocr_crosscheck_20270102.json + scripts/publish/compact.py",
       "limitations": [
-        "Some owner names, areas, or characters remain unreadable or marked for review.",
+        "99 rows (0.30%) still contain unreadable owner characters after 51 verified overrides (49 blind 2nd-pass + 2 reader reports).",
+        "Individual owner class overrides for reader-verified rows apply in parcels.json; v1.3.7 dong_stats.json aggregates remain immutable.",
         "Original page scan images are excluded; page slot coordinates reference image fractions only."
       ]
     },

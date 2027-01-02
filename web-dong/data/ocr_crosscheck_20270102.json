@@ -4,12 +4,15 @@
   "method": "Claude Sonnet x Gemini blind 2nd pass exact matches only (names kept as unread when disagreed)",
   "base_ledger_sha256": "4b1d87403859f181ac9efe8b047b76b563c88f6f6661484bd7008dacf0b60ec7",
   "summary": {
-    "names": 12,
+    "names": 14,
+    "blind_exact_names": 12,
+    "reader_verified_names": 2,
     "metal_radical": 4,
     "ketsuban": 34,
     "struck": 1,
     "col_fixes": 2,
-    "kept_unread": 101
+    "total_overrides": 51,
+    "kept_unread": 99
   },
   "items": [
     {
@@ -548,6 +551,34 @@
       "kind": "col_fix",
       "prev_col": 5,
       "new_col": 6
+    },
+    {
+      "no": 47,
+      "row_id": 15819,
+      "eid": "0014115998",
+      "dong": "봉래정4정목",
+      "jibun": "137",
+      "kind": "name",
+      "prev_name": "못 읽음",
+      "new_name": "洪興乭",
+      "new_sound": "홍흥돌",
+      "new_cls_idx": 2,
+      "clear_unread_mark": true,
+      "basis": "reader issue #1 (@Whitedove123) + original scan verified"
+    },
+    {
+      "no": 128,
+      "row_id": 29833,
+      "eid": "0014115475",
+      "dong": "금정",
+      "jibun": "154",
+      "kind": "name",
+      "prev_name": "朴義못 읽음",
+      "new_name": "朴羲敬",
+      "new_sound": "박희경",
+      "new_cls_idx": 2,
+      "clear_unread_mark": true,
+      "basis": "reader issue #2 (@Whitedove123) + original scan verified"
     }
   ]
 }

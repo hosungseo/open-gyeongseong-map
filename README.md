@@ -45,7 +45,7 @@ Gyeongseong was the name of Seoul under Japanese rule. This map puts the 1912 La
 | 1,815 | In the ledger list only, not drawn |
 
 - “AI-matched” is not “verified”. Nobody has checked these by hand.
-- After a strict blind second-pass cross-check between two AIs (49 confirmed overrides applied: 12 exact-match owner names including 4 metal-radical characters, 34 missing lot numbers marked `欠番` / `missing lot no.`, 1 struck-out row, and 2 column-highlight fixes), **101 rows (0.30%)** remain unread (down from 148).
+- After a strict blind second-pass cross-check between two AIs (49 confirmed overrides: 12 exact-match owner names including 4 metal-radical characters, 34 missing lot numbers marked `欠番` / `missing lot no.`, 1 struck-out row, and 2 column-highlight fixes) plus 2 reader-verified corrections from [`errata.csv`](errata.csv) (`洪興乭`, `朴羲敬`), **99 rows (0.30%)** remain unread (down from 148).
 - Sheet positions can be off by tens of metres.
 - Owner groups (Korean or Japanese individuals) are estimates from names and addresses.
 - Read the engineering write-up: [DEVLOG_EN.md](docs/DEVLOG_EN.md) · [DEVLOG_JA.md](docs/DEVLOG_JA.md).

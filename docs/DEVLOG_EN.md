@@ -42,6 +42,6 @@ Aligning sheets to today's map has its own traps: of 376 sheets re-measured, 241
 
 ## 6. What is still wrong
 
-Of 33,456 lots, 25,858 (77.3%) are AI-matched to a position; 5,120 are estimates, 663 uncertain and 1,815 not drawn. 148 rows were originally marked unread; after a strict blind second-pass cross-check between two AIs (49 confirmed overrides applied: 12 exact-match names including 4 metal-radical characters, 34 missing lot numbers marked `欠番` / `missing lot no.`, 1 struck-out row, and 2 column-highlight fixes), **101 rows (0.30%)** remain unread. Sheet positions can be off by tens of metres. If you can read 1912 handwriting, [errata.csv](https://github.com/hosungseo/open-gyeongseong-map/blob/main/errata.csv) is waiting.
+Of 33,456 lots, 25,858 (77.3%) are AI-matched to a position; 5,120 are estimates, 663 uncertain and 1,815 not drawn. 148 rows were originally marked unread; after a strict blind second-pass cross-check between two AIs (49 overrides: 12 exact-match names including 4 metal-radical characters, 34 missing lot numbers marked `欠番` / `missing lot no.`, 1 struck-out row, and 2 column-highlight fixes) plus 2 reader-verified corrections (`洪興乭`, `朴羲敬`), **99 rows (0.30%)** remain unread. Sheet positions can be off by tens of metres. If you can read 1912 handwriting, [errata.csv](https://github.com/hosungseo/open-gyeongseong-map/blob/main/errata.csv) is waiting.
 
 Code (MIT) and data: https://github.com/hosungseo/open-gyeongseong-map
