@@ -1,7 +1,7 @@
 import { WORDS } from "./words";
 
 export const SITE = "https://gyeongseong.seohosung.com";
-export const UPDATED = "2027-01-01";
+export const UPDATED = "2027-01-02";
 export const REPO = "https://github.com/hosungseo/open-gyeongseong-map";
 
 export const FAQ_ITEMS = [
@@ -11,7 +11,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "필지 수와 자료 범위는 어떻게 되나요?",
-    a: "1912년 경성부 186개 동 총 33,456필지를 담고 있으며, 지적원도와 일치하는 확정 필지 25,858건·추정 5,120건·위치 후보 663건·목록만 1,815건으로 구분해 표시합니다. 1913년 정·동별 평당 시가(110개 동), 1927년 관공서·시설 목록(39개 동·71건), 1913~1938년 원전 해설(9권·29건)을 함께 확인할 수 있습니다.",
+    a: "1912년 경성부 186개 동 총 33,456필지를 담고 있으며, 지적원도와 일치하는 확정 필지 25,858건·추정 5,120건·위치 후보 663건·목록만 1,815건으로 구분해 표시합니다. 1913년 정·동별 평당 시가(110개 동), 1927년 관공서·시설 목록(51개 동·89건), 1913~1938년 원전 해설(9권·29건), 테마 산책 코스 5선(25정거장)을 함께 확인할 수 있습니다.",
   },
   {
     q: "데이터의 좌표계와 면적 계산 기준은 무엇인가요?",
@@ -50,7 +50,7 @@ export const JSON_LD = {
       "@id": `${SITE}/#dataset`,
       name: "1912 Gyeongseong Land Survey Ledger & Cadastral Outlines (Open Gyeongseong Map)",
       alternateName: ["오픈경성맵 1912 경성부 토지조사부 데이터셋", "オープン京城マップ 1912年京城府土地調査簿データ"],
-      description: "Structured dataset of 186 neighbourhoods and 33,456 parcels from the 1912 Land Survey Ledger and 1:600 cadastral sheets of Gyeongseong (Seoul), with 1913 land prices (110 dongs), 1927 facilities (39 dongs, 71 entries), and 29 primary-source notes from 1913-1938. Storage CRS: EPSG:4326 (OGC:CRS84). AI-read prior to full human verification; original scan images excluded.",
+      description: "Structured dataset of 186 neighbourhoods and 33,456 parcels from the 1912 Land Survey Ledger and 1:600 cadastral sheets of Gyeongseong (Seoul), with 1913 land prices (110 dongs), 1927 facilities (51 dongs, 89 entries), 29 primary-source notes from 1913-1938, and 5 thematic walking tours (25 stops). Storage CRS: EPSG:4326 (OGC:CRS84). AI-read prior to full human verification; original scan images excluded.",
       url: `${SITE}/`,
       identifier: `${SITE}/DATA-PROVENANCE.json`,
       license: "https://opensource.org/licenses/MIT",

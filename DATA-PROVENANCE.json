@@ -3,7 +3,7 @@
   "project": {
     "name": "Open Gyeongseong Map (오픈경성맵 · オープン京城マップ)",
     "edition": "1.3.7",
-    "generated_at": "2027-01-01",
+    "generated_at": "2027-01-02",
     "site_url": "https://open-gyeongseong-map.vercel.app",
     "repository_url": "https://github.com/hosungseo/open-gyeongseong-map",
     "code_license": "MIT",
@@ -126,7 +126,8 @@
       "limitations": [
         "Confirmed lots match printed ledger area within 5.05%.",
         "Estimated (doubt) and placed lots carry explicit uncertainty codes and are excluded from confirmed area sums.",
-        "Some doubt lots lie outside the confirmed-only dong bbox; lookup.mjs applies a 160 m bbox pad before exact filtering."
+        "Some doubt lots lie outside the confirmed-only dong bbox; lookup.mjs applies a 160 m bbox pad before exact filtering.",
+        "Shared doubt outlines (13 dongs, notably Ichon-dong pair302 lots 302/303 at 168,732.55 pyeong) are stored on both lot records for clickability; uniqueDoubtArea() counts each distinct outline once."
       ]
     },
     {
@@ -258,17 +259,38 @@
       "year": 1927,
       "crs": "non-spatial (matched by printed address)",
       "count": {
-        "dongs": 39,
-        "entries": 71
+        "dongs": 51,
+        "entries": 89,
+        "unmatched_no_chome": 4
       },
       "source_name": "京城都市計画資料調査書 (1927)",
       "source_holder": "National Diet Library of Japan Digital Collections",
       "source_url": "https://dl.ndl.go.jp/pid/1454624",
       "license": "Public Domain (protection term expired)",
-      "sha256": "59a8fdb727c1c41811ea5e1b121ce0f0e45a94529d71d089d1a315359a4cca68",
+      "sha256": "3c18f32b4dbe6b3a95bdbace5913d8fe6f2f16fca215550f98b2fb711869ff8d",
       "generator_script": "web-dong/scripts/facilities1927.mjs",
       "limitations": [
-        "Reflects 1927 addresses, not 1912 occupancy; copied by AI with viewer frame numbers."
+        "Reflects 1927 addresses, not 1912 occupancy; copied by AI with viewer frame numbers.",
+        "89 of 93 rows match 1:1 to 1912 neighbourhoods after palace aliases, variant/typo fixes, chome-suffix handling, and exact-name prefix matching; 4 bare multi-chome rows (南山町, 明治町, 大平通, 南大門通) remain intentionally unmatched."
+      ]
+    },
+    {
+      "id": "tours_v11",
+      "path": "web-dong/src/lib/tours.json",
+      "format": "JSON multilingual walking tours (ko/ja/en)",
+      "year": 1912,
+      "crs": "non-spatial references to parcels.json and view.json (eid + jibun)",
+      "count": {
+        "tours": 5,
+        "stops": 25
+      },
+      "source_name": "Curated from 1912 ledger, 1913 land prices, 1927 facilities, and NDL source notes",
+      "source_holder": "National Archives of Korea / National Diet Library of Japan",
+      "source_url": "https://gyeongseong.seohosung.com/",
+      "license": "MIT (code/structure); KOGL Type 1 / NDL Public Domain (source data)",
+      "sha256": "81cd01a6ef8d77f1d63d1f4ca21c507acfc295cd50253d9c79ce347a09cc766c",
+      "limitations": [
+        "Personal names on individual lots are omitted by policy; commentary is AI-assisted prior to full human review."
       ]
     },
     {

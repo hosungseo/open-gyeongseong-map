@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GROUP_OF, createLookup, rowsOfParcels } from "../src/lib/lookup.mjs";
+import { GROUP_OF, createLookup, rowsOfParcels, uniqueDoubtArea, unpackLotFile } from "../src/lib/lookup.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MAX_RADIUS = 500;
@@ -146,7 +146,7 @@ function loadStore() {
   });
 
   const lookup = createLookup({ view, parcels, loadLots, price, facilities });
-  cached = { view, parcels, rows, variants, price, facilities, errata, errataById, errataByEid, dongByEid, dongIndex, searchRows, lookup };
+  cached = { view, parcels, rows, variants, price, facilities, errata, errataById, errataByEid, dongByEid, dongIndex, searchRows, lookup, loadLots };
   return cached;
 }
 
@@ -360,6 +360,8 @@ export function runDong({ id, name }) {
   if (!d) throw new ApiError(404, `Neighbourhood not found: ${cleanId || cleanName}`);
 
   const stage = store.view.lots[d.eid];
+  const lotFile = stage ? unpackLotFile(store.loadLots(d.eid)) : null;
+  const doubtArea = lotFile ? uniqueDoubtArea(lotFile.doubt) : null;
   const p = store.price[d.eid];
   const facs = (store.facilities[d.eid] ?? []).map(([kind, facName, address, page]) => ({
     kind,
@@ -393,6 +395,7 @@ export function runDong({ id, name }) {
           blank: stage.blank,
         }
       : null,
+    doubt_area_summary: doubtArea,
     ownership_groups: ownershipGroups,
     classes: d.classes,
     jimok: d.jimok,

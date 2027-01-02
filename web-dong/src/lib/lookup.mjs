@@ -108,6 +108,40 @@ export const GROUP_OF = {
   "중국인": "외국인", "그 밖의 외국인·외국 정부": "외국인", "학교·종교·단체": "학교·종교·단체", "동·정 공동": "학교·종교·단체", "가릴 수 없음": "가릴 수 없음",
 };
 
+/**
+ * Sum estimated/doubt parcel areas counting each distinct polygon outline once.
+ * Fixes shared-outline double counting (notably Ichon-dong pair302: lots 302 & 303 share one 168,732.55 pyeong outline).
+ * @param {any[]} doubtRows - `lotFile.doubt` array
+ */
+export function uniqueDoubtArea(doubtRows) {
+  const seen = new Set();
+  let naive = 0;
+  let unique = 0;
+  let uniqueShapes = 0;
+  let duplicatesRemoved = 0;
+  for (const d of doubtRows ?? []) {
+    const area = Number(d[6]) || 0;
+    naive += area;
+    const key = String(d[2]);
+    if (seen.has(key)) {
+      duplicatesRemoved++;
+    } else {
+      seen.add(key);
+      unique += area;
+      uniqueShapes++;
+    }
+  }
+  const r2 = (v) => Math.round(v * 100) / 100;
+  return {
+    rows: (doubtRows ?? []).length,
+    unique_shapes: uniqueShapes,
+    duplicates_removed: duplicatesRemoved,
+    naive_area_pyeong: r2(naive),
+    unique_area_pyeong: r2(unique),
+    duplicate_area_pyeong: r2(naive - unique),
+  };
+}
+
 /** Decode either row-major `parcels.rows` or lossless columnar `parcels.cols` into row tuples. */
 export function rowsOfParcels(parcels) {
   if (Array.isArray(parcels.rows)) return parcels.rows;

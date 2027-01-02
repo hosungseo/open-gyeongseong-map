@@ -36,8 +36,8 @@ const lotCount = ({ t, pct }: Say, d: Dong, v: View) => (v.lots[d.eid] ? t("tip.
 const keyOf = (h: Hit) => ("lot" in h ? h.lot.row.jibun : "doubt" in h ? h.doubt.row.jibun : "place" in h ? h.place.rows[0].jibun : `?${h.blank}`);
 const Key = ({ kind }: { kind: string }) => <svg className="greyKey" viewBox="0 0 22 13" aria-hidden><rect x="1" y="1" width="20" height="11" className={kind} /></svg>;
 
-export default function DongMap({ side, who, view, rows, sum, picked, lot, mode, dropBig, onPick, onLot, onMode, draw: drawArea, onDrawStart }: {
-  /** The lots of one name, to stand out alone. */ who: { rows: Parcel[]; places: PlaceFile } | null; side: RefObject<HTMLElement | null>; view: View; rows: Parcel[] | null; lot: string | null; onLot: (eid: string, jibun: string | null) => void; sum: Summary; picked: string | null; mode: string; dropBig: boolean; onPick: (eid: string | null) => void; onMode: (m: string) => void; draw: Draw | null; onDrawStart: () => void;
+export default function DongMap({ side, who, view, rows, sum, picked, lot, mode, dropBig, onPick, onLot, onMode, draw: drawArea, onDrawStart, onToursOpen }: {
+  /** The lots of one name, to stand out alone. */ who: { rows: Parcel[]; places: PlaceFile } | null; side: RefObject<HTMLElement | null>; view: View; rows: Parcel[] | null; lot: string | null; onLot: (eid: string, jibun: string | null) => void; sum: Summary; picked: string | null; mode: string; dropBig: boolean; onPick: (eid: string | null) => void; onMode: (m: string) => void; draw: Draw | null; onDrawStart: () => void; onToursOpen?: () => void;
 }) {
   const L = useLang(), { ko, t, T, code, book, pct, comma, dot } = L, group = (key: string) => code("group", key), name1 = (key: string) => code("mark", key), say1 = (key: string) => (key === "이왕직" ? <Term up text={t("yi.what")}>{group(key)}</Term> : group(key));
   const wrap = useRef<HTMLDivElement>(null);
@@ -342,6 +342,7 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
           </span>
           <span>{T(grey ? "guess.count" : "guess.hidden", { at: here.at, n: n(here.sure), g: n(here.guess) })}</span>
           <button className="areaOn" aria-pressed={Boolean(drawArea)} onClick={onDrawStart}>{t("area.button")}</button>
+          {onToursOpen && <button type="button" className="areaOn toursOn" onClick={onToursOpen}>{t("tours.open")}</button>}
           {!picked && !allDrawn && !who && !drawArea && <span className="muted">{t("guess.hint")}</span>}
         </div>
       </div>

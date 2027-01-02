@@ -705,3 +705,41 @@ dialog.contribBox { width: 720px; max-height: calc(100dvh - 32px); overflow-y: a
   dialog.contribBox { width: calc(100vw - 16px); max-width: calc(100vw - 16px); padding: 14px; }
   .contribBy { white-space: normal; }
 }
+
+/* thematic walking tours (5 courses x 25 stops; non-obstructive dialog + compact side bar) */
+.overContrib { display: grid; gap: 6px; }
+.toursOpenBtn { width: 100%; padding: 7px 11px; font-size: 13px; font-weight: 700; color: #0b5d42; background: #edf5f1; border: 1px solid #b7d3c5; border-radius: 7px; text-align: left; }
+.toursOpenBtn:hover { background: #dfeee7; border-color: #8ab8a1; }
+.toursOn { color: #0b5d42; background: #edf5f1; border-color: #b7d3c5; }
+.toursOn:hover { background: #dfeee7; border-color: #8ab8a1; }
+
+dialog.toursBox { width: 760px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+.toursSub { font-size: 13px; margin: 0 0 10px; }
+.tourTabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tourTabs button { padding: 5px 10px; font-size: 12.5px; color: var(--ink); background: #f6f8fa; border: 1px solid #c6cbd2; border-radius: 999px; }
+.tourTabs button[aria-selected="true"] { color: #fff; background: #0b5d42; border-color: #0b5d42; font-weight: 600; }
+.tourDetail h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
+.tourSummary { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.tourStops { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.tourStopBtn { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; text-align: left; background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; }
+.tourStopBtn:hover { background: #edf5f1; border-color: #9ec3b1; }
+.tourNo { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700; color: #fff; background: #0b5d42; border-radius: 999px; margin-top: 1px; }
+.tourStopMain { display: grid; gap: 3px; min-width: 0; }
+.tourStopMain strong { font-size: 14px; color: var(--ink); }
+.tourMeta { font-size: 12px; color: var(--muted); }
+.tourComment { font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+.tourGo { font-size: 12.5px; font-weight: 600; color: #0b5d42; white-space: nowrap; padding-top: 2px; }
+
+.tourBar { margin-bottom: 8px; padding: 9px 12px; font-size: 12.5px; line-height: 1.45; background: #edf5f1; border: 1px solid #b7d3c5; border-radius: 8px; display: grid; gap: 4px; }
+.tourBar header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.tourBarTag { font-size: 11.5px; font-weight: 700; color: #0b5d42; }
+.tourBar header button { padding: 1px 6px; font-size: 12px; }
+.tourBar p { margin: 0; color: var(--ink); }
+.tourBarActs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.tourBarActs button { padding: 3px 9px; font-size: 12px; background: var(--card); border: 1px solid #9ec3b1; border-radius: 6px; }
+.tourBarActs button:disabled { opacity: 0.45; }
+@media (max-width: 900px) {
+  dialog.toursBox { width: calc(100vw - 16px); max-width: calc(100vw - 16px); padding: 14px; }
+  .tourStopBtn { grid-template-columns: 26px minmax(0, 1fr); }
+  .tourGo { grid-column: 2; justify-self: start; }
+}

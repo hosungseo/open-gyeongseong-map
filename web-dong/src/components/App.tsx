@@ -29,6 +29,7 @@ import type { Area, Draw, Tool } from "./DongMap";
 import Quiz from "./Quiz";
 import Overview from "./Overview";
 import { ContributorsDialog } from "./Contributors";
+import { findTour, TourBar, ToursDialog } from "./Tours";
 import { StackBar } from "./StackBar";
 
 // the 3D map and its library are fetched only when that page is opened
@@ -74,6 +75,8 @@ export default function App() {
   const [areaOn, setAreaOn] = useState(false), [tool, setTool] = useState<Tool>("polygon"), [area, setArea] = useState<Area | null>(null), [drawing, setDrawing] = useState(false), [cleared, setCleared] = useState(0);
   const [ledger, setLedger] = useState<Parcel | null>(null);
   const [contrib, setContrib] = useState(false);
+  const [toursOpen, setToursOpen] = useState(false);
+  const [activeTour, setActiveTour] = useState<{ tourId: string; stopIndex: number } | null>(null);
 
   // the page is built in Korean; the language of the address is taken over before the first picture (see layout.tsx)
   useLayoutEffect(() => { const asked = new URLSearchParams(window.location.search).get("lang"); if (asked === "ja" || asked === "en") setLang(asked); setShownLang(true); }, []);
@@ -149,6 +152,8 @@ export default function App() {
   const goHome = useCallback(() => {
     setLedger(null);
     setContrib(false);
+    setToursOpen(false);
+    setActiveTour(null);
     setAreaOn(false);
     setArea(null);
     setDrawing(false);
@@ -203,12 +208,25 @@ export default function App() {
         <main className={dong || who ? "mapPage picked" : "mapPage"}>
           {/* while a dong is open its own figures stand beside the map, and the map takes this room */}
           {!dong && !who && <Headline view={view} sum={sum} dropBig={dropBig} onDrop={(v) => go({ drop: v })} />}
-          <DongMap who={who ? marked ?? { rows: [], places: [] } : null} side={side} view={view} sum={sum} picked={picked} mode={mode} dropBig={dropBig} rows={rows} lot={lot} onLot={(dong, lot) => go({ dong, lot })} onPick={(eid) => go({ dong: eid })} onMode={(m) => go({ mode: m })} draw={draw} onDrawStart={toggleArea} />
+          <DongMap who={who ? marked ?? { rows: [], places: [] } : null} side={side} view={view} sum={sum} picked={picked} mode={mode} dropBig={dropBig} rows={rows} lot={lot} onLot={(dong, lot) => go({ dong, lot })} onPick={(eid) => go({ dong: eid })} onMode={(m) => go({ mode: m })} draw={draw} onDrawStart={toggleArea} onToursOpen={() => setToursOpen(true)} />
           <aside className="side" ref={side} aria-label={t("picked.dong")}>
             <div className="searches">
               <NameSearch key={who} rows={rows} variants={file?.variants ?? {}} who={who} onWake={wake} onPick={(name, kind) => go({ who: name, kind, dong: null })} />
               <DongSearch dongs={view.dongs} variants={file?.variants ?? {}} onPick={(eid) => go({ dong: eid, who: "" })} />
             </div>
+            {activeTour && dong && (() => {
+              const tr = findTour(activeTour.tourId);
+              if (!tr) return null;
+              return (
+                <TourBar
+                  tour={tr}
+                  stopIndex={activeTour.stopIndex}
+                  onPick={(idx, stop) => { setActiveTour({ tourId: tr.id, stopIndex: idx }); go({ page: "map", dong: stop.eid, lot: stop.jibun, who: "" }); }}
+                  onAll={() => setToursOpen(true)}
+                  onClose={() => setActiveTour(null)}
+                />
+              );
+            })()}
             {who && (!dong || chosen) ? (rows && found && hits
               ? found[hits].length > 0
                 ? <NamePanel key={who} view={view} rows={rows} found={found} kind={hits} places={places} chosen={chosen} onKind={(kind) => go({ kind, dong: null })} onLot={(dong, lot) => go({ dong, lot })} onOpen={setLedger} onClose={() => go({ who: "", dong: null })} />
@@ -217,7 +235,7 @@ export default function App() {
             : dong
               ? <DongPanel key={dong.eid} dong={dong} index={view.lots[dong.eid]} lot={lot} onLot={(lot) => go({ lot })} old={view.old_map} loose={view.map.loose.find((l) => l.eid === dong.eid) ?? null} missing={view.missing.find((m) => m.eid === dong.eid) ?? null} onClose={() => go({ dong: null })} rows={rows?.filter((r) => view.dongs[r.dongAt].eid === dong.eid) ?? null} onOpen={setLedger} onName={byName} onBack={who ? () => go({ dong: null }) : undefined} />
               : draw ? <AreaPanel view={view} file={file} draw={draw} onClose={toggleArea} />
-              : <Overview sum={sum} dropBig={dropBig} onContrib={() => setContrib(true)} />}
+              : <Overview sum={sum} dropBig={dropBig} onContrib={() => setContrib(true)} onTours={() => setToursOpen(true)} />}
           </aside>
         </main>
       )}
@@ -233,6 +251,16 @@ export default function App() {
       {cmp && view && dong && page === "map" && <Compare view={view} rows={rows} eid={dong.eid} lot={lot} onClose={() => go({ cmp: false })} />}
       {ledger && view && rows && file && <LedgerDialog start={ledger} rows={rows} file={file} dongNames={names} books={books} eids={view.dongs.map((d) => d.eid)} onClose={() => setLedger(null)} />}
       {contrib && <ContributorsDialog onClose={() => setContrib(false)} onLot={(eid, lot) => go({ page: "map", dong: eid, lot, who: "" })} />}
+      {toursOpen && (
+        <ToursDialog
+          initialTourId={activeTour?.tourId}
+          onClose={() => setToursOpen(false)}
+          onStop={(tourId, stopIndex, stop) => {
+            setActiveTour({ tourId, stopIndex });
+            go({ page: "map", dong: stop.eid, lot: stop.jibun, who: "" });
+          }}
+        />
+      )}
     </div>
     </MotionConfig></LazyMotion>
     </LangProvider>

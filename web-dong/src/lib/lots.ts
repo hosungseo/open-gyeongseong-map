@@ -1,5 +1,8 @@
 import { GROUPS, REST_COLOR, UNKNOWN, groupOf, tint } from "./derive.ts";
+import { uniqueDoubtArea } from "./lookup.mjs";
 import type { Parcel } from "./parcels";
+
+export { uniqueDoubtArea };
 
 /** public/data/lots/<eid>.json, built by scripts/lots.mjs. A ring is x, y, x, y … in map metres. */
 export type LotFile = {

@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gyeongseong.seohosung.com/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://gyeongseong.seohosung.com/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://gyeongseong.seohosung.com/?lang=ja</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://gyeongseong.seohosung.com/"/>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://gyeongseong.seohosung.com/?lang=en</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://gyeongseong.seohosung.com/"/>
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://gyeongseong.seohosung.com/DATA-PROVENANCE.json</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
