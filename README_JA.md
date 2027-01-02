@@ -51,6 +51,7 @@
 - [漢江通](https://gyeongseong.seohosung.com/?lang=ja#dong=0014115512)：国有地の面積の半分以上が、わずか16筆のこの町にあります
 - [鍾路四丁目](https://gyeongseong.seohosung.com/?lang=ja#dong=0014115662)と[本町二丁目](https://gyeongseong.seohosung.com/?lang=ja#dong=0014116234)を見比べる
 - [1913年の時価を3Dで](https://gyeongseong.seohosung.com/?lang=ja#page=3d&m=price&v=jongno)
+- **ソウル133年土地年表（`v1.2.0`、遅延読込 46KB gzip）**：1896〜1983年の官報・法令172件と反映時差16件、1914〜1925年NDL地価・利回り（9標準地）および1923・1925年人口密度（197行）、各洞の「運命・人口」タブ（186洞 × V-World 114年異動）、**ストーリー5編・6大ランドマーク系譜（RELJIBN）**
 - **テーマコース5選（25か所・2行解説）**：貞洞の外国公館、本町二丁目、光化門通 vs 昌徳宮・宗廟、東洋拓殖、1913年時価TOP 10
 - **1927年施設データ強化**：93件中 **89件（51か所）** を1:1照合。二村洞（`pair302`）共有外周の重複面積も `uniqueDoubtArea` で1回集計に是正。
 - [地図あてクイズ](https://gyeongseong.seohosung.com/?lang=ja#page=quiz)

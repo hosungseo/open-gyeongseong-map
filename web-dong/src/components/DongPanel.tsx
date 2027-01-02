@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { GROUP_OF_CLASS, inkOn, GROUPS, ROYAL, UNKNOWN, cellOf, lead } from "@/lib/derive";
 import { useLang } from "@/lib/lang";
 import { useLots } from "@/lib/lotStore";
@@ -20,10 +20,11 @@ import Num from "./Num";
 import ParcelTable from "./ParcelTable";
 import { StackBar } from "./StackBar";
 
-const ALL_TABS = ["lots", "groups", "jimok", "shared", "total", "other"] as const;
+const DongFateTab = lazy(() => import("./DongFateTab"));
+const ALL_TABS = ["lots", "fate", "groups", "jimok", "shared", "total", "other"] as const;
 
-export default function DongPanel({ dong: d, index, lot, onLot, old, loose, missing, rows, onClose, onOpen, onName, onBack }: {
-  dong: Dong; index: LotIndex[string] | undefined; lot: string | null; onLot: (jibun: string | null) => void; old: OldMap | null; loose: View["map"]["loose"][number] | null; missing: Missing | null; rows: Parcel[] | null; onClose: () => void; onOpen: (p: Parcel) => void; onName: (name: string) => void; /** Set while the lots of a name are on the map. */ onBack?: () => void;
+export default function DongPanel({ dong: d, index, lot, onLot, old, loose, missing, rows, onClose, onOpen, onName, onBack, onLandmark }: {
+  dong: Dong; index: LotIndex[string] | undefined; lot: string | null; onLot: (jibun: string | null) => void; old: OldMap | null; loose: View["map"]["loose"][number] | null; missing: Missing | null; rows: Parcel[] | null; onClose: () => void; onOpen: (p: Parcel) => void; onName: (name: string) => void; /** Set while the lots of a name are on the map. */ onBack?: () => void; onLandmark?: (id: string) => void;
 }) {
   const L = useLang(), { t, T, code, book, jimok, comma, pct, signed } = L;
   const price = (price1913 as unknown as Record<string, [string, number, string] | undefined>)[d.eid];
@@ -118,6 +119,7 @@ export default function DongPanel({ dong: d, index, lot, onLot, old, loose, miss
               {only === "list" && index && <p className="muted">{t("lots.list")}{index.blank > 0 && t("lots.list.blank", { n: n(index.blank) })}</p>}
               <ParcelTable key={only ?? "all"} rows={only && stages ? rows.filter((r) => stages.get(r.id)?.stage === only) : rows} stages={stages} lot={lot} onLot={onLot} onOpen={onOpen} onName={onName} sortable /></>
           : <p className="fact">{t("state.rows")}</p>)}
+        {tab === "fate" && <Suspense fallback={<p className="fact">{t("v12.loading")}</p>}><DongFateTab eid={d.eid} onLandmark={onLandmark} /></Suspense>}
         {tab === "groups" && (
           <>
             <table className="groups">

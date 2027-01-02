@@ -9,7 +9,7 @@
     "code_license": "MIT",
     "data_license_doc": "DATA-LICENSE.md",
     "disclaimer": "Personal experimental tool; not an official government service. Historical 1912 records read by AI prior to full human verification; unrelated to present-day owners.",
-    "version": "1.1.1"
+    "version": "1.2.0"
   },
   "crs": {
     "storage": {
@@ -336,6 +336,106 @@
       "generator_script": "web-dong/scripts/quiz.mjs",
       "limitations": [
         "Modern neighbourhood matching uses OSM point labels, not authoritative administrative polygons."
+      ]
+    },
+    {
+      "id": "v12_gwanbo_timeline",
+      "path": "web-dong/public/data/v12/gwanbo_timeline.json",
+      "format": "JSON metadata array (lazy-loaded)",
+      "years": [
+        1896,
+        1983
+      ],
+      "crs": "non-spatial linked by 1912 dong eid and BJD codes",
+      "count": {
+        "notices": 172,
+        "lags": 16
+      },
+      "source_name": "Official Gazette & Sillok metadata (관보·실록 고시 목록)",
+      "source_holder": "Republic of Korea / historical official gazettes",
+      "source_url": "https://theme.archives.go.kr",
+      "license": "Korea Copyright Act Art. 7 (laws and official notices; metadata only)",
+      "sha256": "2e6a2129d65cd7c35fb91ef3f61ad97bb38a824d94b2e58c3799ccadbfa95587",
+      "generator_script": "scripts/publish/v12_sync.py",
+      "limitations": [
+        "Metadata only; full text, images, and personal names are excluded.",
+        "AI-assisted indexing prior to full human review."
+      ]
+    },
+    {
+      "id": "v12_ndl_1914_1927",
+      "path": "web-dong/public/data/v12/ndl_1914_1927.json",
+      "format": "JSON time-series arrays (lazy-loaded)",
+      "years": [
+        1914,
+        1925
+      ],
+      "crs": "non-spatial linked by 1912 dong eid",
+      "count": {
+        "benchmarks": 9,
+        "years": 12,
+        "pop_rows": 197
+      },
+      "source_name": "NDL Historical Urban Survey Books (1925, 1927)",
+      "source_holder": "National Diet Library of Japan Digital Collections",
+      "source_url": "https://dl.ndl.go.jp/pid/1454624",
+      "license": "Public Domain (protection term expired)",
+      "sha256": "ebe9c8380a24c08b8fe18e7a60d7c3dc334955f3a773c3969b6906c76a171f72",
+      "generator_script": "scripts/publish/v12_sync.py",
+      "limitations": [
+        "7 area-column printing shifts in the 1927 edition (Hangang-tong 6 rows, Ichon-dong) are corrected from the 1923 edition.",
+        "Read by AI from page images prior to full human verification."
+      ]
+    },
+    {
+      "id": "v12_vworld_116yr_dong",
+      "path": "web-dong/public/data/v12/vworld_116yr_dong.json",
+      "format": "JSON aggregate summary (lazy-loaded)",
+      "years": [
+        1910,
+        2026
+      ],
+      "crs": "non-spatial linked by 1912 dong eid and 10-digit BJD codes",
+      "count": {
+        "dongs": 186,
+        "landmarks": 6,
+        "matched_1912": 10147,
+        "strict_immutable": 2974
+      },
+      "source_name": "V-World Land Movement & Lineage Ledger (AL_D157 / RELJIBN)",
+      "source_holder": "MOLIT / V-World Open Platform",
+      "source_url": "https://www.vworld.kr",
+      "license": "CC BY (parcel history metadata only; terms capture archived separately before public release)",
+      "sha256": "5d3153e10be10ba3da04b263af020502964682442742cbec81c2b3d0bc7dffb9",
+      "generator_script": "scripts/publish/v12_sync.py",
+      "limitations": [
+        "Unmatched parcels (~70%) reflect missing pre-digital records or renumbering, not unchanged land.",
+        "No owner names, addresses, or parcel-level modern prices are included.",
+        "Era shares (e1-e3) cover the 110 price-matched dongs in Tier 1; remaining 76 dongs are null."
+      ]
+    },
+    {
+      "id": "v12_stories_133yr",
+      "path": "web-dong/public/data/v12/stories_133yr.json",
+      "format": "JSON multilingual curated stories (ko/ja/en, lazy-loaded)",
+      "years": [
+        1894,
+        2026
+      ],
+      "crs": "non-spatial references to 1912 dong eids and gwanbo notice IDs",
+      "count": {
+        "stories": 5,
+        "steps": 30
+      },
+      "source_name": "Curated synthesis of 1912 ledger, NDL surveys, official notices, and V-World aggregates",
+      "source_holder": "Open Gyeongseong Map",
+      "source_url": "https://gyeongseong.seohosung.com/",
+      "license": "MIT (code/structure); underlying data follows each layer license",
+      "sha256": "421ceaf14b6c567802b3eaad5efd0df2af3bb054c4adfb3c2470631d52d6a12b",
+      "generator_script": "scripts/publish/v12_sync.py",
+      "limitations": [
+        "Stories 4 and 5 show neighbourhood-level aggregates only for 1917 forest and 1950 farmland records.",
+        "All text is AI-assisted prior to full human review and unrelated to present-day owners."
       ]
     }
   ],

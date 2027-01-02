@@ -32,6 +32,7 @@ Gyeongseong was the name of Seoul under Japanese rule. This map puts the 1912 La
 - Four periods side by side: 1907, 1912, 1936, today
 - Draw an area and get its 1912 figures (WGS84 geodesic distance and area)
 - 3D view of 1913 prices and 1912 ownership shares
+- **Seoul 133-Year Land Chronicle (`v1.2.0`, lazy-loaded, 46 KB gzip)**: 172 official gazette & sillok notices (1896–1983) with 16 notice-to-execution lags, 1914–1925 NDL sale prices/rents/yields (9 benchmarks) and 1923/1925 population density (197 rows), a **Fate & Population** tab inside each neighbourhood panel (186 dongs × V-World 114-year parcel transitions), **5 curated stories (30 steps)**, and **6 landmark timelines** with RELJIBN lineage highlights (99.99% join rate).
 - **5 thematic walking tours (25 stops)** with 2-line historical commentary in Korean, Japanese and English (Jeong-dong legations, Bonjeong 2-jeongmok, state vs. royal palaces, Oriental Development Co. holdings, and 1913 land-price TOP 10)
 - Short cited notes from books of 1913–1938, and a 1927 list of offices and facilities (**89/93 matched across 51 neighbourhoods** after v1.1 address normalization; Ichon-dong `pair302` shared outline deduplicated via `uniqueDoubtArea`)
 - Korean, Japanese and English

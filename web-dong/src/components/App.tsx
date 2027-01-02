@@ -30,10 +30,13 @@ import Quiz from "./Quiz";
 import Overview from "./Overview";
 import { ContributorsDialog } from "./Contributors";
 import { findTour, TourBar, ToursDialog } from "./Tours";
+import { ChronicleStrip, type ChronicleTab } from "./Chronicle";
 import { StackBar } from "./StackBar";
 
 // the 3D map and its library are fetched only when that page is opened
 const Map3D = lazy(() => import("./Map3D"));
+const ChronicleDialog = lazy(() => import("./Chronicle").then((m) => ({ default: m.ChronicleDialog })));
+const Stories133Dialog = lazy(() => import("./Stories133").then((m) => ({ default: m.Stories133Dialog })));
 
 const PAGES = ["map", "3d", "find", "list", "quiz", "notes"] as const;
 type Page = (typeof PAGES)[number];
@@ -77,6 +80,8 @@ export default function App() {
   const [contrib, setContrib] = useState(false);
   const [toursOpen, setToursOpen] = useState(false);
   const [activeTour, setActiveTour] = useState<{ tourId: string; stopIndex: number } | null>(null);
+  const [chronicleTab, setChronicleTab] = useState<ChronicleTab | null>(null);
+  const [storiesOpen, setStoriesOpen] = useState<{ tab: "stories" | "landmarks"; landmarkId?: string } | null>(null);
 
   // the page is built in Korean; the language of the address is taken over before the first picture (see layout.tsx)
   useLayoutEffect(() => { const asked = new URLSearchParams(window.location.search).get("lang"); if (asked === "ja" || asked === "en") setLang(asked); setShownLang(true); }, []);
@@ -154,6 +159,8 @@ export default function App() {
     setContrib(false);
     setToursOpen(false);
     setActiveTour(null);
+    setChronicleTab(null);
+    setStoriesOpen(null);
     setAreaOn(false);
     setArea(null);
     setDrawing(false);
@@ -233,10 +240,11 @@ export default function App() {
                 : <div className="panel"><p className="fact">{t("who.none")}</p><button className="back" onClick={() => go({ who: "" })}>{t("who.close")}</button></div>
               : <div className="panel"><p className="fact">{t("state.rows")}</p></div>)
             : dong
-              ? <DongPanel key={dong.eid} dong={dong} index={view.lots[dong.eid]} lot={lot} onLot={(lot) => go({ lot })} old={view.old_map} loose={view.map.loose.find((l) => l.eid === dong.eid) ?? null} missing={view.missing.find((m) => m.eid === dong.eid) ?? null} onClose={() => go({ dong: null })} rows={rows?.filter((r) => view.dongs[r.dongAt].eid === dong.eid) ?? null} onOpen={setLedger} onName={byName} onBack={who ? () => go({ dong: null }) : undefined} />
+              ? <DongPanel key={dong.eid} dong={dong} index={view.lots[dong.eid]} lot={lot} onLot={(lot) => go({ lot })} old={view.old_map} loose={view.map.loose.find((l) => l.eid === dong.eid) ?? null} missing={view.missing.find((m) => m.eid === dong.eid) ?? null} onClose={() => go({ dong: null })} rows={rows?.filter((r) => view.dongs[r.dongAt].eid === dong.eid) ?? null} onOpen={setLedger} onName={byName} onBack={who ? () => go({ dong: null }) : undefined} onLandmark={(landmarkId) => setStoriesOpen({ tab: "landmarks", landmarkId })} />
               : draw ? <AreaPanel view={view} file={file} draw={draw} onClose={toggleArea} />
               : <Overview sum={sum} dropBig={dropBig} onContrib={() => setContrib(true)} onTours={() => setToursOpen(true)} />}
           </aside>
+          <ChronicleStrip onOpen={(tab) => setChronicleTab(tab)} onStories={(tab) => setStoriesOpen({ tab })} />
         </main>
       )}
       {view && page === "3d" && <Suspense fallback={<p className="state">{t("m3.loading")}</p>}><Map3D view={view} onDong={(eid) => go({ page: "map", dong: eid, who: "" })} /></Suspense>}
@@ -260,6 +268,25 @@ export default function App() {
             go({ page: "map", dong: stop.eid, lot: stop.jibun, who: "" });
           }}
         />
+      )}
+      {chronicleTab && (
+        <Suspense fallback={null}>
+          <ChronicleDialog
+            initialTab={chronicleTab}
+            onClose={() => setChronicleTab(null)}
+            onDong={(eid) => go({ page: "map", dong: eid, who: "" })}
+          />
+        </Suspense>
+      )}
+      {storiesOpen && (
+        <Suspense fallback={null}>
+          <Stories133Dialog
+            initialTab={storiesOpen.tab}
+            initialLandmarkId={storiesOpen.landmarkId}
+            onClose={() => setStoriesOpen(null)}
+            onJump={(eid, jibun) => go({ page: "map", dong: eid, lot: jibun ?? null, who: "" })}
+          />
+        </Suspense>
       )}
     </div>
     </MotionConfig></LazyMotion>
