@@ -13,7 +13,7 @@ const MAX_BODY_BYTES = 64 * 1024;
 
 export const API_META = {
   project: "Open Gyeongseong Map (오픈경성맵 · オープン京城マップ)",
-  version: "1.2.1",
+  version: "1.3.0",
   edition: "1.3.7",
   site: "https://gyeongseong.seohosung.com",
   repository: "https://github.com/hosungseo/open-gyeongseong-map",

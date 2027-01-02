@@ -19,7 +19,7 @@ import { ohmAt, ohmPath, useOhm } from "@/lib/ohm";
 import meta from "@/lib/ohmMeta.json";
 import { OhmCard, OhmNames, OhmShapes } from "./Ohm";
 import Num from "./Num";
-import { useFutureHeritage, useHgis } from "@/lib/v12";
+import { useFutureHeritage, useHgis, useOverlayManifest } from "@/lib/v12";
 import { HeritageCard, HeritageLayer, HgisCard, HgisLayer } from "./V12Overlays";
 
 type Box = [number, number, number, number]; // x, y, width, height in metres
@@ -62,6 +62,9 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
   const fhPicked = fhOn ? fhData?.items.find((i) => i[0] === fhId) ?? null : null;
   const [hgOn, setHgOn] = useState(false), [hgId, setHgId] = useState<string | null>(null), { data: hgData, error: hgFailed } = useHgis(hgOn);
   const hgPicked = hgOn ? hgData?.symbols.find((i) => i[0] === hgId) ?? null : null;
+  const [ovId, setOvId] = useState<string>(""), [ovOpacity, setOvOpacity] = useState<number>(65);
+  const { data: ovData, error: ovFailed } = useOverlayManifest(ovId !== "");
+  const ovPicked = ovId ? ovData?.overlays.find((o) => o.id === ovId) ?? null : null;
   const [focus, setFocus] = useState<string | null>(null);
   const byId = useMemo(() => Object.fromEntries(view.dongs.map((d) => [d.eid, d])), [view]);
   const info = useMemo(() => Object.fromEntries(view.dongs.map((d) => [d.eid, lead(d)])), [view]);
@@ -341,6 +344,22 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
             <label><input type="checkbox" checked={ohmOn} onChange={(e) => { setOhmOn(e.target.checked); setOhmId(null); }} /> {t("ohm.toggle")}</label>
             <label><input type="checkbox" checked={fhOn} onChange={(e) => { setFhOn(e.target.checked); setFhId(null); if (e.target.checked) setHgId(null); }} /> {t("fh.toggle")}</label>
             <label><input type="checkbox" checked={hgOn} onChange={(e) => { setHgOn(e.target.checked); setHgId(null); if (e.target.checked) setFhId(null); }} /> {t("hg.toggle")}</label>
+            <span className="ovCtrl">
+              <label htmlFor="archive-ov-select">{t("ov.label")}</label>
+              <select id="archive-ov-select" className="ovSelect" value={ovId} onChange={(e) => setOvId(e.target.value)} aria-label={t("ov.label")}>
+                <option value="">{t("ov.off")}</option>
+                <option value="seoul-archive-1936">{t("ov.1936")}</option>
+                <option value="seoul-archive-1940">{t("ov.1940")}</option>
+                <option value="seoul-archive-1946">{t("ov.1946")}</option>
+              </select>
+              {ovId && (
+                <label className="ovRangeWrap">
+                  <span>{t("ov.opacity")}</span>
+                  <input type="range" className="ovRange" min={0} max={100} value={ovOpacity} onChange={(e) => setOvOpacity(Number(e.target.value))} aria-label={t("ov.opacity")} />
+                  <span className="ovPct">{ovOpacity}%</span>
+                </label>
+              )}
+            </span>
           </div>
         )}
         <div className="guessBar">
@@ -431,6 +450,20 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
           {(old || fac) && view.old_map && (
             <g pointerEvents="none">
               <path d={`M-1e5 ${view.old_map.sure_to}H1e5`} className="sureLine" />
+            </g>
+          )}
+          {ovPicked && (
+            <g pointerEvents="none" className="archiveOvLayer">
+              <image
+                href={`/data/overlays/${ovPicked.webp}`}
+                x={ovPicked.box[0]}
+                y={ovPicked.box[1]}
+                width={ovPicked.box[2] - ovPicked.box[0]}
+                height={ovPicked.box[3] - ovPicked.box[1]}
+                preserveAspectRatio="none"
+                opacity={ovOpacity / 100}
+                className="archiveOvImg"
+              />
             </g>
           )}
           <g pointerEvents="none">
@@ -554,6 +587,7 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
       {ohmOn && <p className="oldNote ohmNote">{ohmFailed ? T("ohm.failed") : T("ohm.note", { n: n(meta.total) })}</p>}
       {fhOn && <p className="oldNote">{fhFailed ? T("v12.error") : T("fh.note", { n: n(fhData?.count ?? 184) })}</p>}
       {hgOn && <p className="oldNote">{hgFailed ? T("v12.error") : T("hg.note", { s: n(hgData?.counts.symbols ?? 169), r: n(hgData?.counts.rail_stations ?? 4) })}</p>}
+      {ovId && <p className="oldNote">{ovFailed ? T("v12.error") : ovPicked ? T("ov.note", { year: ovPicked.period, art: ovPicked.artifactId, rms: String(ovPicked.rmsMeters), loocv: String(ovPicked.loocvRmsMeters), gcp: String(ovPicked.gcpCount) }) : t("v12.loading")}</p>}
       {gaps.length > 0 && <p className="gapNote">{t("gap", { list: gaps.map((g) => t("gap.item", { dong: L.dong(byId[picked!].dong), no: book(g.jibun), n: n(g.area!) })).join(comma) })}</p>}
       <div className="mapNote">
         <button aria-expanded={unfolded.note} onClick={() => fold("note")}>{unfolded.note ? "▾" : "▸"} {t("map.note.more", { pct: pct((100 * count("n")) / view.total.parcels), vpct: pct((100 * count("n")) / (view.total.parcels - (view.total.gyeolbeon ?? 0))) })}</button>

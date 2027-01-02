@@ -9,7 +9,7 @@
     "code_license": "MIT",
     "data_license_doc": "DATA-LICENSE.md",
     "disclaimer": "Personal experimental tool; not an official government service. Historical 1912 records read by AI prior to full human verification; unrelated to present-day owners.",
-    "version": "1.2.1"
+    "version": "1.3.0"
   },
   "crs": {
     "storage": {
@@ -70,7 +70,7 @@
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
       "license_url": "https://www.archives.go.kr/next/neworgan/copyrightProtection.do",
-      "sha256": "92020a62342f292f34f587b5b79cfc266258fa3e96b52e0857bc9253cd7cd6d1",
+      "sha256": "651e2865689b4bb8cf3acbd510b2f1c2fcb51623846ef5caecb7f51a238412de",
       "generator_script": "web-dong/scripts/build-view.mjs + scripts/publish/compact.py",
       "limitations": [
         "Values were read by AI from ledger/sheet scans and have not been fully verified by a human.",
@@ -114,14 +114,14 @@
       "crs": "display_plane (derived from EPSG:4326)",
       "count": {
         "dongs": 186,
-        "confirmed": 28669,
-        "estimated": 2373,
-        "placed": 621,
-        "list_only": 1793,
+        "confirmed": 29084,
+        "estimated": 1958,
+        "placed": 619,
+        "list_only": 1795,
         "blank_cells": 471,
         "gyeolbeon_pure": 64,
         "valid_denominator": 33392,
-        "area_confirmed_pyeong": 5995493.5,
+        "area_confirmed_pyeong": 6171937.5,
         "area_total_pyeong": 6624347.5
       },
       "source_name": "1:600 Cadastral Sheets of Gyeongseong (지적원도)",
@@ -150,7 +150,7 @@
       "source_holder": "National Archives of Korea (국가기록원)",
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
-      "sha256": "4c21556b28880015f157ee419e6b5b73cf11a69c20ce156d6538f450ba0a4ad8",
+      "sha256": "350cf5cfd411c5c17c0b2ce5d41999761053cfe567b0d9fcfa3db53bc672e1af",
       "generator_script": "web-dong/scripts/places.mjs",
       "limitations": [
         "Coordinates reflect lot label points (poles of inaccessibility), not street entrances."
@@ -332,7 +332,7 @@
       "source_holder": "National Archives of Korea / OpenStreetMap contributors",
       "source_url": "https://www.archives.go.kr",
       "license": "KOGL Type 1 / ODbL 1.0",
-      "sha256": "d7d257eb3739295172d899e55d42f209f60581cd97343d86b095ae231ee9776d",
+      "sha256": "c98f6bcaf12165db438c3cfdd0a1f2a4e12f5f7c6f6b572dc6d735b3f8d9c2f2",
       "generator_script": "web-dong/scripts/quiz.mjs",
       "limitations": [
         "Modern neighbourhood matching uses OSM point labels, not authoritative administrative polygons."
@@ -485,6 +485,35 @@
       "limitations": [
         "Rail network covers Gyeongbu and Gyeongin lines active in 1935 within the Gyeongseong viewport (4 stations: Yeongdeungpo, Noryangjin, Yongsan, Gyeongseong).",
         "No personal names or researcher/developer columns are included."
+      ]
+    },
+    {
+      "id": "v130_archive_overlays",
+      "path": "web-dong/public/data/overlays/*",
+      "format": "Lazy-loaded WebP overlays (VP8X alpha, EXIF/XMP stripped) + overlay_manifest.json",
+      "years": [
+        1936,
+        1940,
+        1946
+      ],
+      "crs": "EPSG:4326 (affine transform projected to display_plane in overlay_manifest.json)",
+      "count": {
+        "overlays": 3,
+        "total_kb": 2023.7
+      },
+      "files_sha256": {
+        "overlay_manifest.json": "8487e9071f10a3de432046a978cf23cc06d8790818164b05e9ed03ca4ff1999c",
+        "overlay-1936.webp": "34e4fd3dfab1c74147b59e6d2df8cc8da341156993f6cfe3a8bf173d7649aa43",
+        "overlay-1940.webp": "a9cf8bc84348722603e6c08bc567c0d0934079ea7ef991debcd767f9781f437d",
+        "overlay-1946.webp": "62f3c4cea7de2658afc29b593df35ca651d27a859bcc2bbe6a524cc4564808e0"
+      },
+      "source_name": "Seoul History Archive historical maps (1936 경성시가지계획평면도 서3156, 1940 지번입대경성정밀도 서13211, 1946 지번구획입경성정도 서11450)",
+      "source_holder": "Seoul Museum of History / Seoul History Archive (서울역사박물관 · 서울역사아카이브)",
+      "license": "KOGL Type 1 (공공누리 제1유형 · 출처표시)",
+      "generator_script": "scripts/v130/apply_v130.py",
+      "limitations": [
+        "Loaded strictly on demand when selected by the user; zero bytes fetched on initial page load.",
+        "Affine WGS84 georeferencing residuals: 1936 RMS 89.8 m (LOOCV 118.9 m, 14 GCPs), 1940 RMS 23.5 m (LOOCV 30.8 m, 12 GCPs), 1946 RMS 27.9 m (LOOCV 35.1 m, 14 GCPs)."
       ]
     }
   ],

@@ -75,7 +75,7 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .tip { position: absolute; pointer-events: none; width: max-content; max-width: 240px; padding: 7px 10px; font-size: 13px; background: #17191c; color: #fff; border-radius: 6px; }
 .layers { display: flex; gap: 16px; margin-top: 5px; font-size: 13px; }
 .layers label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-.layers input { width: 15px; height: 15px; accent-color: var(--act); }
+.layers input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--act); }
 .faded .dong { fill-opacity: 0.45; }
 .oldMap { mix-blend-mode: multiply; filter: brightness(1.12) contrast(1.15); }
 .oldMap.dim { opacity: 0.3; }
@@ -845,3 +845,10 @@ dialog.v12Box { width: min(860px, calc(100vw - 24px)); max-width: 860px; max-hei
 .v12PinCard.fhCard { border-color: #d97706; }
 .v12PinCard.hgCard { border-color: #0f766e; }
 .v12PinActs { margin: 8px 0 4px; }
+
+/* v1.3.0 lazy-loaded Seoul History Archive KOGL Type 1 overlay controls */
+.ovCtrl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12.5px; }
+.ovSelect { padding: 2px 6px; font-size: 12.5px; color: var(--ink); background: var(--card); border: 1px solid #b9bec6; border-radius: 6px; max-width: 170px; }
+.ovRangeWrap { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+.layers .ovRange { width: 96px; height: 18px; accent-color: #0b5d42; cursor: pointer; flex: 0 0 96px; }
+.ovPct { min-width: 34px; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }

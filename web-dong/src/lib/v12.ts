@@ -315,3 +315,55 @@ export function useHgis(enabled: boolean): { data: HgisData | null; error: boole
   }, [enabled]);
   return { data, error };
 }
+
+// v1.3.0 lazy-loaded Seoul History Archive KOGL Type 1 map overlays (1936, 1940, 1946)
+export type ArchiveOverlay = {
+  id: string;
+  period: string;
+  webp: string;
+  artifactId: string;
+  fileId: string;
+  title: string;
+  scale: string;
+  widthPx: number;
+  heightPx: number;
+  sizeKB: number;
+  box: [number, number, number, number];
+  bounds: [number, number, number, number];
+  gcpCount: number;
+  rmsMeters: number;
+  loocvRmsMeters: number;
+  koglType: string;
+  attribution: string;
+  sha256: string;
+};
+
+export type OverlayManifest = {
+  schema: string;
+  crs: string;
+  model: string;
+  overlays: ArchiveOverlay[];
+};
+
+let ovCache: Promise<OverlayManifest> | null = null;
+export function loadOverlayManifest(): Promise<OverlayManifest> {
+  if (!ovCache) {
+    ovCache = fetch("/data/overlays/overlay_manifest.json").then((r) =>
+      r.ok ? (r.json() as Promise<OverlayManifest>) : Promise.reject(new Error(`overlay_manifest: ${r.status}`)),
+    );
+    ovCache.catch(() => { ovCache = null; });
+  }
+  return ovCache;
+}
+
+export function useOverlayManifest(enabled: boolean): { data: OverlayManifest | null; error: boolean } {
+  const [data, setData] = useState<OverlayManifest | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    loadOverlayManifest().then((d) => { if (alive) setData(d); }).catch(() => { if (alive) setError(true); });
+    return () => { alive = false; };
+  }, [enabled]);
+  return { data, error };
+}
