@@ -73,15 +73,17 @@ export default function DongMap({ side, who, view, rows, sum, picked, lot, mode,
   const lk = travel ?? k; // names are chosen for this scale, so none crowd or flicker on the way
 
   const draw = (v: Look, at: DOMRect, dx = 0) => {
-    const el = svg.current!, w = v.right - at.left - 2, h = v.bottom - v.top - 2; // 2: the frame's border
+    const el = svg.current, fr = frame.current;
+    if (!el || !fr) { clock.current?.stop(); return; }
+    const w = v.right - at.left - 2, h = v.bottom - v.top - 2; // 2: the frame's border
     shown.current = v;
-    frame.current!.style.inset = `${v.top - at.top}px ${at.right - v.right}px ${at.bottom - v.bottom}px 0`;
+    fr.style.inset = `${v.top - at.top}px ${at.right - v.right}px ${at.bottom - v.bottom}px 0`;
     el.setAttribute("viewBox", `${v.cx - w / 2 / v.k} ${v.cy - h / 2 / v.k} ${w / v.k} ${h / v.k}`);
-    el.querySelector("#px")!.setAttribute("font-size", String(1 / v.k));
-    el.querySelector("#hatch")!.setAttribute("patternTransform", `scale(${1 / v.k})`);
+    el.querySelector("#px")?.setAttribute("font-size", String(1 / v.k));
+    el.querySelector("#hatch")?.setAttribute("patternTransform", `scale(${1 / v.k})`);
     for (const p of el.querySelectorAll(".guessTile")) p.setAttribute("patternTransform", `rotate(45) scale(${guessStep(v.k) / 10 / v.k})`);
-    el.querySelector("#ohmHatch")!.setAttribute("patternTransform", `rotate(-45) scale(${1 / v.k})`);
-    el.querySelector("#dotted")!.setAttribute("patternTransform", `scale(${1 / v.k})`);
+    el.querySelector("#ohmHatch")?.setAttribute("patternTransform", `rotate(-45) scale(${1 / v.k})`);
+    el.querySelector("#dotted")?.setAttribute("patternTransform", `scale(${1 / v.k})`);
     el.querySelector("#sureText")?.setAttribute("x", String(v.cx - w / 2 / v.k + 10 / v.k));
     if (side.current) side.current.style.transform = dx ? `translateX(${dx}px)` : "";
   };
