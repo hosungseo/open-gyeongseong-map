@@ -41,9 +41,25 @@
 - 두 AI 블라인드 2차 교차 판독(49건: 완전 일치 이름 12건〔釒 변 4건 포함〕, 欠 결번 34건, 말소 1건, 강조 줄 교정 2건)과 독자 제보 검증 2건([`errata.csv`](errata.csv): `洪興乭`, `朴羲敬`)을 합쳐 총 **51건**을 반영해, 미판독 이름은 **148행 → 99행(0.30%)**으로 줄었습니다.
 - 개발기: [DEVLOG_EN.md](docs/DEVLOG_EN.md) · [DEVLOG_JA.md](docs/DEVLOG_JA.md).
 
-## 자료 쓰기
+## 자료 쓰기 (REST API · MCP · 모듈)
 
-`web-dong/src/lib/lookup.mjs`에 위경도를 넣으면 그 자리의 1912년 필지를 돌려줍니다. 사용 예는 [영어 README](README.md#use-the-data)에 있습니다.
+API 키 없이 바로 호출할 수 있는 읽기 전용 엔드포인트입니다(CORS 허용, 모든 응답에 출처 및 AI 판독·사람 확인 전 안내 메타 포함):
+
+```sh
+# 좌표 조회 (반경 0~500m, WGS84 측지)
+curl "https://gyeongseong.seohosung.com/api/lookup?lat=37.5796&lng=126.9849&radius=100"
+
+# 동·지번·소유자명 검색 (limit 1~50)
+curl "https://gyeongseong.seohosung.com/api/search?q=%EB%8F%99%EC%96%91%EC%B2%99%EC%8B%9D&limit=20"
+
+# 동별 요약·소유 비율·1913 시가·1927 시설·기여자 정정 이력
+curl "https://gyeongseong.seohosung.com/api/dong?id=0014115998"
+```
+
+**원격 MCP (Streamable HTTP JSON-RPC 2.0):** `https://gyeongseong.seohosung.com/api/mcp`
+도구: `lookup_by_latlng`, `search_lots`, `get_dong_summary`, `list_contributors`.
+
+`web-dong/src/lib/lookup.mjs`에 위경도를 넣어 클라이언트에서 직접 조회할 수도 있습니다. 사용 예는 [영어 README](README.md#use-the-data-rest-api-mcp--es-module)에 있습니다.
 
 ```sh
 cd web-dong && pnpm install && pnpm dev   # http://127.0.0.1:4994

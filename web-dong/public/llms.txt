@@ -38,6 +38,15 @@
 - 1913 prices, 1927 facilities, 1914 city map, and 1913–1938 source notes: National Diet Library of Japan Digital Collections (https://dl.ndl.go.jp/) — **Public Domain / Public Domain Mark 1.0** (no original page scans included).
 - Fonts: Pretendard GOV & Noto Sans CJK JP — **SIL Open Font License 1.1**.
 
+## Public Read-Only REST API & Remote MCP
+
+All endpoints support CORS, return JSON with provenance metadata (`meta`, AI-cross-checked readings prior to full human verification), and require no API key.
+
+- `GET https://gyeongseong.seohosung.com/api/lookup?lat=37.5796&lng=126.9849&radius=100` — 1912 neighbourhood, parcel, nearby lots (WGS84 geodesic radius `0..500` m, max 200 lots), 1913 land price, and 1927 facilities.
+- `GET https://gyeongseong.seohosung.com/api/search?q=동양척식&limit=20` — Search 33,456 lots by neighbourhood (KO/Hanja), lot number, or owner name (`limit` `1..50`).
+- `GET https://gyeongseong.seohosung.com/api/dong?id=0014115998` — Neighbourhood summary, ownership groups, land categories, 1913 price, 1927 facilities, and accepted contributor errata (`name` also accepted).
+- `POST https://gyeongseong.seohosung.com/api/mcp` — Streamable HTTP JSON-RPC 2.0 MCP endpoint (`initialize`, `tools/list`, `tools/call`) exposing `lookup_by_latlng`, `search_lots`, `get_dong_summary`, and `list_contributors`.
+
 ## Optional Lookup API (Client-Side ES Module)
 
 `web-dong/src/lib/lookup.mjs` provides pure JS spatial queries (`lookupByLatLng`, `statsIn`, `lotsIn`, `distanceMetres`, `areaMetres2`, `areaPyeong`) over the published JSON files (`view.json`, `parcels.json`, `lots/*.json`) using WGS84 geodesic distances and areas.

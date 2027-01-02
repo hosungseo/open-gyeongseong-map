@@ -51,6 +51,24 @@
 - [1913年の時価を3Dで](https://gyeongseong.seohosung.com/?lang=ja#page=3d&m=price&v=jongno)
 - [地図あてクイズ](https://gyeongseong.seohosung.com/?lang=ja#page=quiz)
 
+## 公開API・リモートMCP
+
+APIキー不要の読み取り専用エンドポイントです（CORS許可、全レスポンスに出典およびAI読取・人による確認前の注記を付与）。
+
+```sh
+# 座標検索（半径0〜500m、WGS84測地計算）
+curl "https://gyeongseong.seohosung.com/api/lookup?lat=37.5796&lng=126.9849&radius=100"
+
+# 洞・町／地番／所有者名の検索（limit 1〜50）
+curl "https://gyeongseong.seohosung.com/api/search?q=%EB%8F%99%EC%96%91%EC%B2%99%EC%8B%9D&limit=20"
+
+# 洞・町の要約・所有割合・1913年時価・1927年施設・訂正履歴
+curl "https://gyeongseong.seohosung.com/api/dong?id=0014115998"
+```
+
+**リモートMCP（Streamable HTTP JSON-RPC 2.0）:** `https://gyeongseong.seohosung.com/api/mcp`
+ツール：`lookup_by_latlng`、`search_lots`、`get_dong_summary`、`list_contributors`。
+
 ## 貢献者
 
 原本画像を確認して訂正を報告してくださった皆さまに感謝いたします。1文字だけの小さな訂正でも、[`errata.csv`](errata.csv)に反映されると**公開サイトの該当する土地のカードと「貢献者・訂正履歴」の一覧に自動で掲載されます**（外部アバター画像を使わず通常のリンクで表示）。

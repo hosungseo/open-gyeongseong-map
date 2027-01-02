@@ -50,9 +50,25 @@ Gyeongseong was the name of Seoul under Japanese rule. This map puts the 1912 La
 - Owner groups (Korean or Japanese individuals) are estimates from names and addresses.
 - Read the engineering write-up: [DEVLOG_EN.md](docs/DEVLOG_EN.md) · [DEVLOG_JA.md](docs/DEVLOG_JA.md).
 
-## Use the data
+## Use the data (REST API, MCP & ES module)
 
-`web-dong/src/lib/lookup.mjs` is a plain ES module with no UI dependencies. Give it a latitude and longitude:
+Public read-only endpoints on `https://gyeongseong.seohosung.com` (CORS enabled, no API key; every response includes provenance metadata and AI-reading disclaimer):
+
+```sh
+# Coordinate lookup (radius 0–500 m, WGS84 geodesic)
+curl "https://gyeongseong.seohosung.com/api/lookup?lat=37.5796&lng=126.9849&radius=100"
+
+# Search lots by owner, dong, or lot number (limit 1–50)
+curl "https://gyeongseong.seohosung.com/api/search?q=%EB%8F%99%EC%96%91%EC%B2%99%EC%8B%9D&limit=20"
+
+# Neighbourhood summary + 1913 price + 1927 facilities + errata
+curl "https://gyeongseong.seohosung.com/api/dong?id=0014115998"
+```
+
+**Remote MCP (Streamable HTTP JSON-RPC 2.0):** `https://gyeongseong.seohosung.com/api/mcp`
+Tools: `lookup_by_latlng`, `search_lots`, `get_dong_summary`, `list_contributors`.
+
+`web-dong/src/lib/lookup.mjs` is also a plain ES module with no UI dependencies:
 
 ```js
 import { createLookup } from "./web-dong/src/lib/lookup.mjs";
