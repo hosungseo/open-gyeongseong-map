@@ -13,7 +13,7 @@ const MAX_BODY_BYTES = 64 * 1024;
 
 export const API_META = {
   project: "Open Gyeongseong Map (오픈경성맵 · オープン京城マップ)",
-  version: "1.3.0",
+  version: "1.4.0",
   edition: "1.3.7",
   site: "https://gyeongseong.seohosung.com",
   repository: "https://github.com/hosungseo/open-gyeongseong-map",
@@ -27,6 +27,7 @@ export const API_META = {
     ledger_1912: "National Archives of Korea (국가기록원), 1912 Land Survey Ledger & 1:600 Cadastral Sheets (KOGL Type 1)",
     price_1913: "Shinsen Keijo Annai (1913), National Diet Library of Japan Digital Collections (Public Domain)",
     facilities_1927: "Keijo Urban Planning Survey (1927), National Diet Library of Japan Digital Collections (Public Domain)",
+    seoul_2026: "Seoul Open Data Plaza & MOLIT (2026-01-01 official land prices, building registry main buildings, 2025-2026 trades, parks & culture venues; anonymous aggregates only)",
   },
   disclaimer:
     "AI-cross-checked readings from historical scans prior to full human verification. Records reflect 1912 (and 1913/1927 companion data) only and are unrelated to present-day owners.",

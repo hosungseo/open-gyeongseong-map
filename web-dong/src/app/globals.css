@@ -852,3 +852,103 @@ dialog.v12Box { width: min(860px, calc(100vw - 24px)); max-width: 860px; max-hei
 .ovRangeWrap { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
 .layers .ovRange { width: 96px; height: 18px; accent-color: #0b5d42; cursor: pointer; flex: 0 0 96px; }
 .ovPct { min-width: 34px; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+
+/* v1.4.0 1-line era switcher & lazy-loaded 1927 / 1936 / 1950 Suburbs views */
+.eraBar { flex: none; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; width: 100%; padding: 6px 20px; background: var(--card); border-bottom: 1px solid var(--line); overflow-x: auto; position: relative; z-index: 5; }
+.eraBar button { flex: none; padding: 4px 13px; font-size: 13px; font-weight: 600; background: #f4f6f8; border: 1px solid #c6cbd2; border-radius: 999px; white-space: nowrap; }
+.eraBar button[aria-selected="true"] { background: #17191c; color: #fff; border-color: #17191c; }
+.eraPane { flex: 1; min-height: 0; overflow-y: auto; width: 100%; max-width: 1440px; margin: 0 auto; padding: 12px 20px 28px; display: grid; gap: 10px; align-content: start; }
+.eraHead { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 14px; }
+.eraHead h2 { font-size: 19px; margin: 0 0 2px; }
+.eraHead p { margin: 0; font-size: 13px; }
+.eraControls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; }
+.eraChk { display: inline-flex; align-items: center; gap: 4px; }
+.eraSlider { width: 96px; flex: 0 0 96px; accent-color: #0b5d42; }
+.eraKpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.eraKpi { background: var(--card); border: 1px solid #d5d9df; border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; }
+.eraKpi small { font-size: 11.5px; color: var(--muted); }
+.eraKpi b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.eraKpi span { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.eraGrid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 12px; align-items: start; }
+.eraMapCard { background: var(--card); border: 1px solid #c6cbd2; border-radius: 10px; padding: 8px; display: grid; gap: 8px; }
+.eraSvg { width: 100%; height: auto; max-height: 540px; background: #fafbfc; border-radius: 6px; }
+.eraSide { display: grid; gap: 10px; }
+.eraCard { background: var(--card); border: 1px solid #d5d9df; border-radius: 10px; padding: 11px 13px; display: grid; gap: 6px; font-size: 13px; }
+.eraCard h3 { font-size: 14.5px; margin: 0; }
+.eraCard.eraMissing { background: repeating-linear-gradient(-45deg, #f8f9fa, #f8f9fa 6px, #eef0f3 6px, #eef0f3 12px); }
+.eraDl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; margin: 0; }
+.eraDl div { display: grid; }
+.eraDl dt { font-size: 11px; color: var(--muted); }
+.eraDl dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.eraChips { display: flex; flex-wrap: wrap; gap: 5px; }
+.eraChips button { padding: 3px 9px; font-size: 12px; background: #f4f6f8; border: 1px solid #c6cbd2; border-radius: 999px; }
+.eraChips button.on { background: #0b5d42; color: #fff; border-color: #0b5d42; }
+.eraLinkBtn { color: #0b5d42; font-weight: 600; }
+.eraList { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; max-height: 200px; overflow-y: auto; font-size: 12px; }
+.eraList li.eraHi { background: #fef3c7; padding: 2px 5px; border-radius: 4px; }
+.eraLegend { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 11.5px; color: var(--muted); }
+.eraLegend span { display: inline-flex; align-items: center; gap: 4px; }
+.eraLegend i { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+.eraMiniBars { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 2px; align-items: end; height: 60px; padding: 4px 0; }
+.eraMiniBar i { display: block; width: 100%; border-radius: 2px 2px 0 0; }
+.eraSafeBanner { background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+.eraRiGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.eraRiHead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.eraStackRow { display: grid; gap: 2px; }
+.eraStackRow small { font-size: 11px; color: var(--muted); }
+.eraNote, .eraFoot { font-size: 12px; margin: 0; line-height: 1.45; }
+.eraWaveCard { gap: 10px; }
+.eraWavesGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.eraWaveBox { background: #f8f9fa; border: 1px solid #d5d9df; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+/* v1.4.0 2026 modern overlay & 113-year comparison */
+.eraSafe26 { background: #f1f5f9; color: #1e293b; border-color: #94a3b8; font-weight: 500; }
+.eraPane .seg { margin-bottom: 0; }
+.eraPane .seg button[aria-pressed="true"] { background: var(--act); color: #fff; border-color: var(--act); }
+.eraSeg { flex-wrap: wrap; }
+.era26Legend { align-items: center; }
+.eraWrapHead { flex-wrap: wrap; }
+.eraCliffList { display: grid; gap: 6px; }
+.eraCliffItem { display: grid; gap: 4px; text-align: left; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 9px; font-size: 12px; width: 100%; }
+.eraCliffItem.on { border-color: #111827; box-shadow: inset 0 0 0 1px #111827; background: #ffffff; }
+.eraCliffItem.steep { background: #fff1f2; border-color: #fecdd3; }
+.eraCliffHead { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.eraCliffBars { display: grid; gap: 3px; }
+.eraCliffBars > div { display: grid; grid-template-columns: 32px minmax(0, 1fr) 48px; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.eraCliffBars small { font-size: 10.5px; color: var(--muted); }
+.eraCliffBars span { font-size: 11px; text-align: right; font-weight: 600; }
+.eraBarTrack { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.eraBarTrack i { display: block; height: 100%; border-radius: 999px; }
+.eraCliffMeta { font-size: 11px; }
+.eraShiftList li { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: 4px; }
+.eraShiftList li:hover { background: #f1f5f9; }
+.eraShiftBadge { flex: none; min-width: 40px; text-align: center; padding: 1px 5px; border-radius: 4px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.eraShiftBadge.up { background: #ccfbf1; color: #115e59; }
+.eraShiftBadge.down { background: #ffe4e6; color: #9f1239; }
+.eraBottomGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.eraOlsList { display: grid; gap: 5px; }
+.eraOlsRow { display: grid; grid-template-columns: minmax(90px, 130px) minmax(80px, 1fr) minmax(110px, 145px); align-items: center; gap: 8px; font-size: 12px; }
+.eraOlsLbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eraOlsBar { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; height: 10px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+.eraOlsHalf { display: flex; align-items: stretch; }
+.eraOlsHalf.neg { justify-content: flex-end; }
+.eraOlsHalf.pos { justify-content: flex-start; }
+.eraOlsHalf i { display: block; height: 100%; }
+.eraOlsVal { font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eraOlsVal.sig { font-weight: 700; color: #111827; }
+.eraTableWrap { width: 100%; overflow-x: auto; }
+.eraTable { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.eraTable th, .eraTable td { padding: 5px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; white-space: nowrap; }
+.eraTable th { font-size: 11px; color: var(--muted); font-weight: 600; }
+.eraParksGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; max-height: 280px; overflow-y: auto; }
+.eraParkChip { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 8px; display: grid; font-size: 12px; }
+.eraParkChip span { font-size: 11px; }
+@media (max-width: 900px) {
+  .eraBar, .eraPane { padding-left: 12px; padding-right: 12px; }
+  .eraBar { gap: 4px; }
+  .eraBar button { padding: 4px 9px; font-size: 12px; }
+  .eraKpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eraGrid, .eraRiGrid, .eraWavesGrid, .eraBottomGrid { grid-template-columns: 1fr; }
+  .eraOlsRow { grid-template-columns: minmax(76px, 100px) minmax(60px, 1fr) minmax(90px, 120px); gap: 5px; }
+  .eraOlsVal { font-size: 10.5px; }
+  .eraParksGrid { grid-template-columns: 1fr; }
+}

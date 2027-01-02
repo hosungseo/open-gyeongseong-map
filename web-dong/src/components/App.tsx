@@ -32,11 +32,13 @@ import { ContributorsDialog } from "./Contributors";
 import { findTour, TourBar, ToursDialog } from "./Tours";
 import { ChronicleStrip, type ChronicleTab } from "./Chronicle";
 import { StackBar } from "./StackBar";
+import { ERAS, type EraId } from "@/lib/v14";
 
 // the 3D map and its library are fetched only when that page is opened
 const Map3D = lazy(() => import("./Map3D"));
 const ChronicleDialog = lazy(() => import("./Chronicle").then((m) => ({ default: m.ChronicleDialog })));
 const Stories133Dialog = lazy(() => import("./Stories133").then((m) => ({ default: m.Stories133Dialog })));
+const EraView = lazy(() => import("./EraView"));
 
 const PAGES = ["map", "3d", "find", "list", "quiz", "notes"] as const;
 type Page = (typeof PAGES)[number];
@@ -82,9 +84,23 @@ export default function App() {
   const [activeTour, setActiveTour] = useState<{ tourId: string; stopIndex: number } | null>(null);
   const [chronicleTab, setChronicleTab] = useState<ChronicleTab | null>(null);
   const [storiesOpen, setStoriesOpen] = useState<{ tab: "stories" | "landmarks"; landmarkId?: string } | null>(null);
+  const [era, setEra] = useState<EraId>("1912");
 
   // the page is built in Korean; the language of the address is taken over before the first picture (see layout.tsx)
-  useLayoutEffect(() => { const asked = new URLSearchParams(window.location.search).get("lang"); if (asked === "ja" || asked === "en") setLang(asked); setShownLang(true); }, []);
+  useLayoutEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const asked = sp.get("lang");
+    if (asked === "ja" || asked === "en") setLang(asked);
+    const askedEra = sp.get("era") as EraId | null;
+    if (askedEra && ERAS.includes(askedEra)) setEra(askedEra);
+    setShownLang(true);
+  }, []);
+  const pickEra = useCallback((next: EraId) => {
+    setEra(next);
+    const u = new URL(window.location.href);
+    if (next === "1912") u.searchParams.delete("era"); else u.searchParams.set("era", next);
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }, []);
   useLayoutEffect(() => {
     if (!shownLang) return;
     const el = document.documentElement;
@@ -212,6 +228,44 @@ export default function App() {
       {!view && !error && <p className="state">{t("state.view")}</p>}
 
       {view && sum && page === "map" && (
+        <div
+          className="eraBar"
+          role="tablist"
+          aria-label={t("era.label")}
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            e.preventDefault();
+            const i = ERAS.indexOf(era);
+            pickEra(ERAS[(i + (e.key === "ArrowRight" ? 1 : ERAS.length - 1)) % ERAS.length]);
+          }}
+        >
+          {ERAS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={era === id}
+              data-era={id}
+              onClick={() => pickEra(id)}
+            >
+              {id === "1950" ? t("era.1950") : id}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {view && sum && page === "map" && era !== "1912" && (
+        <Suspense fallback={<p className="state">{t("v12.loading")}</p>}>
+          <EraView
+            era={era}
+            view={view}
+            onOpen1912={(eid) => { pickEra("1912"); go({ page: "map", dong: eid, who: "" }); }}
+            onJump1950={() => pickEra("1950")}
+          />
+        </Suspense>
+      )}
+
+      {view && sum && page === "map" && era === "1912" && (
         <main className={dong || who ? "mapPage picked" : "mapPage"}>
           {/* while a dong is open its own figures stand beside the map, and the map takes this room */}
           {!dong && !who && <Headline view={view} sum={sum} dropBig={dropBig} onDrop={(v) => go({ drop: v })} />}
